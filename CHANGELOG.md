@@ -1,5 +1,10 @@
 # 变更记录
 
+## 0.2.0-rc.6 · 2026-12-12
+
+- 面向新用户的介绍页由 `docs/index.html` 更名为 `docs/DSH-WisdomHall.html`；保留 `docs/index.html` 作为兼容跳转。
+
+
 ## 0.2.0-rc.5 · 2026-12-12
 
 - 明确核心代码、文档、名册与原创素材采用 MIT 许可证；新增根目录 `LICENSE`。

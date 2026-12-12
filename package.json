@@ -1,6 +1,6 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.2.0-rc.5",
+  "version": "0.2.0-rc.6",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -40,6 +40,7 @@
     "NOTICE",
     "CHANGELOG.md",
     "docs/INSTALL.md",
+    "docs/DSH-WisdomHall.html",
     "docs/index.html",
     "docs/CONFIGURATION.md",
     "docs/CONTENT-POLICY.md",

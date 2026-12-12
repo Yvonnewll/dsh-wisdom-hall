@@ -1,5 +1,10 @@
 # 变更记录
 
+## 0.2.0-rc.4 · 2026-12-12
+
+- 修复 `!!js` 表达式返回对象导致 `bundledSkillDir` 校验失败；改用无副作用的直接路径表达式。
+
+
 ## 0.2.0-rc.3 · 2026-12-12
 
 - 修复桌面版从 GitHub 安装后技能目录解析失败：`bundledSkillDir` 改为优先从当前 profile 的 `node_modules/dsh-wisdom-hall/skills` 解析，并保留原解析作为回退。

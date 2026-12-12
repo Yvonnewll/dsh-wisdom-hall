@@ -1,0 +1,14 @@
+.DS_Store
+artifacts/
+dist/
+.github/
+test/
+docs/public-release-review.md
+skills/**/references/research/
+skills/**/references/sources/
+skills/**/SKILL-v1.md
+skills/**/FIDELITY-v1.md
+skills/huashu-nuwa/cordis.patch.yml
+skills/huashu-nuwa/README*.md
+skills/huashu-nuwa/CONTRIBUTING.md
+skills/huashu-nuwa/COMMUNITY.md

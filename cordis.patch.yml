@@ -1,0 +1,16 @@
+# 智囊团：侧栏入口 + 主面板。人物技能随插件打包，安装后即可用 /技能名 调用。
+- insert:
+    - id: dsh-wisdom-hall
+      name: 'dsh-wisdom-hall'
+    - id: dsh-wisdom-hall-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: wisdom-hall
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-wisdom-hall/package.json')), 'skills')
+    - id: dsh-wisdom-hall-custom-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: wisdom-hall-custom
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:os').homedir(), '.dsh', 'dsh-wisdom-hall', 'skills')

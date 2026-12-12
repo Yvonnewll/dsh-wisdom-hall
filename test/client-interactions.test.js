@@ -1,0 +1,672 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+
+const source = await readFile(new URL('../client.js', import.meta.url), 'utf8')
+
+function loadClient({ pick, fetch, effects = false, sessionStorage } = {}) {
+	let client
+	let index = 0
+	let effectIndex = 0
+	const state = []
+	const effectSlots = []
+	let scheduled = []
+	const react = {
+		createElement: (type, props, ...children) => ({ type, props, children }),
+		useEffect(callback, deps) {
+			if (!effects) return
+			const slot = effectIndex++
+			const previous = effectSlots[slot]
+			if (!previous || deps.some((value, i) => value !== previous.deps[i])) {
+				scheduled.push(() => { previous?.cleanup?.(); effectSlots[slot] = { deps, cleanup: callback() } })
+			}
+		},
+		useRef(current) {
+			const slot = index++
+			if (!(slot in state)) state[slot] = { current }
+			return state[slot]
+		},
+		useState(initial) {
+			const position = index++
+			if (!(position in state)) state[position] = initial
+			return [state[position], (next) => { state[position] = typeof next === 'function' ? next(state[position]) : next }]
+		},
+	}
+	const window = {
+		sessionStorage,
+		__DSH_DIRECTORY_PICKER__: pick && { pick },
+		__ModuleLoader__: { load: ({ factory }) => { client = factory(() => react) } },
+	}
+	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
+		window, fetch, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 2, clearInterval() {},
+	})
+	return {
+		render(name, props) { index = 0; effectIndex = 0; return client[name](props) },
+		invoke(name, ...args) { return client[name](...args) },
+		async flushEffects() { const tasks = scheduled; scheduled = []; tasks.forEach((run) => run()); await new Promise((resolve) => setImmediate(resolve)) },
+		unmount() { effectSlots.forEach((effect) => effect.cleanup?.()); effectSlots.length = 0; state.length = 0; scheduled = [] },
+	}
+}
+
+function matches(node, predicate) {
+	if (Array.isArray(node)) return node.flatMap((child) => matches(child, predicate))
+	if (!node || typeof node !== 'object') return []
+	return [...(predicate(node) ? [node] : []), ...matches(node.children, predicate)]
+}
+
+test('详情页领域入口位于移除左侧，默认勾选当前领域并保存多选结果', async () => {
+	const calls = []
+	let changed
+	const master = { id: 'jung', name: '荣格', domain: 'psyche', also: 'cultivation', domains: ['psyche', 'cultivation'] }
+	const client = loadClient({ fetch: async (route, request) => {
+		const body = JSON.parse(request.body); calls.push({ route, body })
+		return { ok: true, json: async () => ({ person: { ...master, domains: body.domains } }) }
+	} })
+	const props = { master, overview: { domains: [{ id: 'psyche', name: '心理' }, { id: 'cultivation', name: '修身' }, { id: 'craft', name: '创新' }] }, onStateChanged(person) { changed = person } }
+	const render = () => client.render('MasterDesk', props)
+	const tools = matches(render(), (n) => n.props?.className === 'dsh-wh-master-tools')[0]
+	assert.equal(tools.children[0].props['aria-label'], '调整大师领域')
+	assert.equal(tools.children[1].children[0], '移除大师')
+	tools.children[0].props.onClick()
+	const checkbox = (value) => matches(render(), (n) => n.type === 'input' && n.props.type === 'checkbox' && n.props.value === value)[0]
+	assert.equal(checkbox('psyche').props.checked, true)
+	assert.equal(checkbox('cultivation').props.checked, true)
+	assert.equal(checkbox('craft').props.checked, false)
+	checkbox('cultivation').props.onChange({ target: { checked: false } })
+	checkbox('craft').props.onChange({ target: { checked: true } })
+	await matches(render(), (n) => n.children?.[0] === '保存领域')[0].props.onClick()
+	assert.deepEqual(calls, [{ route: '/api/dsh-wisdom-hall/master-domains', body: { id: 'jung', domains: ['psyche', 'craft'] } }])
+	assert.deepEqual(Array.from(changed.domains), ['psyche', 'craft'])
+})
+
+test('多师议事可按第三个已选领域筛选大师', () => {
+	const client = loadClient()
+	const props = { domains: [{ id: 'wealth', name: '财富' }], people: [{ id: 'jung', name: '荣格', domain: 'psyche', also: 'cultivation', domains: ['psyche', 'cultivation', 'wealth'] }] }
+	const render = () => client.render('CouncilHall', props)
+	matches(render(), (n) => n.props?.['aria-label'] === '领域')[0].props.onChange({ target: { value: 'wealth' } })
+	assert.equal(matches(render(), (n) => n.props?.className?.startsWith('dsh-wh-council-person')).length, 1)
+})
+
+test('删除图标先二次确认，取消不提交，确认过程中禁止重复提交', async () => {
+	const client = loadClient()
+	let writes = 0
+	let complete
+	const props = { title: '测试对话', onConfirm: () => { writes++; return new Promise((resolve) => { complete = resolve }) } }
+	const render = () => client.render('DeleteConversationButton', props)
+	const icon = () => matches(render(), (n) => n.props?.['aria-label'] === '删除对话：测试对话')[0]
+	assert.equal(icon().children[0].type, 'svg')
+	icon().props.onClick()
+	assert.equal(writes, 0)
+	matches(render(), (n) => n.children?.[0] === '取消')[0].props.onClick()
+	assert.equal(matches(render(), (n) => n.props?.title === '删除对话' && n.props.onClose).length, 0)
+	assert.equal(writes, 0)
+	icon().props.onClick()
+	const confirm = matches(render(), (n) => n.children?.[0] === '确认删除')[0]
+	const request = confirm.props.onClick()
+	confirm.props.onClick()
+	assert.equal(writes, 1)
+	assert.equal(matches(render(), (n) => n.children?.[0] === '删除中…')[0].props.disabled, true)
+	complete(); await request
+	assert.equal(matches(render(), (n) => n.props?.title === '删除对话' && n.props.onClose).length, 0)
+})
+
+test('删除失败时保留确认弹窗和错误，可重试；详情页移除承接新对话入口', async () => {
+	const client = loadClient()
+	const props = { title: '原对话', onConfirm: async () => { throw new Error('保存失败') } }
+	const render = () => client.render('DeleteConversationButton', props)
+	matches(render(), (n) => n.props?.['aria-label'] === '删除对话：原对话')[0].props.onClick()
+	await matches(render(), (n) => n.children?.[0] === '确认删除')[0].props.onClick()
+	assert.ok(matches(render(), (n) => n.props?.title === '删除对话' && n.props.onClose).length)
+	assert.equal(matches(render(), (n) => n.props?.role === 'alert')[0].children[0], '保存失败')
+	assert.equal(matches(render(), (n) => n.children?.[0] === '确认删除')[0].props.disabled, false)
+	const viewer = loadClient().render('TranscriptViewer', { transcript: { sessionId: 'test', title: '原对话', messages: [], dshExists: true }, onDelete() {} })
+	assert.equal(matches(viewer, (n) => n.children?.[0] === '承接本次开新对话').length, 0)
+	assert.equal(matches(viewer, (n) => n.children?.[0] === '移到已删除').length, 0)
+	assert.equal(matches(viewer, (n) => n.props?.onConfirm).length, 1)
+	assert.equal(matches(viewer, (n) => n.children?.[0] === '回到原会话续聊').length, 1)
+})
+
+test('大师详情完成资料目录选择后不出现资料位置更新提示', async () => {
+	const client = loadClient({ effects: true, fetch: async () => ({ ok: true, json: async () => ({ ok: true,
+		domains: [{ id: 'psyche', name: '心智' }], people: [{ id: 'jung', name: '荣格', domain: 'psyche' }],
+		topicsMigration: { candidates: ['/tmp/old'], destination: '/tmp/new' },
+	}) }) })
+	client.invoke('rememberPage', { view: 'master', masterId: 'jung', domainId: 'psyche' })
+	client.render('App'); await client.flushEffects()
+	const migration = matches(client.render('App'), (n) => n.props?.pending?.destination === '/tmp/new')[0]
+	migration.props.onSaved({ topicsRoot: '/tmp/new', hallDir: '/tmp/new/智囊团' }, 'keep')
+	const tree = client.render('App')
+	assert.doesNotMatch(JSON.stringify(tree), /资料位置已更新/)
+	assert.equal(matches(tree, (n) => n.props?.className === 'dsh-wh-notice' && n.props.role === 'status').length, 0)
+	client.unmount()
+})
+
+test('系统设置展示三种风格并持久保存选择，同时保留文件夹设置', async () => {
+	let saved = 'balanced'
+	const writes = []
+	const client = loadClient({ effects: true, fetch: async (_route, request) => {
+		if (request.body) { writes.push(JSON.parse(request.body)); saved = writes.at(-1).replyStyle }
+		return { ok: true, json: async () => ({ ok: true, replyStyle: saved }) }
+	} })
+	let selected
+	const props = { directory: '/tmp/records', onStyleSaved(value) { selected = value }, onDirectorySaved() {} }
+	const render = () => client.render('SystemSettings', props)
+	render(); await client.flushEffects()
+	const radios = () => matches(render(), (n) => n.type === 'input' && n.props.type === 'radio')
+	assert.equal(radios().length, 3)
+	assert.equal(radios().find((n) => n.props.checked).props.value, 'balanced')
+	assert.match(JSON.stringify(render()), /简明扼要/)
+	assert.match(JSON.stringify(render()), /详细讲解-深入分析/)
+	await radios().find((n) => n.props.value === 'detailed').props.onChange()
+	assert.equal(selected, 'detailed')
+	assert.equal(radios().find((n) => n.props.checked).props.value, 'detailed')
+	assert.deepEqual(writes, [{ replyStyle: 'detailed' }])
+	assert.ok(matches(render(), (n) => n.props?.directory === '/tmp/records').length)
+	client.unmount()
+})
+
+test('风格切换用于同一会话后续回复，显示和草稿只保留用户问题', async () => {
+	let style = 'concise'
+	const prompts = []
+	const client = loadClient({ fetch: async () => ({ ok: true, json: async () => ({ replyStyle: style }) }) })
+	client.invoke('setHost', { sessions: { binding: () => ({ session: { prompt: async (content) => { prompts.push(content[0].text); return { ok: true } } } }) } })
+	await client.invoke('sendConversationMessage', 'existing-session', '请分析这个选择')
+	style = 'detailed'
+	await client.invoke('sendConversationMessage', 'existing-session', '再谈谈其他方案')
+	assert.match(prompts[0], /简明扼要/)
+	assert.match(prompts[1], /详细讲解-深入分析/)
+	assert.match(prompts[1], /用户当次明确要求/)
+	const conversation = { sessionId: 'existing-session' }
+	const visible = client.invoke('conversationMessages', { messages: [{ role: 'user', text: prompts[1] }] }, conversation)
+	assert.equal(visible[0].text, '再谈谈其他方案')
+	assert.doesNotMatch(client.invoke('conversationDraft', visible, conversation), /回复偏好/)
+})
+
+test('新建单人和多师会话均带入系统回复风格，保留 Skill 调用开头', async () => {
+	const prompts = []
+	const client = loadClient({ fetch: async (route) => ({ ok: true, json: async () => route.endsWith('/settings') ? { replyStyle: 'detailed' } : { ok: true } }) })
+	client.invoke('setHost', { sessions: { create: async () => 'new-session', binding: () => ({ session: { prompt: async (content) => { prompts.push(content[0].text); return { ok: true } } } }) } })
+	const first = { id: 'jung', name: '荣格', skill: 'jung-perspective' }
+	const second = { id: 'adler', name: '阿德勒', skill: 'adler-perspective' }
+	const errors = []
+	await client.invoke('startMasterSession', first, {}, { topic: '我的议题' }, () => {}, (error) => { if (error) errors.push(error) })
+	await client.invoke('startCouncilSession', [first, second], {}, { topic: '共享议题' }, () => {}, (error) => { if (error) errors.push(error) })
+	assert.deepEqual(errors, [])
+	assert.equal(prompts.length, 2)
+	for (const prompt of prompts) { assert.match(prompt, /^\/jung-perspective/); assert.match(prompt, /详细讲解-深入分析/) }
+	const restored = client.invoke('conversationMessages', { messages: [{ role: 'user', isOpening: true, text: prompts[1] }] }, { sessionId: 'new-session' })
+	assert.equal(restored[0].text, '共享议题')
+})
+
+test('本机选择遇到旧服务未知接口时打开文件选择回退，并明确区分两种导入方法', async () => {
+	const client = loadClient({ fetch: async () => ({ ok: false, status: 404, json: async () => ({ ok: false, error: { message: '未知接口：POST /api/dsh-wisdom-hall/master-pick' } }) }) })
+	const render = () => client.render('AddMaster', { domains: [] })
+	for (const label of ['方法一：粘贴路径', '方法二：从本机选择']) assert.equal(matches(render(), (n) => n.props?.['aria-label'] === label).length, 1)
+	await matches(render(), (n) => n.type === 'button' && n.children[0] === '从本机选择')[0].props.onClick()
+	const modal = matches(render(), (n) => n.props?.title === '从本机选择' && n.props.onClose)[0]
+	assert.ok(modal)
+	assert.equal(matches(modal, (n) => n.children?.[0] === '选择文件夹').length, 1)
+	assert.equal(matches(modal, (n) => n.children?.[0] === '选择 ZIP 文件').length, 1)
+	assert.equal(matches(render(), (n) => n.props?.role === 'alert').length, 0)
+})
+
+test('议题输入框按 Enter 开始对话，输入法确认和忙碌状态不触发', () => {
+	const client = loadClient()
+	const requests = []
+	const props = { master: { id: 'jung', name: '荣格' }, onStartSession: (request) => requests.push(request) }
+	const render = () => client.render('MasterDesk', props)
+	const topic = () => matches(render(), (n) => n.type === 'input' && n.props.placeholder?.startsWith('本次想请教'))[0]
+	topic().props.onChange({ target: { value: '  如何作出选择  ' } })
+	const enter = (extra = {}) => topic().props.onKeyDown({ key: 'Enter', preventDefault() {}, ...extra })
+	for (const extra of [{ isComposing: true }, { nativeEvent: { isComposing: true } }, { keyCode: 229 }, { repeat: true }, { shiftKey: true }]) enter(extra)
+	assert.equal(requests.length, 0)
+	enter()
+	assert.equal(requests.length, 1)
+	assert.deepEqual(JSON.parse(JSON.stringify(requests[0])), { topic: '如何作出选择', includeMemory: false, notePaths: [], sessionIds: [] })
+	props.busyId = 'jung'
+	enter()
+	props.busyId = ''
+	props.master.active = false
+	enter()
+	props.master.active = true
+	props.master.removed = true
+	enter()
+	assert.equal(requests.length, 1)
+})
+
+test('多师议事按 Enter 提交，Shift+Enter 换行，成员不足或忙碌时不提交', () => {
+	const client = loadClient()
+	const requests = []
+	const props = { people: [{ id: 'jung', name: '荣格' }, { id: 'adler', name: '阿德勒' }], domains: [], onStart: (request) => requests.push(request) }
+	const render = () => client.render('CouncilHall', props)
+	const topic = () => matches(render(), (n) => n.props?.id === 'dsh-wh-council-topic')[0]
+	topic().props.onChange({ target: { value: '讨论职业取舍' } })
+	const enter = (extra = {}) => topic().props.onKeyDown({ key: 'Enter', preventDefault() {}, ...extra })
+	enter()
+	assert.equal(requests.length, 0)
+	for (let index = 0; index < 2; index++) matches(render(), (n) => n.props?.className?.startsWith('dsh-wh-council-person'))[index].props.onClick()
+	let prevented = false
+	enter({ shiftKey: true, preventDefault() { prevented = true } })
+	enter({ nativeEvent: { isComposing: true } })
+	assert.equal(prevented, false)
+	assert.equal(requests.length, 0)
+	enter()
+	assert.equal(requests[0].topic, '讨论职业取舍')
+	assert.equal(requests[0].participantIds.length, 2)
+	props.busy = true
+	enter()
+	assert.equal(requests.length, 1)
+})
+
+test('续聊时中文输入法的 Enter 仅确认选字，普通 Enter 才发送', async () => {
+	const client = loadClient()
+	const sent = []
+	const render = () => client.render('EmbeddedChat', { conversation: { sessionId: 'existing', masterId: 'jung' }, onSend: (text) => sent.push(text) })
+	const input = () => matches(render(), (n) => n.type === 'textarea')[0]
+	input().props.onChange({ target: { value: '继续讨论这个问题' } })
+	input().props.onKeyDown({ key: 'Enter', nativeEvent: { isComposing: true }, preventDefault() { assert.fail('输入法确认不应被拦截') } })
+	input().props.onKeyDown({ key: 'Enter', shiftKey: true, preventDefault() { assert.fail('换行不应被拦截') } })
+	await new Promise((resolve) => setImmediate(resolve))
+	assert.equal(sent.length, 0)
+	input().props.onKeyDown({ key: 'Enter', preventDefault() {} })
+	await new Promise((resolve) => setImmediate(resolve))
+	assert.deepEqual(sent, ['继续讨论这个问题'])
+})
+
+test('保存位置只选择文件夹，宿主桥接缺失时调用本机选择窗口', async () => {
+	const calls = []
+	const client = loadClient({ fetch: async (route) => {
+		calls.push(route)
+		return { ok: true, json: async () => ({ ok: true, cancelled: true }) }
+	} })
+	const tree = client.render('StorageSettings', { directory: '/tmp/旧位置' })
+	assert.equal(matches(tree, (n) => n.type === 'input').length, 0)
+	assert.equal(matches(tree, (n) => n.children?.[0] === '手动输入路径').length, 0)
+	await matches(tree, (n) => n.children?.[0] === '选择文件夹')[0].props.onClick()
+	assert.deepEqual(calls, ['/api/dsh-wisdom-hall/storage-pick'])
+})
+
+test('介绍保留擅长问题和示例，移除思考方式和能力边界', () => {
+	const client = loadClient()
+	const tree = client.render('MasterProfile', { person: { profile: {
+		overview: '人物介绍', goodAt: ['问题领域'], questionExamples: ['问题示例'], method: '不再展示的方法', boundaries: '不再展示的边界',
+	} } })
+	const text = JSON.stringify(tree)
+	assert.match(text, /问题示例/)
+	assert.doesNotMatch(text, /不再展示/)
+})
+
+test('离开插件再打开恢复所在页，模块重载后仍恢复原会话', async () => {
+	const storage = new Map()
+	const sessionStorage = { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) }
+	const options = { effects: true, sessionStorage, fetch: async () => ({ ok: true, json: async () => ({ ok: true, domains: [{ id: 'thinking', name: '思考' }], people: [] }) }) }
+	const client = loadClient(options)
+	let tree = client.render('App')
+	matches(tree, (n) => n.type === 'button' && n.children[0] === '历史对话')[0].props.onClick()
+	tree = client.render('App')
+	await client.flushEffects()
+	client.unmount()
+	assert.equal(matches(client.render('App'), (n) => n.props?.className === 'dsh-wh-navigation').length, 1)
+	const conversation = { sessionId: 'original-chat', masterId: 'jung', masterName: '荣格', initialQuestion: '开场的问题', returnView: 'master' }
+	client.invoke('rememberPage', { view: 'conversation', conversation, masterId: 'jung', domainId: 'thinking' })
+	const reloaded = loadClient(options)
+	const chat = matches(reloaded.render('App'), (n) => n.props?.conversation)[0]
+	assert.equal(chat.props.conversation.sessionId, 'original-chat')
+	assert.equal(chat.props.conversation.initialQuestion, '开场的问题')
+})
+
+test('实时思考转为结论，提交后的持久事件不重复，下一轮清空上一轮状态', () => {
+	const client = loadClient()
+	const entries = [{ type: 'event', event: { type: 'turn/start', time: 1000, data: { turn: 1 } } }]
+	function chunk(chunk) { entries.push({ type: 'transient', event: { type: 'assistant/live-chunk', data: { turn: 1, attemptId: 'a', chunk } } }) }
+	chunk({ type: 'reasoning-delta', index: 0, text: '已公开的思考' })
+	let result = client.invoke('generationSnapshot', entries, { running: true })
+	assert.equal(result.reasoning, '已公开的思考')
+	assert.equal(result.status, '正在思考')
+	chunk({ type: 'text-delta', index: 1, text: '结论' })
+	result = client.invoke('generationSnapshot', entries, { running: true })
+	assert.equal(result.text, '结论')
+	assert.equal(result.status, '正在生成结论')
+	entries.push({ event: { type: 'assistant/message', data: { turn: 1, message: { content: [{ type: 'reasoning', text: '已公开的思考' }, { type: 'text', text: '结论' }] } } } })
+	assert.equal(client.invoke('generationSnapshot', entries, { running: false }).text, '结论')
+	entries.push({ event: { type: 'user/message', time: 4000, data: { source: { kind: 'user' } } } })
+	result = client.invoke('generationSnapshot', entries, { running: false, pendingSubmissions: [{}] })
+	assert.equal(result.text, '')
+	assert.equal(result.reasoning, '')
+	assert.equal(result.running, true)
+})
+
+test('载入实时事件后先显示思考，结论到达后折叠；离开时取消订阅并释放引用', async () => {
+	let entries = [{ event: { type: 'turn/start', time: Date.now(), data: { turn: 2 } } },
+		{ type: 'transient', event: { type: 'assistant/live-chunk', data: { turn: 2, attemptId: 'stream', chunk: { type: 'reasoning-delta', index: 0, text: '模型公开返回的思考' } } } }]
+	const listeners = new Set()
+	let released = 0
+	const client = loadClient({ effects: true, fetch: async () => ({ ok: true, json: async () => ({ transcript: { messages: [{ role: 'user', id: 'u2', text: '当前问题' }] } }) }) })
+	const binding = { session: { getSnapshot: () => ({ running: true }), subscribe(callback) { listeners.add(callback); return () => listeners.delete(callback) } },
+		eventSource: { getSnapshot: () => ({ entries }), subscribe(callback) { listeners.add(callback); return () => listeners.delete(callback) } } }
+	client.invoke('setHost', { sessions: { retain: () => ({ ready: Promise.resolve(binding), release() { released++ } }) } })
+	const render = () => client.render('EmbeddedChat', { conversation: { sessionId: 'stream-chat', masterId: 'jung' } })
+	render(); await client.flushEffects()
+	let tree = render()
+	assert.equal(matches(tree, (n) => n.props?.className === 'dsh-wh-reasoning')[0].props.open, true)
+	assert.equal(matches(tree, (n) => n.props?.className === 'dsh-wh-inline-thinking')[0].children[0].startsWith('正在思考'), true)
+	entries = entries.concat({ type: 'transient', event: { type: 'assistant/live-chunk', data: { turn: 2, attemptId: 'stream', chunk: { type: 'text-delta', index: 1, text: '当前结论' } } } })
+	listeners.forEach((callback) => callback())
+	tree = render()
+	assert.equal(matches(tree, (n) => n.props?.className === 'dsh-wh-reasoning')[0].props.open, false)
+	assert.equal(matches(tree, (n) => n.props?.text === '当前结论').length, 1)
+	client.unmount()
+	assert.equal(listeners.size, 0)
+	assert.equal(released, 1)
+})
+
+test('从历史开场恢复完整议题，并将用户选入的前情一并放入草稿', () => {
+	const client = loadClient()
+	const transcript = { messages: [
+		{ role: 'user', isOpening: true, text: '/jung\n用荣格的视角聊「完整的初始议题」。第一次开口先招呼。\n内部开场约定\n\n【跨会话记忆 · 供延续脉络，不要逐字复述，直接在此基础上回应我的新问题】\n\n### 长期记忆卡\n用户确认的背景' },
+		{ role: 'assistant', text: '第一轮回答' }, { role: 'user', text: '进一步追问' }, { role: 'assistant', text: '最终决定' },
+	] }
+	const conversation = { sessionId: 'old-session', masterName: '荣格' }
+	const messages = client.invoke('conversationMessages', transcript, conversation)
+	assert.equal(messages[0].text, '完整的初始议题')
+	const draft = client.invoke('conversationDraft', messages, conversation, transcript)
+	assert.match(draft, /本场带入的前情/)
+	assert.match(draft, /用户确认的背景/)
+	assert.match(draft, /最终决定/)
+	assert.doesNotMatch(draft, /内部开场约定/)
+})
+
+test('重新连接会话后发送消息，并在失败时释放会话引用', async () => {
+	const client = loadClient({ fetch: async () => ({ ok: true, json: async () => ({ replyStyle: 'balanced' }) }) })
+	let released = 0
+	let ready = false
+	const calls = []
+	client.invoke('setHost', { sessions: { retain(id) {
+		assert.equal(id, 'old-session')
+		return { ready: Promise.resolve().then(() => { ready = true; return { session: { prompt: async (content) => {
+			assert.equal(ready, true); calls.push(content[0].text); return { ok: false, error: { message: '模型不可用' } }
+		} } } }), release() { released++ } }
+	} } })
+	await assert.rejects(client.invoke('sendConversationMessage', 'old-session', '继续原来的问题'), /模型不可用/)
+	assert.equal(calls.length, 1)
+	assert.ok(calls[0].endsWith('继续原来的问题'))
+	assert.equal(released, 1)
+})
+
+test('笔记与记忆卡均从完整多轮对话生成右侧草稿，并保存整场内容', async () => {
+	for (const kind of ['note', 'memory']) {
+		const messages = [{ id: 'opening', role: 'user', isOpening: true, text: '/jung\n内部开场' },
+			{ id: 'a1', role: 'assistant', text: '第一轮回答' }, { id: 'u2', role: 'user', text: '追问' }, { id: 'a2', role: 'assistant', text: '第二轮回答' }]
+		const writes = []
+		const client = loadClient({ effects: true, fetch: async (route, request) => {
+			if (request?.body) { writes.push({ route, body: JSON.parse(request.body) }); return { ok: true, json: async () => ({ note: { absPath: '/tmp/note.md' }, memory: { absPath: '/tmp/memory.md' } }) } }
+			return { ok: true, json: async () => ({ transcript: { messages } }) }
+		} })
+		const props = { conversation: { sessionId: 'whole-chat', masterId: 'jung', masterName: '荣格', initialQuestion: '开场问题' }, onSaved() {} }
+		const render = () => client.render('EmbeddedChat', props)
+		render(); await client.flushEffects()
+		await matches(render(), (n) => n.children?.[0] === (kind === 'note' ? '整理成笔记' : '写入记忆卡'))[0].props.onClick()
+		const tree = render()
+		assert.equal(tree.children[1].type, 'aside')
+		const editor = matches(tree, (n) => n.props?.['aria-label'] === '整场对话草稿')[0]
+		for (const text of ['开场问题', '第一轮回答', '追问', '第二轮回答']) assert.ok(editor.props.value.includes(text))
+		assert.doesNotMatch(editor.props.value, /内部开场/)
+		await matches(tree, (n) => n.children?.[0] === '确认保存')[0].props.onClick()
+		await new Promise((resolve) => setImmediate(resolve))
+		assert.equal(writes[0].route, kind === 'note' ? '/api/dsh-wisdom-hall/note-save' : '/api/dsh-wisdom-hall/memory-append')
+		assert.equal(writes[0].body.content, editor.props.value)
+		client.unmount()
+	}
+})
+
+test('多师议事只按姓名和领域筛选，并保留已选成员', () => {
+	const client = loadClient()
+	const props = {
+		domains: [{ id: 'wealth', name: '财富' }, { id: 'craft', name: '创新' }],
+		people: [{ id: 'buffett', name: '巴菲特', domain: 'wealth', helps: '投资' },
+			{ id: 'bezos', name: '贝索斯', domain: 'craft', also: 'wealth', helps: '创新' }],
+	}
+	const render = () => client.render('CouncilHall', props)
+	const people = () => matches(render(), (n) => n.props?.className?.startsWith('dsh-wh-council-person'))
+	assert.equal(people().length, 2)
+	people()[1].props.onClick()
+	const controls = (name) => matches(render(), (n) => n.props?.['aria-label'] === name)[0]
+	controls('姓名').props.onChange({ target: { value: '投资' } })
+	assert.equal(people().length, 0)
+	controls('姓名').props.onChange({ target: { value: '巴菲' } })
+	assert.equal(people().length, 1)
+	assert.ok(controls('移除贝索斯'))
+	controls('领域').props.onChange({ target: { value: 'craft' } })
+	assert.equal(people().length, 0)
+	controls('姓名').props.onChange({ target: { value: '' } })
+	assert.equal(people().length, 1)
+	assert.equal(people()[0].props['aria-pressed'], true)
+})
+
+test('点击保存路径框使用宿主选择器，取消保留当前路径', async () => {
+	const outcomes = [null, '/tmp/新归档']
+	const writes = []
+	const client = loadClient({
+		pick: async () => outcomes.shift(),
+		fetch: async (_route, request) => {
+			writes.push(JSON.parse(request.body).transcriptsDir)
+			return { ok: true, json: async () => ({ transcriptsDir: writes.at(-1) }) }
+		},
+	})
+	let directory = '/tmp/旧归档'
+	const render = () => client.render('StorageSettings', { directory, onSaved(next) { directory = next } })
+	const pathButton = () => matches(render(), (n) => n.props?.className === 'dsh-wh-input dsh-wh-path')[0]
+	await pathButton().props.onClick()
+	assert.equal(directory, '/tmp/旧归档')
+	assert.equal(writes.length, 0)
+	await pathButton().props.onClick()
+	assert.deepEqual(writes, ['/tmp/新归档'])
+	assert.deepEqual(pathButton().children, ['/tmp/新归档'])
+})
+
+test('女娲对话先检查本地路径，普通提问照常发送给模型', async () => {
+	const skillPath = '/Users/test/Skill Drafts/andrej-karpathy-perspective/SKILL.md'
+	const apiCalls = []
+	const modelCalls = []
+	const client = loadClient({
+		fetch: async (route, request) => {
+			apiCalls.push([route, JSON.parse(request.body)])
+			return { ok: true, json: async () => ({ ok: true, verdict: 'direct-import', path: skillPath.replace(/\/SKILL\.md$/, ''), info: { name: 'andrej-karpathy-perspective' }, digest: 'test-digest' }) }
+		},
+	})
+	const props = { conversation: { masterId: 'nuwa', sessionId: 'test' }, onSend: (text) => modelCalls.push(text) }
+	const render = () => client.render('EmbeddedChat', props)
+	function find(predicate) { return matches(render(), predicate)[0] }
+	async function send(text) {
+		find((node) => node.type === 'textarea').props.onChange({ target: { value: text } })
+		await find((node) => node.type === 'button' && node.children[0] === '发送').props.onClick()
+	}
+	await send('请复用这个 Skill：「' + skillPath + '」')
+	assert.deepEqual(apiCalls, [['/api/dsh-wisdom-hall/master-probe', { localPath: skillPath }]])
+	assert.equal(modelCalls.length, 0)
+	assert.equal(find((node) => node.props?.localImport)?.props.localImport.info.name, 'andrej-karpathy-perspective')
+	await send(skillPath)
+	assert.deepEqual(apiCalls[1], apiCalls[0])
+	await send('帮我研究卡帕西，应该选什么调研档位？')
+	await send('请用「/Users/test/interviews/notes.md」作为调研资料。')
+	assert.equal(modelCalls.length, 2)
+	assert.equal(apiCalls.length, 2)
+})
+
+test('不能直接导入的本地路径转给女娲读取，不再卡在预览', async () => {
+	const skillPath = '/Users/test/.masters/.persona.md'
+	const apiCalls = []
+	const modelCalls = []
+	const client = loadClient({
+		fetch: async (route, request) => {
+			apiCalls.push([route, JSON.parse(request.body)])
+			return { ok: true, json: async () => ({ ok: true, verdict: 'needs-distillation', path: skillPath, sources: [] }) }
+		},
+	})
+	const props = { conversation: { masterId: 'nuwa', sessionId: 'test' }, onSend: (text) => modelCalls.push(text) }
+	const render = () => client.render('EmbeddedChat', props)
+	function find(predicate) { return matches(render(), predicate)[0] }
+	const text = '请复用这个 Skill：「' + skillPath + '」'
+	find((node) => node.type === 'textarea').props.onChange({ target: { value: text } })
+	await find((node) => node.type === 'button' && node.children[0] === '发送').props.onClick()
+	assert.deepEqual(apiCalls, [['/api/dsh-wisdom-hall/master-probe', { localPath: skillPath }]])
+	assert.deepEqual(modelCalls, [text])
+})
+
+
+test('一键扫描本地 Skill 后可直接选择并检查', async () => {
+	const requests = []
+	const client = loadClient({
+		fetch: async (route, request) => {
+			requests.push([route, JSON.parse(request.body)])
+			if (route.endsWith('/master-scan')) return { ok: true, json: async () => ({
+				roots: ['/Users/test/.agents/skills'], candidates: [{ name: 'munger-perspective', description: '逆向思考与认知偏误。', path: '/Users/test/.agents/skills/munger-perspective', hidden: true, installed: false }],
+			}) }
+			return { ok: true, json: async () => ({ ok: true, verdict: 'direct-import', info: {
+				name: 'munger-perspective', description: '逆向思考与认知偏误。', files: ['SKILL.md'], hidden: 0, warnings: [], preview: '# Munger\n\n反过来想。',
+			} }) }
+		},
+	})
+	const props = { domains: [{ id: 'wealth', name: '财富' }], people: [], onInstalled() {} }
+	const render = () => client.render('AddMaster', props)
+	const find = (predicate) => matches(render(), predicate)[0]
+	await find((node) => node.type === 'button' && node.children?.[0] === '扫描本地 Skill').props.onClick()
+	await new Promise((resolve) => setTimeout(resolve, 0))
+	assert.equal(requests[0][0], '/api/dsh-wisdom-hall/master-scan')
+	const candidate = find((node) => node.props?.className === 'dsh-wh-scan-item')
+	assert.ok(candidate)
+	assert.equal(candidate.children[0].children[0], 'munger-perspective')
+	await candidate.props.onClick()
+	await new Promise((resolve) => setTimeout(resolve, 0))
+	assert.deepEqual(requests[1], ['/api/dsh-wisdom-hall/master-probe', { path: '/Users/test/.agents/skills/munger-perspective' }])
+	assert.ok(find((node) => node.props?.className === 'dsh-wh-local-check'))
+	assert.equal(find((node) => node.props?.className === 'dsh-wh-scan-item'), undefined)
+	assert.match(JSON.stringify(render()), /反过来想/)
+})
+
+test('女娲卡片的导入入口直接打开本地 Skill 导入面板', () => {
+	let opened = 0
+	let imported = 0
+	const client = loadClient()
+	const tree = client.render('NuwaDoor', { index: 0, onOpen() { opened += 1 }, onImport() { imported += 1 } })
+	const importButton = matches(tree, (n) => n.props?.className === 'dsh-wh-nuwa-import')[0]
+	assert.ok(importButton)
+	importButton.props.onClick()
+	assert.equal(imported, 1)
+	const hit = matches(tree, (n) => n.props?.className === 'dsh-wh-door-hit')[0]
+	hit.props.onClick()
+	assert.equal(opened, 1)
+})
+
+test('女娲提炼输入姓名与需求后带入首轮指令', async () => {
+	let requested
+	const client = loadClient()
+	const props = { domains: [], onNuwa(tier, request) { requested = { tier, request } } }
+	const render = () => client.render('AddMaster', props)
+	matches(render(), (n) => n.children?.[0] === '使用女娲提炼')[0].props.onClick()
+	const field = (label) => matches(render(), (n) => n.props?.['aria-label'] === label)[0]
+	field('想提炼的大师').props.onChange({ target: { value: '卡帕西' } })
+	field('提炼需求').props.onChange({ target: { value: '帮助判断 AI 产品可靠性' } })
+	await matches(render(), (n) => n.children?.[0] === '开始提炼')[0].props.onClick()
+	assert.deepEqual(JSON.parse(JSON.stringify(requested)), { tier: '快速', request: { name: '卡帕西', purpose: '帮助判断 AI 产品可靠性' } })
+	const prompt = client.invoke('nuwaRule', { domains: [] }, requested.tier, requested.request)
+	assert.match(prompt, /本次想提炼的大师：卡帕西/)
+	assert.match(prompt, /使用需求：帮助判断 AI 产品可靠性/)
+})
+
+test('首页历史对话按钮只显示名称，系统设置最右侧并保留首页导航', () => {
+	const client = loadClient()
+	const render = () => client.render('App')
+	const find = (check) => matches(render(), check)[0]
+	const actions = find((node) => node.props?.className === 'dsh-wh-actions')
+	assert.deepEqual(actions.children.map((node) => node.children[0]), ['历史对话', '多师议事', '系统设置'])
+	find((node) => node.type === 'button' && node.children[0] === '系统设置').props.onClick()
+	const modal = find((node) => node.props?.title === '系统设置' && node.props.onClose)
+	assert.ok(modal)
+	modal.props.onClose()
+	assert.equal(find((node) => node.props?.title === '系统设置' && node.props.onClose), undefined)
+	find((node) => node.type === 'button' && node.children[0] === '历史对话').props.onClick()
+	assert.ok(find((node) => node.props?.['aria-label'] === '返回上一页'))
+	find((node) => node.props?.className === 'dsh-wh-nav-home').props.onClick()
+	assert.equal(find((node) => node.props?.['aria-label'] === '全局导航'), undefined)
+})
+
+test('大师详情先介绍再显示问答区，移除需用户确认', async () => {
+	const calls = []
+	let removed = false
+	const client = loadClient({ fetch: async (route, request) => {
+		calls.push([route, JSON.parse(request.body)])
+		return { ok: true, json: async () => ({ ok: true, person: { id: 'jung', removed: true } }) }
+	} })
+	const props = { master: { id: 'jung', name: '荣格', profile: { overview: '分析心理学', goodAt: [], questionExamples: [] } },
+		onRemoved() { removed = true } }
+	const render = () => client.render('MasterDesk', props)
+	const tree = render()
+	const heroIndex = tree.children.findIndex((node) => node?.props?.className === 'dsh-wh-hero')
+	const questionsIndex = tree.children.findIndex((node) => node?.props?.className === 'dsh-wh-question-block')
+	assert.ok(heroIndex >= 0 && questionsIndex > heroIndex)
+	assert.ok(matches(tree.children[heroIndex], (node) => node.props?.className === 'dsh-wh-master-profile').length)
+	assert.equal(matches(tree.children[heroIndex], (node) => node.props?.className === 'dsh-wh-composer').length, 0)
+	const identity = matches(tree, (node) => node.props?.className === 'dsh-wh-hero-id')[0]
+	assert.equal(matches(identity, (node) => node.children?.[0] === '移除大师').length, 1)
+	assert.equal(matches(tree, (node) => node.children?.[0] === '内容反馈').length, 0)
+	matches(render(), (node) => node.children[0] === '移除大师')[0].props.onClick()
+	assert.equal(calls.length, 0)
+	await matches(render(), (node) => node.children[0] === '确认移除')[0].props.onClick()
+	assert.deepEqual(calls, [['/api/dsh-wisdom-hall/master-remove', { id: 'jung', removed: true }]])
+	assert.equal(removed, true)
+})
+
+test('统一的本机选择入口在取消时不触发导入', async () => {
+	const calls = []
+	const client = loadClient({ fetch: async (route) => {
+		calls.push(route)
+		return { ok: true, json: async () => ({ ok: true, cancelled: true }) }
+	} })
+	const render = () => client.render('AddMaster', { domains: [] })
+	await matches(render(), (node) => node.type === 'button' && node.children[0] === '从本机选择')[0].props.onClick()
+	assert.deepEqual(calls, ['/api/dsh-wisdom-hall/master-pick'])
+	assert.equal(matches(render(), (node) => node.props?.['aria-label'] === '导入前核对').length, 0)
+})
+
+test('粘贴路径后需审阅确认，默认停用且不要求填写人物表单', async () => {
+	const requests = []
+	const info = {
+		name: 'buffett-perspective', description: '把股票当整家生意看。', files: ['SKILL.md', '.notes.md'], hidden: 1, warnings: [],
+		draft: { id: 'buffett', name: '巴菲特', domain: 'wealth', who: '美国投资者。', helps: '看护城河与安全边际。', line: '先看生意。',
+			profile: { overview: '长期价值投资。', goodAt: ['护城河'], questionExamples: ['这笔生意值多少？'], method: '看现金流。', boundaries: '不预测短期价格。' } },
+	}
+	let installed = null
+	const client = loadClient({ fetch: async (route, request) => {
+		const body = JSON.parse(request.body)
+		requests.push({ route, body })
+		if (route === '/api/dsh-wisdom-hall/master-probe') {
+			return { ok: true, json: async () => ({ ok: true, verdict: 'direct-import', path: '/tmp/.skills/buffett-perspective', digest: 'a'.repeat(64), info }) }
+		}
+		return { ok: true, json: async () => ({ ok: true, person: { id: body.person.id, name: body.person.name } }) }
+	} })
+	const props = { domains: [{ id: 'wealth', name: '财富' }], people: [], onInstalled(person) { installed = person } }
+	const render = () => client.render('AddMaster', props)
+	const input = () => matches(render(), (n) => n.props?.['aria-label'] === '已有 Skill 路径')[0]
+	input().props.onChange({ target: { value: '~/.skills/buffett-perspective' } })
+	matches(render(), (n) => n.children?.[0] === '检查路径')[0].props.onClick()
+	await new Promise((resolve) => setTimeout(resolve, 0))
+	assert.deepEqual(requests[0], { route: '/api/dsh-wisdom-hall/master-probe', body: { path: '~/.skills/buffett-perspective' } })
+	matches(render(), (n) => n.children?.[0] === '审阅并导入')[0].props.onClick()
+	assert.equal(requests.length, 1)
+	const confirm = () => matches(render(), (n) => n.children?.[0] === '确认导入')[0]
+	assert.equal(confirm().props.disabled, true)
+	matches(render(), (n) => n.children?.[1] === '我已核对来源与内容')[0].children[0].props.onChange({ target: { checked: true } })
+	assert.equal(confirm().props.disabled, false)
+	await confirm().props.onClick()
+	await new Promise((resolve) => setTimeout(resolve, 0))
+	assert.equal(requests[1].route, '/api/dsh-wisdom-hall/master-install')
+	assert.equal(requests[1].body.person.name, '巴菲特')
+	assert.equal(requests[1].body.avatar, '')
+	assert.equal(requests[1].body.source, 'imported')
+	assert.equal(requests[1].body.activate, false)
+	assert.deepEqual(installed, { id: 'buffett', name: '巴菲特' })
+	assert.equal(matches(render(), (n) => n.children?.[0] === '大师姓名').length, 0)
+})
+

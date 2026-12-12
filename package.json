@@ -1,0 +1,75 @@
+{
+  "name": "dsh-wisdom-hall",
+  "version": "0.2.0-rc.2",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/design-10/dsh-wisdom-hall.git"
+  },
+  "homepage": "https://github.com/design-10/dsh-wisdom-hall",
+  "engines": {
+    "node": ">=22.15.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "type": "module",
+	"scripts": {
+		"test": "node --test",
+		"validate:masters": "node scripts/validate-masters.mjs",
+		"check:syntax": "node scripts/check-syntax.mjs",
+		"verify:package": "node scripts/verify-package.mjs",
+		"build:release": "node scripts/build-release.mjs",
+		"verify": "npm run check:syntax && npm test && npm run validate:masters && npm run verify:package"
+	},
+	"description": "智囊团：按领域请进一位人物，或邀请多位大师在一场共享会话里议事。女娲可按对话把新专家归类补进团里。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "scripts/validate-masters.mjs",
+    "scripts/check-syntax.mjs",
+    "scripts/verify-package.mjs",
+    "NOTICE",
+    "CHANGELOG.md",
+    "docs/INSTALL.md",
+    "docs/index.html",
+    "docs/CONFIGURATION.md",
+    "docs/CONTENT-POLICY.md",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "/cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "roster.json",
+    "skills/*/SKILL.md",
+    "skills/*/FIDELITY.md",
+    "skills/*/references/*.md",
+    "skills/huashu-nuwa/LICENSE",
+    "skills/huashu-nuwa/scripts/*.py",
+    "skills/huashu-nuwa/scripts/*.sh",
+    "assets/avatars/*",
+    "assets/avatar-thumbnails/*",
+    "assets/doors/*"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    },
+    "manifestVersion": 1
+  }
+}

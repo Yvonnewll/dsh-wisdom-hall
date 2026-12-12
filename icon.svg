@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="智囊团">
+  <rect x="1" y="1" width="34" height="34" rx="8" fill="#070605"/>
+  <rect x="1.6" y="1.6" width="32.8" height="32.8" rx="7.4" fill="none" stroke="#e4d2a8" stroke-width="1.15"/>
+  <rect x="3.7" y="3.7" width="28.6" height="28.6" rx="5.6" fill="none" stroke="#e4d2a8" stroke-width="0.55" opacity="0.8"/>
+  <path d="M6.4 8.1V6.1H8.4M29.6 6.1h2v2M29.6 27.9v2h-2M6.4 27.9v2h2" fill="none" stroke="#e4d2a8" stroke-width="0.8" stroke-linecap="square"/>
+  <path d="M9.2 24.2c1.6-6.4 16-6.4 17.6 0" fill="none" stroke="#e4d2a8" stroke-width="0.8"/>
+  <circle cx="11.2" cy="21.4" r="2.15" fill="none" stroke="#e4d2a8" stroke-width="0.9"/>
+  <circle cx="18" cy="16.6" r="2.7" fill="none" stroke="#e4d2a8" stroke-width="0.9"/>
+  <circle cx="24.8" cy="21.4" r="2.15" fill="none" stroke="#e4d2a8" stroke-width="0.9"/>
+  <circle cx="11.2" cy="21.4" r="0.55" fill="#e4d2a8"/>
+  <circle cx="18" cy="16.6" r="0.7" fill="#e4d2a8"/>
+  <circle cx="24.8" cy="21.4" r="0.55" fill="#e4d2a8"/>
+</svg>

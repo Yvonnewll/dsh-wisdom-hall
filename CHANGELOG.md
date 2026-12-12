@@ -1,5 +1,11 @@
 # 变更记录
 
+## 0.2.0-rc.3 · 2026-12-12
+
+- 修复桌面版从 GitHub 安装后技能目录解析失败：`bundledSkillDir` 改为优先从当前 profile 的 `node_modules/dsh-wisdom-hall/skills` 解析，并保留原解析作为回退。
+- 桌面端安装后不再出现 `Cannot find module 'dsh-wisdom-hall/package.json'`。
+
+
 ## 0.2.0-rc.2 · 2026-12-12
 
 - 大师详情支持领域多选，保存在本机偏好中，兼容移除、停用、恢复与更新；领域卡片和多师议事同步筛选。

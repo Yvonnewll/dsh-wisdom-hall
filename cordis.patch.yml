@@ -7,7 +7,7 @@
       config:
         providerName: wisdom-hall
         includeDefaultRoots: false
-        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-wisdom-hall/package.json')), 'skills')
+        bundledSkillDir: !!js (() => { const p = process.getBuiltinModule('node:path'); const fs = process.getBuiltinModule('node:fs'); const u = process.getBuiltinModule('node:url'); const b = typeof baseUrl === 'string' && baseUrl.startsWith('file:') ? u.fileURLToPath(baseUrl) : String(baseUrl); const direct = p.join(p.dirname(b), 'node_modules', 'dsh-wisdom-hall', 'skills'); if (fs.existsSync(direct)) return direct; return p.join(p.dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-wisdom-hall/package.json')), 'skills'); })()
     - id: dsh-wisdom-hall-custom-skills
       name: '@deepseek-ai/dsh-skill-filesystem'
       config:

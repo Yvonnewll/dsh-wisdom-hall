@@ -26,7 +26,7 @@
 
 运行 `npm run build:release`，先自动执行 `npm run verify`，再在 `dist/v<版本号>/` 生成安装包 `.tgz`、精简源码 ZIP、文件清单和 SHA-256 校验文件。GitHub 直接安装使用已完成的 JavaScript 和资源，不需要安装时执行构建脚本。安装包适合放在 GitHub Releases 供同事安装；源码 ZIP 可解压后作为 GitHub 仓库内容维护。
 
-两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 27 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。仓库当前保留 `private: true` 与 `UNLICENSED` 状态，授权说明见 [NOTICE](NOTICE)。
+两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 27 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。npm 包元数据仍保留 `private: true` 与 `UNLICENSED`；GitHub 仓库本身是公开的，可直接 Git 安装，但尚未发布 npm。人物素材与核心代码的公开分发授权说明见 [NOTICE](NOTICE)。
 
 ## 导入已有 Skill
 

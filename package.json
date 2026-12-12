@@ -1,8 +1,8 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.2.0-rc.4",
+  "version": "0.2.0-rc.5",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/design-10/dsh-wisdom-hall.git"
@@ -30,6 +30,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "LICENSE",
     "index.js",
     "client.js",
     "lib/*.js",
@@ -71,5 +72,6 @@
       ]
     },
     "manifestVersion": 1
-  }
+  },
+  "author": "Yvonne (design-10)"
 }

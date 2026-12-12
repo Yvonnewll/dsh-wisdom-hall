@@ -10,7 +10,7 @@
 https://github.com/design-10/dsh-wisdom-hall#main
 ```
 
-保留完整地址。`main` 是更新分支；插件就位于仓库根目录，因此不要追加 `path:` 参数。若需要固定版本，将 `main` 替换为标签 `v0.2.0-rc.4`。
+保留完整地址。`main` 是更新分支；插件就位于仓库根目录，因此不要追加 `path:` 参数。若需要固定版本，将 `main` 替换为标签 `v0.2.0-rc.5`。
 
 仓库是公开仓库，按上面的地址安装即可，不需要登录 GitHub 或配置 Git 凭据。不要把访问令牌写进安装地址或分享给同事。
 
@@ -28,7 +28,7 @@ dsh plugin --profile web add 'https://github.com/design-10/dsh-wisdom-hall#main'
 2. 将包加入目标 profile。以下用终端的 `web` profile 举例，替换实际文件路径；桌面版可在插件管理中选择本地安装包。
 
    ```sh
-   dsh plugin --profile web add "/absolute/path/dsh-wisdom-hall-0.2.0-rc.4.tgz"
+   dsh plugin --profile web add "/absolute/path/dsh-wisdom-hall-0.2.0-rc.5.tgz"
    ```
 
 3. 检查所用 profile 的 `package.json` 中 `dsh.profile.bundles` 包含一条 `"dsh-wisdom-hall"`，其余 bundle 保持原顺序。profile 的 bundle 清单决定它是否加载。

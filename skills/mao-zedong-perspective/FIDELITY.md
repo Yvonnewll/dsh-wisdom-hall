@@ -1,4 +1,4 @@
-# FIDELITY · 毛泽东
+# FIDELITY · 教员
 
 - 来源：第三方 Skill 仓库导入（https://github.com/leezythu/maoxuan-skill.git）
 - 校验级别：recorded（已核对 SKILL.md 可调用；尚未做模型盲评）

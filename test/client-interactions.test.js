@@ -244,6 +244,35 @@ test('议题输入框按 Enter 开始对话，输入法确认和忙碌状态不�
 	assert.equal(requests.length, 1)
 })
 
+test('发起对话与续聊输入框解除字数限制，超长议题完整送出且标题自动截断', async () => {
+	const longTopic = '最近的情况是新技术发布后编码方式生成视频的形式让人对传统工作流产生很大冲击，'.repeat(8)
+	const prompts = []
+	const renames = []
+	const deskInput = matches(loadClient().render('MasterDesk', { master: { id: 'jung', name: '荣格' } }), (n) => n.type === 'input' && n.props.placeholder?.startsWith('本次想请教'))[0]
+	assert.equal(deskInput.props.maxLength, undefined)
+	const councilInput = matches(loadClient().render('CouncilHall', { people: [{ id: 'jung', name: '荣格' }, { id: 'adler', name: '阿德勒' }], domains: [] }), (n) => n.props?.id === 'dsh-wh-council-topic')[0]
+	assert.equal(councilInput.props.maxLength, undefined)
+	const chatInput = matches(loadClient().render('EmbeddedChat', { conversation: { sessionId: 's-long', masterId: 'jung' } }), (n) => n.type === 'textarea')[0]
+	assert.equal(chatInput.props.maxLength, undefined)
+	const client = loadClient({ fetch: async () => ({ ok: true, json: async () => ({ ok: true }) }) })
+	client.invoke('setHost', {
+		sessions: {
+			create: async () => 's-long',
+			binding: () => ({
+				session: {
+					prompt: async (parts) => { prompts.push(parts[0].text); return { ok: true } },
+					rename: async (title) => { renames.push(title) },
+				},
+			}),
+		},
+	})
+	await client.invoke('startMasterSession', { id: 'jung', name: '荣格', skill: 'jung-perspective' }, {}, { topic: longTopic }, () => {}, () => {}, () => {})
+	assert.equal(prompts.length, 1)
+	assert.ok(prompts[0].includes(longTopic))
+	assert.equal(renames.length, 1)
+	assert.ok(renames[0].length <= 60)
+})
+
 test('多师议事按 Enter 提交，Shift+Enter 换行，成员不足或忙碌时不提交', () => {
 	const client = loadClient()
 	const requests = []

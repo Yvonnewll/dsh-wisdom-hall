@@ -1439,7 +1439,7 @@ window.__ModuleLoader__.load({
 							placeholder: '例如：卡帕西、王阳明', disabled: props.busy,
 							onChange: function (event) { setDistillName(event.target.value); } })),
 					h('label', { className: 'dsh-wh-form-field' }, '希望这位大师帮助你做什么（选填）',
-						h('textarea', { className: 'dsh-wh-textarea', rows: 3, 'aria-label': '提炼需求', maxLength: 2000, value: distillPurpose,
+						h('textarea', { className: 'dsh-wh-textarea', rows: 3, 'aria-label': '提炼需求', value: distillPurpose,
 							disabled: props.busy, onChange: function (event) { setDistillPurpose(event.target.value); } })),
 					h(AgentModePicker, { value: props.agentPreset, onChange: props.onChangeAgentPreset, disabled: props.busy }),
 					h('label', { className: 'dsh-wh-form-field' }, '调研档位', h('select', { className: 'dsh-wh-select', value: tier,
@@ -1687,7 +1687,6 @@ window.__ModuleLoader__.load({
 						id: 'dsh-wh-council-topic',
 						className: 'dsh-wh-textarea',
 						rows: 4,
-						maxLength: 4000,
 						placeholder: '写下你正在权衡的决定、现状与希望得到的建议…',
 						title: 'Enter 开始议事，Shift+Enter 换行',
 						value: topic,
@@ -2030,7 +2029,6 @@ window.__ModuleLoader__.load({
 								className: 'dsh-wh-input',
 								placeholder: '本次想请教的议题（选填，例如：职业取舍 / 投资边界）',
 								title: '按 Enter 开启新对话',
-								maxLength: 50,
 								value: topic,
 								onChange: function (e) { setTopic(e.target.value); },
 								onKeyDown: function (event) {
@@ -2710,7 +2708,8 @@ window.__ModuleLoader__.load({
 					throw new Error(message);
 				}
 
-				var sessionTitle = '智囊团 · 多师议事 · ' + topic.slice(0, 40);
+				var shortCouncilTopic = topic.replace(/\s+/g, ' ');
+				var sessionTitle = '智囊团 · 多师议事 · ' + shortCouncilTopic.slice(0, 40);
 				if (typeof session.rename === 'function') {
 					try { await session.rename(sessionTitle); }
 					catch (renameError) { console.warn('[dsh-wisdom-hall] council rename failed', renameError); }
@@ -2721,7 +2720,7 @@ window.__ModuleLoader__.load({
 						body: {
 							sessionId: sessionId,
 							masterId: 'council',
-							title: '多师议事 · ' + topic.slice(0, 44),
+							title: '多师议事 · ' + shortCouncilTopic.slice(0, 44),
 							isCouncil: true,
 							participantIds: participantIds,
 							participantNames: participantNames,
@@ -2803,8 +2802,9 @@ window.__ModuleLoader__.load({
 					throw new Error(message);
 				}
 
-				var sessionTitle = topic
-					? '智囊团 · ' + item.name + ' · ' + topic
+				var shortTopic = topic.replace(/\s+/g, ' ').slice(0, 40);
+				var sessionTitle = shortTopic
+					? '智囊团 · ' + item.name + ' · ' + shortTopic
 					: '智囊团 · ' + item.name + ' · ' + todayShort();
 				if (typeof session.rename === 'function') {
 					try {
@@ -3323,7 +3323,6 @@ window.__ModuleLoader__.load({
 						className: 'dsh-wh-textarea',
 						ref: composerRef,
 						rows: 3,
-						maxLength: 12000,
 						placeholder: isNuwa ? '输入人名开始提炼，或粘贴本地 Skill 文件夹 / SKILL.md 路径' : '继续提问…（Enter 发送，Shift+Enter 换行）',
 						value: draft,
 						disabled: props.busy || sending,

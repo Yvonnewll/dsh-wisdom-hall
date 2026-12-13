@@ -2,7 +2,7 @@
 
 智囊团是 DeepSeek Harness 的人物视角插件。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
 
-当前版本：`0.2.0-rc.7`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+当前版本：`0.2.0-rc.9`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
 
 ## 快速开始
 
@@ -23,13 +23,13 @@
 
 二维码已内嵌到客户端，不依赖宿主路由，因此安装后即使未重启 Host 也能正常显示。换群时替换 `assets/feedback-qr.jpg`，执行 `npm run embed:feedback`，再更新插件版本即可。
 
-大师详情页在「移除大师」左侧显示「所在领域」，可以勾选多个领域或取消所属领域。选择保存在本机，领域列表和多师议事同步更新。未选择领域时仍可在历史对话与多师议事找到大师。详情页默认收起长介绍，导航与大师姓名在滚动时置顶。
+每位内置大师只有一个主领域，初始名册已按最相关的领域分配。大师详情页在「移除大师」左侧显示这个领域；导入的大师也需要选择一个主领域。领域列表和多师议事同步更新。详情页默认收起长介绍，导航与大师姓名在滚动时置顶。
 
 ## 分享安装包与源码
 
 运行 `npm run build:release`，先自动执行 `npm run verify`，再在 `dist/v<版本号>/` 生成安装包 `.tgz`、精简源码 ZIP、文件清单和 SHA-256 校验文件。GitHub 直接安装使用已完成的 JavaScript 和资源，不需要安装时执行构建脚本。安装包适合放在 GitHub Releases 供同事安装；源码 ZIP 可解压后作为 GitHub 仓库内容维护。
 
-两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 27 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。npm 包元数据使用 `license: MIT`，同时保留 `private: true` 以避免误发 npm；GitHub 仓库公开，可直接 Git 安装，但尚未发布 npm。核心代码与原创内容的许可全文见 [LICENSE](LICENSE)，第三方来源与例外见 [NOTICE](NOTICE)。
+两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 35 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。npm 包元数据使用 `license: MIT`，同时保留 `private: true` 以避免误发 npm；GitHub 仓库公开，可直接 Git 安装，但尚未发布 npm。核心代码与原创内容的许可全文见 [LICENSE](LICENSE)，第三方来源与例外见 [NOTICE](NOTICE)。
 
 ## 许可证
 

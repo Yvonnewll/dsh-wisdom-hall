@@ -12,6 +12,17 @@ github.com/alchaincyf/nuwa-skill。该部分继续适用其原始 MIT 许可证�
 
 人物 Skill 中引用的第三方文字、研究材料、商标与人物形象权利仍归各自权利人。
 MIT 许可证不授予商标权或肖像/形象商用权。涉及第三方内容的公开再分发，请同时
-核对该内容自身的来源与许可；头像与门牌中的生成式插画除外。
+核对该内容自身的来源与许可；头像与门牌中的生成式插画除外；新增大师头像的来源与再分发注意见 `docs/AVATAR-SOURCES.md`。
+
+以下人物 Skill 来自第三方仓库，各自保留原 LICENSE（多为 MIT）；导入时补充了
+智囊团名册卡片与占位头像，尚未完成模型盲评：
+- mao-zedong-perspective ← github.com/leezythu/maoxuan-skill
+- drucker-perspective ← github.com/nuwa-skills/drucker-skill
+- vonneumann-perspective ← github.com/nuwa-skills/vonneumann-skill
+- schopenhauer-perspective ← github.com/nuwa-skills/schopenhauer-skill
+- ohmae-perspective ← github.com/nuwa-skills/ohmae-skill
+- newton-perspective ← github.com/nuwa-skills/newton-skill
+- miyazaki-perspective ← github.com/nuwa-skills/miyazaki-skill
+- liubang-perspective ← github.com/nuwa-skills/liubang-skill
 
 本仓库不包含个人会话、笔记、记忆卡、本地设置或用户导入的私人 Skill。

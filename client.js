@@ -117,7 +117,7 @@ window.__ModuleLoader__.load({
 			return (domain && domain.people || []).slice();
 		}
 		function masterDomains(person) {
-			return Array.isArray(person.domains) ? person.domains : [person.domain, person.also].filter(Boolean);
+			return Array.isArray(person.domains) ? person.domains.slice(0, 1) : [person.domain].filter(Boolean);
 		}
 
 		function formatTimeLabel(ms) {
@@ -1142,8 +1142,6 @@ window.__ModuleLoader__.load({
 			var summary = plain(info.description, 100);
 			var domain = domains.some(function (item) { return item.id === draft.domain; }) ? draft.domain : '';
 			if (!domain) domain = (domains.find(function (item) { return item.id === 'craft'; }) || domains[0] || {}).id || '';
-			var also = domains.some(function (item) { return item.id === draft.also; }) ? draft.also : '';
-			if (also === domain) also = '';
 			var id = plain(draft.id, 48);
 			if (!/^[a-z0-9-]{2,48}$/.test(id)) {
 				id = String(info.name || 'imported').toLowerCase().replace(/-perspective$/, '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
@@ -1154,7 +1152,7 @@ window.__ModuleLoader__.load({
 				id: id,
 				name: name,
 				who: plain(draft.who, 80) || summary.slice(0, 80), helps: plain(draft.helps, 100) || summary, line: plain(draft.line, 64),
-				domain: domain, also: also,
+				domain: domain, also: '',
 				overview: plain(profile.overview, 360) || plain(info.overview, 360),
 				goodAt: list(profile.goodAt) || list(info.topics), examples: list(profile.questionExamples),
 				method: plain(profile.method, 160), boundaries: plain(profile.boundaries, 160),
@@ -1170,7 +1168,7 @@ window.__ModuleLoader__.load({
 			var form = importForm(info, domains, localPath);
 			return {
 				id: form.id, skill: info.name, name: form.name, who: form.who, helps: form.helps, line: form.line,
-				domain: form.domain, also: form.also, source: { type: 'imported' },
+				domain: form.domain, also: '', source: { type: 'imported' },
 				profile: { overview: form.overview, goodAt: splitLines(form.goodAt), questionExamples: splitLines(form.examples),
 					method: form.method, boundaries: form.boundaries },
 			};
@@ -1970,18 +1968,17 @@ window.__ModuleLoader__.load({
 				{ className: 'dsh-wh-desk' },
 				masterError ? h('p', { role: 'alert', className: 'dsh-wh-error' }, masterError) : null,
 				domainsOpen ? h(Modal, { title: '调整大师领域', onClose: function () { if (!domainsPending.current) setDomainsOpen(false); } },
-					h('p', null, '勾选希望展示' + master.name + '的领域，可同时选择多个领域。'),
+					h('p', null, '选择' + master.name + '最相关的领域。每位大师只归属一个领域。'),
 					h('fieldset', { className: 'dsh-wh-domain-options', disabled: domainsSaving }, h('legend', null, '所在领域'),
 						availableDomains.map(function (domain) { return h('label', { key: domain.id, className: 'dsh-wh-check' },
-							h('input', { type: 'checkbox', value: domain.id, checked: domainDraft.indexOf(domain.id) >= 0, onChange: function (event) {
-								var checked = event.target.checked;
-								setDomainDraft(function (current) { return checked ? current.indexOf(domain.id) < 0 ? current.concat(domain.id) : current : current.filter(function (id) { return id !== domain.id; }); });
+							h('input', { type: 'radio', name: 'master-domain', value: domain.id, checked: domainDraft[0] === domain.id, onChange: function () {
+								setDomainDraft([domain.id]);
 							} }), domain.name); })),
-					!domainDraft.length ? h('p', { className: 'dsh-wh-notice' }, '未选择领域时，可从历史对话或多师议事找到该大师。') : null,
+					!domainDraft.length ? h('p', { className: 'dsh-wh-notice' }, '请选择这位大师最相关的领域。') : null,
 					domainsError ? h('p', { role: 'alert', className: 'dsh-wh-error' }, domainsError) : null,
 					h('div', { className: 'dsh-wh-actions' },
 						h('button', { type: 'button', className: 'dsh-wh-btn', disabled: domainsSaving, onClick: function () { setDomainsOpen(false); } }, '取消'),
-						h('button', { type: 'button', className: 'dsh-wh-primary', disabled: domainsSaving, onClick: saveDomains }, domainsSaving ? '保存中…' : '保存领域'))) : null,
+						h('button', { type: 'button', className: 'dsh-wh-primary', disabled: domainsSaving || !domainDraft.length, onClick: saveDomains }, domainsSaving ? '保存中…' : '保存领域'))) : null,
 				removeOpen ? h(Modal, { title: '移除' + master.name, onClose: function () { if (!masterBusy) setRemoveOpen(false); } },
 					h('p', null, '移除后将从智囊团与多师议事的选人列表中隐藏。对话、笔记、记忆卡和原始 Skill 会保留。'),
 					masterError ? h('p', { role: 'alert', className: 'dsh-wh-error' }, masterError) : null,
@@ -2010,8 +2007,8 @@ window.__ModuleLoader__.load({
 						),
 						h('div', { className: 'dsh-wh-master-tools' },
 							h('button', { type: 'button', className: 'dsh-wh-btn dsh-wh-domain-picker', title: domainNames.join('、') || '未分类', 'aria-label': '调整大师领域', disabled: masterBusy || domainsSaving,
-								onClick: function () { setDomainDraft(assignedDomains.slice()); setDomainsError(''); setDomainsOpen(true); } },
-								'所在领域：' + (domainNames.length > 2 ? domainNames[0] + '等' + domainNames.length + '个领域' : domainNames.join('、') || '未分类')),
+								onClick: function () { setDomainDraft(assignedDomains.slice(0, 1)); setDomainsError(''); setDomainsOpen(true); } },
+								'所在领域：' + (domainNames[0] || '未分类')),
 							master.removed ? h('button', { type: 'button', className: 'dsh-wh-btn', disabled: masterBusy, onClick: function () { return changeMaster('restore'); } }, '恢复大师') :
 							h('button', { type: 'button', className: 'dsh-wh-link is-danger', disabled: masterBusy, onClick: function () { setRemoveOpen(true); } }, '移除大师'),
 							!master.removed && master.active === false ? h('button', { type: 'button', className: 'dsh-wh-btn', disabled: masterBusy,
@@ -2878,7 +2875,7 @@ window.__ModuleLoader__.load({
 				'如果我已有 Skill，提示我直接把本机文件夹或 SKILL.md 的路径发到这场女娲对话，插件会打开复用预览。仅收到人名或新需求时才讨论调研。',
 				'我在智囊团选择了「' + tier + '」档。先了解我要谁、拿来干什么，并说明这一档的调研范围与相对成本。等我明确确认开始提炼再调研。',
 				'成品先放在我确认的草稿文件夹中，写出自包含的 <slug>-perspective/，包含 SKILL.md 和所需资料；不修改插件名册或已安装的 Skill 目录。',
-				'同目录生成 master.json，供导入时自动带入人物资料：id（小写短横线）、name、who（80 字）、helps（100 字）、line（64 字）、domain、also（可空）、source 为 nuwa。profile 包含 overview（360 字）、goodAt（1–5 条，每条 50 字）、questionExamples（1–5 条，每条 100 字）、method（160 字）、boundaries（160 字）。介绍用第三人称，写清可以帮用户做什么，不编造原话。',
+				'同目录生成 master.json，供导入时自动带入人物资料：id（小写短横线）、name、who（80 字）、helps（100 字）、line（64 字）、domain（只能一个）、source 为 nuwa。profile 包含 overview（360 字）、goodAt（1–5 条，每条 50 字）、questionExamples（1–5 条，每条 100 字）、method（160 字）、boundaries（160 字）。介绍用第三人称，写清可以帮用户做什么，不编造原话。',
 				'领域只能选择：' + domainList + '。',
 				'头像另存于 Skill 文件夹外，要求 1024×1024 彩色 JPEG，600 KB 以内。浅暖色纸纹、圆形细铜边、居中的写实手绘半身像，无文字水印。没有图像工具时，交付同规格的绘制提示词。',
 				'交付时给出草稿目录，提醒我把路径发回这场对话，直接导入；头像或卡片字段之后需要时再补。',

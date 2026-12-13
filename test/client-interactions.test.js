@@ -66,10 +66,10 @@ test('使用反馈面板显示群二维码与失效兜底入口', () => {
 	assert.match(issue.children[0], /GitHub Issues/)
 })
 
-test('详情页领域入口位于移除左侧，默认勾选当前领域并保存多选结果', async () => {
+test('详情页领域入口位于移除左侧，默认选中当前领域并只保存一个领域', async () => {
 	const calls = []
 	let changed
-	const master = { id: 'jung', name: '荣格', domain: 'psyche', also: 'cultivation', domains: ['psyche', 'cultivation'] }
+	const master = { id: 'jung', name: '荣格', domain: 'psyche', domains: ['psyche'] }
 	const client = loadClient({ fetch: async (route, request) => {
 		const body = JSON.parse(request.body); calls.push({ route, body })
 		return { ok: true, json: async () => ({ person: { ...master, domains: body.domains } }) }
@@ -80,20 +80,18 @@ test('详情页领域入口位于移除左侧，默认勾选当前领域并保�
 	assert.equal(tools.children[0].props['aria-label'], '调整大师领域')
 	assert.equal(tools.children[1].children[0], '移除大师')
 	tools.children[0].props.onClick()
-	const checkbox = (value) => matches(render(), (n) => n.type === 'input' && n.props.type === 'checkbox' && n.props.value === value)[0]
-	assert.equal(checkbox('psyche').props.checked, true)
-	assert.equal(checkbox('cultivation').props.checked, true)
-	assert.equal(checkbox('craft').props.checked, false)
-	checkbox('cultivation').props.onChange({ target: { checked: false } })
-	checkbox('craft').props.onChange({ target: { checked: true } })
+	const radio = (value) => matches(render(), (n) => n.type === 'input' && n.props.type === 'radio' && n.props.value === value)[0]
+	assert.equal(radio('psyche').props.checked, true)
+	assert.equal(radio('cultivation').props.checked, false)
+	radio('cultivation').props.onChange({ target: { checked: true } })
 	await matches(render(), (n) => n.children?.[0] === '保存领域')[0].props.onClick()
-	assert.deepEqual(calls, [{ route: '/api/dsh-wisdom-hall/master-domains', body: { id: 'jung', domains: ['psyche', 'craft'] } }])
-	assert.deepEqual(Array.from(changed.domains), ['psyche', 'craft'])
+	assert.deepEqual(calls, [{ route: '/api/dsh-wisdom-hall/master-domains', body: { id: 'jung', domains: ['cultivation'] } }])
+	assert.deepEqual(Array.from(changed.domains), ['cultivation'])
 })
 
-test('多师议事可按第三个已选领域筛选大师', () => {
+test('多师议事按大师唯一领域筛选', () => {
 	const client = loadClient()
-	const props = { domains: [{ id: 'wealth', name: '财富' }], people: [{ id: 'jung', name: '荣格', domain: 'psyche', also: 'cultivation', domains: ['psyche', 'cultivation', 'wealth'] }] }
+	const props = { domains: [{ id: 'wealth', name: '财富' }], people: [{ id: 'jung', name: '荣格', domain: 'wealth', domains: ['wealth'] }] }
 	const render = () => client.render('CouncilHall', props)
 	matches(render(), (n) => n.props?.['aria-label'] === '领域')[0].props.onChange({ target: { value: 'wealth' } })
 	assert.equal(matches(render(), (n) => n.props?.className?.startsWith('dsh-wh-council-person')).length, 1)

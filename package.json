@@ -1,6 +1,6 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.2.0-rc.8",
+  "version": "0.2.0-rc.9",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -45,6 +45,7 @@
     "docs/index.html",
     "docs/CONFIGURATION.md",
     "docs/CONTENT-POLICY.md",
+    "docs/AVATAR-SOURCES.md",
     "PRIVACY.md",
     "SECURITY.md",
     "/cordis.patch.yml",

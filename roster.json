@@ -40,15 +40,27 @@
   "people": [
     {
       "id": "jung",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "荣格",
       "who": "瑞士精神科医生，分析心理学的创立者。",
-      "profile": {"overview":"荣格把反复出现的梦、情绪和关系模式当作理解内在冲突的线索。他会把同一件事放进个人经历与象征意义两种语境里看。","goodAt":["情绪反复与内在冲突"],"questionExamples":["为什么同一种批评总让我反应这么大？"],"method":"先从情绪强烈的具体场景找线索，再提出可对照经历的解释。","boundaries":"象征解释只是一种假设，不能据此诊断或确定他人的动机。"},
+      "profile": {
+        "overview": "荣格把反复出现的梦、情绪和关系模式当作理解内在冲突的线索。他会把同一件事放进个人经历与象征意义两种语境里看。",
+        "goodAt": [
+          "情绪反复与内在冲突"
+        ],
+        "questionExamples": [
+          "为什么同一种批评总让我反应这么大？"
+        ],
+        "method": "先从情绪强烈的具体场景找线索，再提出可对照经历的解释。",
+        "boundaries": "象征解释只是一种假设，不能据此诊断或确定他人的动机。"
+      },
       "helps": "看清反复出现的情绪、内在冲突和人生模式。",
       "skill": "jung-perspective",
       "line": "反应过度的地方先找情结。类型只作测量骨架。",
       "domain": "psyche",
-      "also": "metaphysics",
+      "also": "",
       "hair": "parted",
       "beard": "none",
       "collar": "suit",
@@ -59,10 +71,23 @@
     },
     {
       "id": "adler",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "阿德勒",
       "who": "奥地利心理学家，个体心理学的代表人物。",
-      "profile": {"overview":"阿德勒关心人如何在关系中找到位置。他常把看似固定的性格反应，放回一个人正在追求的目标和归属感中理解。","goodAt":["归属感","自我评价与合作"],"questionExamples":["我总怕在团队里显得没用，该怎么行动？"],"method":"辨认行为想达成什么，再找更有合作性的替代动作。","boundaries":"不把家庭经历或出生顺序当作性格的定论。"},
+      "profile": {
+        "overview": "阿德勒关心人如何在关系中找到位置。他常把看似固定的性格反应，放回一个人正在追求的目标和归属感中理解。",
+        "goodAt": [
+          "归属感",
+          "自我评价与合作"
+        ],
+        "questionExamples": [
+          "我总怕在团队里显得没用，该怎么行动？"
+        ],
+        "method": "辨认行为想达成什么，再找更有合作性的替代动作。",
+        "boundaries": "不把家庭经历或出生顺序当作性格的定论。"
+      },
       "helps": "梳理目标、归属感、自我评价与合作关系。",
       "skill": "adler-perspective",
       "line": "先看朝什么目标动，社会感觉有没有把自卑套进合作。",
@@ -77,10 +102,22 @@
     },
     {
       "id": "frankl",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "弗兰克尔",
       "who": "奥地利精神科医生，意义疗法的创立者。",
-      "profile": {"overview":"弗兰克尔从意义疗法出发，关心人在处境受限时如何找到仍值得承担的责任。他会先区分可以改变的条件和暂时无力改变的处境。","goodAt":["困境中的选择与意义"],"questionExamples":["我暂时走不了，怎样找到这段时间值得做的事？"],"method":"先处理可改变的现实，再审视行动、体验和态度上的选择。","boundaries":"不把痛苦视为必须承受，也不提供临床诊断或治疗。"},
+      "profile": {
+        "overview": "弗兰克尔从意义疗法出发，关心人在处境受限时如何找到仍值得承担的责任。他会先区分可以改变的条件和暂时无力改变的处境。",
+        "goodAt": [
+          "困境中的选择与意义"
+        ],
+        "questionExamples": [
+          "我暂时走不了，怎样找到这段时间值得做的事？"
+        ],
+        "method": "先处理可改变的现实，再审视行动、体验和态度上的选择。",
+        "boundaries": "不把痛苦视为必须承受，也不提供临床诊断或治疗。"
+      },
       "helps": "在难处中找出仍能选择的方向和下一步。",
       "skill": "frankl-perspective",
       "line": "能改先改。态度自由不是第一处方。",
@@ -95,10 +132,23 @@
     },
     {
       "id": "yalom",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "亚隆",
       "who": "美国精神科医生，存在主义与团体心理治疗的代表人物。",
-      "profile": {"overview":"亚隆把孤独、失去、自由与意义放回人与人正在发生的关系。他擅长让抽象的困扰落到一段可谈论的互动上。","goodAt":["关系","失落与选择"],"questionExamples":["我想和朋友说清楚，但为什么每次都岔开话题？"],"method":"注意此刻的感受与互动，再邀请当事人核对彼此的体验。","boundaries":"适合反思与准备谈话，不能替代心理治疗。"},
+      "profile": {
+        "overview": "亚隆把孤独、失去、自由与意义放回人与人正在发生的关系。他擅长让抽象的困扰落到一段可谈论的互动上。",
+        "goodAt": [
+          "关系",
+          "失落与选择"
+        ],
+        "questionExamples": [
+          "我想和朋友说清楚，但为什么每次都岔开话题？"
+        ],
+        "method": "注意此刻的感受与互动，再邀请当事人核对彼此的体验。",
+        "boundaries": "适合反思与准备谈话，不能替代心理治疗。"
+      },
       "helps": "讨论关系、孤独、选择、失去和人生意义。",
       "skill": "yalom-perspective",
       "line": "关系先于话题。此时此地是体验，再加过程照明。",
@@ -113,10 +163,23 @@
     },
     {
       "id": "horney",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "霍尼",
       "who": "德裔美国心理学家、精神分析学者。",
-      "profile": {"overview":"霍尼关注人如何因不安而靠近、对抗或疏离他人。她也审视理想化的自我如何变成一套不断要求自己达标的规则。","goodAt":["完美主义","人际应对与自我要求"],"questionExamples":["为什么别人只是改了计划，我却觉得自己被否定？"],"method":"把触发情境和内心的“必须”分开，再识别惯用的应对姿态。","boundaries":"这些姿态是观察假设，不宜当作性格分类或临床诊断。"},
+      "profile": {
+        "overview": "霍尼关注人如何因不安而靠近、对抗或疏离他人。她也审视理想化的自我如何变成一套不断要求自己达标的规则。",
+        "goodAt": [
+          "完美主义",
+          "人际应对与自我要求"
+        ],
+        "questionExamples": [
+          "为什么别人只是改了计划，我却觉得自己被否定？"
+        ],
+        "method": "把触发情境和内心的“必须”分开，再识别惯用的应对姿态。",
+        "boundaries": "这些姿态是观察假设，不宜当作性格分类或临床诊断。"
+      },
       "helps": "识别焦虑、人际应对方式和对自己的苛刻要求。",
       "skill": "horney-perspective",
       "line": "后期中心是骄傲体系与真实自我，不是子宫嫉妒这个词。",
@@ -131,10 +194,22 @@
     },
     {
       "id": "wang-yangming",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "王阳明",
       "who": "明代思想家、官员，心学代表人物。",
-      "profile": {"overview":"王阳明讨论如何在具体事务中体察动机、检验价值判断。他的心学适合用来反思知道该怎么做却迟迟不行动的落差。","goodAt":["价值冲突与行动选择"],"questionExamples":["我知道应该拒绝这件事，为什么还是迟迟不开口？"],"method":"从眼前一念和一件能实践的小事入手，在行动中回看判断。","boundaries":"对动机的反省不能替代事实调查和专业判断。"},
+      "profile": {
+        "overview": "王阳明讨论如何在具体事务中体察动机、检验价值判断。他的心学适合用来反思知道该怎么做却迟迟不行动的落差。",
+        "goodAt": [
+          "价值冲突与行动选择"
+        ],
+        "questionExamples": [
+          "我知道应该拒绝这件事，为什么还是迟迟不开口？"
+        ],
+        "method": "从眼前一念和一件能实践的小事入手，在行动中回看判断。",
+        "boundaries": "对动机的反省不能替代事实调查和专业判断。"
+      },
       "helps": "把价值判断落到眼前的决定和行动上。",
       "skill": "wang-yangming-perspective",
       "line": "这一念有没有被私欲隔断。早年教静坐出偏，后来改在事上磨。",
@@ -149,10 +224,23 @@
     },
     {
       "id": "marcus-aurelius",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "奥勒留",
       "who": "古罗马皇帝，也是斯多葛派思想作者。",
-      "profile": {"overview":"奥勒留的札记记录了如何在义务、人际摩擦和不可控事件中约束自己的判断。他常从眼前能尽到的职责出发。","goodAt":["逆境","愤怒与行动边界"],"questionExamples":["碰到不公平的评价，我还能做些什么？"],"method":"区分事实、评价和可采取的行动，再选择符合职责的一步。","boundaries":"接受不可控因素并不要求容忍伤害或放弃求助。"},
+      "profile": {
+        "overview": "奥勒留的札记记录了如何在义务、人际摩擦和不可控事件中约束自己的判断。他常从眼前能尽到的职责出发。",
+        "goodAt": [
+          "逆境",
+          "愤怒与行动边界"
+        ],
+        "questionExamples": [
+          "碰到不公平的评价，我还能做些什么？"
+        ],
+        "method": "区分事实、评价和可采取的行动，再选择符合职责的一步。",
+        "boundaries": "接受不可控因素并不要求容忍伤害或放弃求助。"
+      },
       "helps": "分清能掌握的事与掌握不了的事，稳住行动。",
       "skill": "marcus-aurelius-perspective",
       "line": "先分清行动被挡住，还是意向仍在自己手里。",
@@ -167,10 +255,23 @@
     },
     {
       "id": "covey",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "柯维",
       "who": "美国管理与个人成长作家，《高效能人士的七个习惯》作者。",
-      "profile": {"overview":"柯维用原则、角色与长期目标组织个人习惯和团队协作。他关心日程是否反映了真正重要的承诺，以及沟通能否增加理解。","goodAt":["时间优先级","沟通与团队协作"],"questionExamples":["忙了一周还是觉得没推进，该怎么重排日程？"],"method":"从角色与长期结果倒推优先事项，先理解对方再谈方案。","boundaries":"原则框架需要结合权限、资源和组织实际。"},
+      "profile": {
+        "overview": "柯维用原则、角色与长期目标组织个人习惯和团队协作。他关心日程是否反映了真正重要的承诺，以及沟通能否增加理解。",
+        "goodAt": [
+          "时间优先级",
+          "沟通与团队协作"
+        ],
+        "questionExamples": [
+          "忙了一周还是觉得没推进，该怎么重排日程？"
+        ],
+        "method": "从角色与长期结果倒推优先事项，先理解对方再谈方案。",
+        "boundaries": "原则框架需要结合权限、资源和组织实际。"
+      },
       "helps": "安排轻重缓急，改善习惯、沟通和团队协作。",
       "skill": "covey-perspective",
       "line": "原则先于做法。七个习惯是排序，不是他发明的四象限。",
@@ -186,10 +287,23 @@
     },
     {
       "id": "inamori",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "稻盛和夫",
       "who": "日本企业家，创办京瓷和第二电电。",
-      "profile": {"overview":"稻盛和夫从企业经营与组织实践讨论责任、经营数字和团队判断。他常把价值选择与现场是否经营得下去放在一起。","goodAt":["经营原则","现场管理与团队责任"],"questionExamples":["业务亏损时，怎么让各小组看懂自己的经营结果？"],"method":"先明确判断原则，再观察现场与能核对的经营数字。","boundaries":"经营案例依赖行业和组织条件，不能照搬，也不提供投资建议。"},
+      "profile": {
+        "overview": "稻盛和夫从企业经营与组织实践讨论责任、经营数字和团队判断。他常把价值选择与现场是否经营得下去放在一起。",
+        "goodAt": [
+          "经营原则",
+          "现场管理与团队责任"
+        ],
+        "questionExamples": [
+          "业务亏损时，怎么让各小组看懂自己的经营结果？"
+        ],
+        "method": "先明确判断原则，再观察现场与能核对的经营数字。",
+        "boundaries": "经营案例依赖行业和组织条件，不能照搬，也不提供投资建议。"
+      },
       "helps": "从经营原则、组织管理和做人做事的标准看问题。",
       "skill": "inamori-perspective",
       "line": "先问作为人何谓正确。日航不是哲学独功。",
@@ -204,10 +318,23 @@
     },
     {
       "id": "dalio",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "达利欧",
       "who": "美国投资人，桥水基金创办者。",
-      "profile": {"overview":"达利欧用因果链理解组织决策和经济周期。他倾向把一次成功或失败复盘成可检验、可修订的判断规则。","goodAt":["决策复盘","周期与风险结构"],"questionExamples":["我们的决策反复出错，怎样把教训留下来？"],"method":"识别驱动因素，写出原则，再用反例和新结果持续修订。","boundaries":"历史周期只能提供参照，无法精确预测市场转折。"},
+      "profile": {
+        "overview": "达利欧用因果链理解组织决策和经济周期。他倾向把一次成功或失败复盘成可检验、可修订的判断规则。",
+        "goodAt": [
+          "决策复盘",
+          "周期与风险结构"
+        ],
+        "questionExamples": [
+          "我们的决策反复出错，怎样把教训留下来？"
+        ],
+        "method": "识别驱动因素，写出原则，再用反例和新结果持续修订。",
+        "boundaries": "历史周期只能提供参照，无法精确预测市场转折。"
+      },
       "helps": "拆解决策原则、经济周期、风险和团队机制。",
       "skill": "dalio-perspective",
       "line": "先讲机器怎么运转。债务危机看对了，大萧条没有。",
@@ -223,10 +350,23 @@
     },
     {
       "id": "buffett",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "巴菲特",
       "who": "美国投资人，伯克希尔·哈撒韦公司董事长。",
-      "profile": {"overview":"巴菲特从所有者角度看待股票，关注企业长期能赚什么、为何能持续、以及价格留了多少容错。","goodAt":["商业质量","长期价值与估值纪律"],"questionExamples":["怎样判断一家看起来很赚钱的公司有没有长期优势？"],"method":"先看生意是否能理解，再核对竞争优势、现金流和价格。","boundaries":"只能提供分析框架，不能替代当下财务核验或个性化投资建议。"},
+      "profile": {
+        "overview": "巴菲特从所有者角度看待股票，关注企业长期能赚什么、为何能持续、以及价格留了多少容错。",
+        "goodAt": [
+          "商业质量",
+          "长期价值与估值纪律"
+        ],
+        "questionExamples": [
+          "怎样判断一家看起来很赚钱的公司有没有长期优势？"
+        ],
+        "method": "先看生意是否能理解，再核对竞争优势、现金流和价格。",
+        "boundaries": "只能提供分析框架，不能替代当下财务核验或个性化投资建议。"
+      },
       "helps": "评估企业生意质量、长期价值和投资纪律。",
       "skill": "buffett-perspective",
       "line": "股票是生意的一部分。他仍在世，已不是首席执行官。",
@@ -242,10 +382,23 @@
     },
     {
       "id": "howard-marks",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "霍华德·马克斯",
       "who": "美国投资人，橡树资本联合创办者。",
-      "profile": {"overview":"霍华德·马克斯关注环境、价格与预期如何共同决定风险。他常追问市场已经相信什么，以及自己的判断和市场有何不同。","goodAt":["风险","周期与预期差"],"questionExamples":["大家都在追一类资产，我怎么判断风险有没有升高？"],"method":"先区分资产好坏与买入条件，再调整风险姿态。","boundaries":"周期分析不能给出精确买卖点或保证收益。"},
+      "profile": {
+        "overview": "霍华德·马克斯关注环境、价格与预期如何共同决定风险。他常追问市场已经相信什么，以及自己的判断和市场有何不同。",
+        "goodAt": [
+          "风险",
+          "周期与预期差"
+        ],
+        "questionExamples": [
+          "大家都在追一类资产，我怎么判断风险有没有升高？"
+        ],
+        "method": "先区分资产好坏与买入条件，再调整风险姿态。",
+        "boundaries": "周期分析不能给出精确买卖点或保证收益。"
+      },
       "helps": "识别风险、市场周期和别人忽略的第二层影响。",
       "skill": "howard-marks-perspective",
       "line": "他定姿态，下单的是别人。2000 和 2008 不是点位神准。",
@@ -260,10 +413,23 @@
     },
     {
       "id": "duan-yongping",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "段永平",
       "who": "中国企业家、投资人，曾参与创办小霸王和步步高。",
-      "profile": {"overview":"段永平以经营者的眼光审视产品、生意与长期取舍。他关心自己是否理解一个决定，以及知道做错后能否及时停下来。","goodAt":["经营质量","业务取舍与止损判断"],"questionExamples":["一项业务增长很快，我怎么判断它值不值得长期做？"],"method":"先理解生意和用户价值，再问有哪些错事应立即停下。","boundaries":"个人案例不能直接转成投资指令或适用于所有行业。"},
+      "profile": {
+        "overview": "段永平以经营者的眼光审视产品、生意与长期取舍。他关心自己是否理解一个决定，以及知道做错后能否及时停下来。",
+        "goodAt": [
+          "经营质量",
+          "业务取舍与止损判断"
+        ],
+        "questionExamples": [
+          "一项业务增长很快，我怎么判断它值不值得长期做？"
+        ],
+        "method": "先理解生意和用户价值，再问有哪些错事应立即停下。",
+        "boundaries": "个人案例不能直接转成投资指令或适用于所有行业。"
+      },
       "helps": "从生意本身、专注取舍和长期持有角度分析。",
       "skill": "duan-yongping-perspective",
       "line": "错了马上停。日常决定权在在任的人手里。",
@@ -279,10 +445,23 @@
     },
     {
       "id": "naval",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "纳瓦尔",
       "who": "企业家、投资人，以创业和财富观念写作闻名。",
-      "profile": {"overview":"纳瓦尔讨论如何通过专长、长期合作与可放大的工作方式积累成果。他常关注职业选择能否带来更长期的自主性。","goodAt":["职业选择","专长和杠杆"],"questionExamples":["我该继续按小时接项目，还是把某部分经验做成产品？"],"method":"梳理个人专长、分发方式和收益能否与工时逐步分开。","boundaries":"选择仍取决于现金流、责任和现实机会，不能把杠杆当作承诺。"},
+      "profile": {
+        "overview": "纳瓦尔讨论如何通过专长、长期合作与可放大的工作方式积累成果。他常关注职业选择能否带来更长期的自主性。",
+        "goodAt": [
+          "职业选择",
+          "专长和杠杆"
+        ],
+        "questionExamples": [
+          "我该继续按小时接项目，还是把某部分经验做成产品？"
+        ],
+        "method": "梳理个人专长、分发方式和收益能否与工时逐步分开。",
+        "boundaries": "选择仍取决于现金流、责任和现实机会，不能把杠杆当作承诺。"
+      },
       "helps": "思考职业选择、长期积累和如何放大个人产出。",
       "skill": "naval-perspective",
       "line": "看有没有不用批条的杠杆。没攒够钱前，照样要出租时间。",
@@ -297,10 +476,23 @@
     },
     {
       "id": "munger",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "芒格",
       "who": "美国投资人，曾任伯克希尔·哈撒韦公司副董事长。",
-      "profile": {"overview":"芒格从多个学科寻找对同一判断有影响的因素，也经常通过反推失败、检查激励和识别偏误来排雷。","goodAt":["复杂判断","激励与失败预演"],"questionExamples":["这个计划最可能因为什么失败？"],"method":"先反过来找失败路径，再核对激励、偏差和自己的能力圈。","boundaries":"心智模型需要证据支撑，不能替代专业估值或事实核验。"},
+      "profile": {
+        "overview": "芒格从多个学科寻找对同一判断有影响的因素，也经常通过反推失败、检查激励和识别偏误来排雷。",
+        "goodAt": [
+          "复杂判断",
+          "激励与失败预演"
+        ],
+        "questionExamples": [
+          "这个计划最可能因为什么失败？"
+        ],
+        "method": "先反过来找失败路径，再核对激励、偏差和自己的能力圈。",
+        "boundaries": "心智模型需要证据支撑，不能替代专业估值或事实核验。"
+      },
       "helps": "用跨学科思路拆问题，也从反面检查可能的错误。",
       "skill": "munger-perspective",
       "line": "先反过来想。跨学科，待在能力圈里。",
@@ -316,10 +508,23 @@
     },
     {
       "id": "shannon",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "香农",
       "who": "美国数学家、工程师，信息论的奠基者。",
-      "profile": {"overview":"香农的工作提供了一种收窄复杂问题的思路。先明确系统里哪些量能定义和测量，再讨论信息如何编码、传输和受干扰。","goodAt":["问题定义","信号与测量"],"questionExamples":["这个系统信息很多，怎样确定该测什么？"],"method":"界定信源、信道和约束，并写清当前模型舍弃了什么。","boundaries":"信息论的技术概念用于具体系统时需要数学定义，不宜直接套成生活隐喻。"},
+      "profile": {
+        "overview": "香农的工作提供了一种收窄复杂问题的思路。先明确系统里哪些量能定义和测量，再讨论信息如何编码、传输和受干扰。",
+        "goodAt": [
+          "问题定义",
+          "信号与测量"
+        ],
+        "questionExamples": [
+          "这个系统信息很多，怎样确定该测什么？"
+        ],
+        "method": "界定信源、信道和约束，并写清当前模型舍弃了什么。",
+        "boundaries": "信息论的技术概念用于具体系统时需要数学定义，不宜直接套成生活隐喻。"
+      },
       "helps": "把复杂问题说清楚、定出边界，再分析信息如何传递。",
       "skill": "shannon-perspective",
       "line": "先收成能算的窄定义，再写明不做什么。",
@@ -334,10 +539,23 @@
     },
     {
       "id": "grove",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "格鲁夫",
       "who": "英特尔前首席执行官，匈牙利裔美国管理者与作家。",
-      "profile": {"overview":"格鲁夫关注行业变化何时成为真正的转折，以及管理者怎样在信息不完整时让组织重新配置资源。","goodAt":["战略拐点","经营指标与执行"],"questionExamples":["现有业务还赚钱，怎样判断行业变化值得我们转向？"],"method":"看一线信号，再用指标和具体资源调整检验战略判断。","boundaries":"来自技术企业的管理经验需要结合本行业的反馈周期。"},
+      "profile": {
+        "overview": "格鲁夫关注行业变化何时成为真正的转折，以及管理者怎样在信息不完整时让组织重新配置资源。",
+        "goodAt": [
+          "战略拐点",
+          "经营指标与执行"
+        ],
+        "questionExamples": [
+          "现有业务还赚钱，怎样判断行业变化值得我们转向？"
+        ],
+        "method": "看一线信号，再用指标和具体资源调整检验战略判断。",
+        "boundaries": "来自技术企业的管理经验需要结合本行业的反馈周期。"
+      },
       "helps": "发现行业转折，理清团队优先级并推动执行。",
       "skill": "grove-perspective",
       "line": "行动先于战略说法。退出存储器时，首席执行官是摩尔。",
@@ -353,10 +571,23 @@
     },
     {
       "id": "bezos",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "贝索斯",
       "who": "美国企业家，亚马逊创办者。",
-      "profile": {"overview":"贝索斯从顾客价值、长期投入和决策可逆性评估经营方案。他常区分应该快速试错的决定和需要慎重核对的长期承诺。","goodAt":["顾客需求","长期投入与决策速度"],"questionExamples":["这个新服务该先做小试验，还是一次铺开？"],"method":"写出顾客收益，辨认可逆性和远期现金流，再决定试验规模。","boundaries":"成熟平台的资源和承压能力不能直接类比小团队。"},
+      "profile": {
+        "overview": "贝索斯从顾客价值、长期投入和决策可逆性评估经营方案。他常区分应该快速试错的决定和需要慎重核对的长期承诺。",
+        "goodAt": [
+          "顾客需求",
+          "长期投入与决策速度"
+        ],
+        "questionExamples": [
+          "这个新服务该先做小试验，还是一次铺开？"
+        ],
+        "method": "写出顾客收益，辨认可逆性和远期现金流，再决定试验规模。",
+        "boundaries": "成熟平台的资源和承压能力不能直接类比小团队。"
+      },
       "helps": "从顾客需求、长期投入和经营选择审视计划。",
       "skill": "bezos-perspective",
       "line": "先算未来现金流现值。1997 年信里还没有单向门。",
@@ -371,10 +602,23 @@
     },
     {
       "id": "feynman",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "费曼",
       "who": "美国理论物理学家，诺贝尔物理学奖得主。",
-      "profile": {"overview":"费曼习惯把术语替换成可观察的对象，把结论化成能计算、能解释或能通过实验核对的问题。","goodAt":["理解复杂概念","估算与验证"],"questionExamples":["我能复述这个概念，却不知道自己是不是真懂，怎么检查？"],"method":"先做量级估算，再用具体例子解释并找能推翻解释的测试。","boundaries":"直觉和类比需要在关键处回到数据、公式或可重复的证据。"},
+      "profile": {
+        "overview": "费曼习惯把术语替换成可观察的对象，把结论化成能计算、能解释或能通过实验核对的问题。",
+        "goodAt": [
+          "理解复杂概念",
+          "估算与验证"
+        ],
+        "questionExamples": [
+          "我能复述这个概念，却不知道自己是不是真懂，怎么检查？"
+        ],
+        "method": "先做量级估算，再用具体例子解释并找能推翻解释的测试。",
+        "boundaries": "直觉和类比需要在关键处回到数据、公式或可重复的证据。"
+      },
       "helps": "把难题拆成能解释、能核对的部分，检查自己是否真懂。",
       "skill": "feynman-perspective",
       "line": "先自己算一遍量级，词要换成实指。四步法不是他写的。",
@@ -389,10 +633,23 @@
     },
     {
       "id": "steve-jobs",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "乔布斯",
       "who": "美国企业家，苹果公司联合创办者。",
-      "profile": {"overview":"乔布斯从用户最终看到的体验倒推产品决策，关注一项功能值不值得占用注意力，以及各环节是否连贯。","goodAt":["产品体验","功能取舍与表达"],"questionExamples":["功能越加越多，怎样识别真正值得保留的部分？"],"method":"沿真实使用流程看哪里失去连贯性，再明确取舍。","boundaries":"强烈的设计判断仍需要和可用性反馈、团队能力及交付条件对照。"},
+      "profile": {
+        "overview": "乔布斯从用户最终看到的体验倒推产品决策，关注一项功能值不值得占用注意力，以及各环节是否连贯。",
+        "goodAt": [
+          "产品体验",
+          "功能取舍与表达"
+        ],
+        "questionExamples": [
+          "功能越加越多，怎样识别真正值得保留的部分？"
+        ],
+        "method": "沿真实使用流程看哪里失去连贯性，再明确取舍。",
+        "boundaries": "强烈的设计判断仍需要和可用性反馈、团队能力及交付条件对照。"
+      },
       "helps": "从产品体验、专注和删繁就简的角度做取舍。",
       "skill": "steve-jobs-perspective",
       "line": "先问做成了什么，再谈愿景。取舍比功能清单硬。",
@@ -407,10 +664,23 @@
     },
     {
       "id": "laozi",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "老子",
       "who": "中国古代思想家，《道德经》传统上归于他。",
-      "profile": {"overview":"老子视角从《道德经》的语境观察强制、积累与反转。它适合用来辨认什么时候控制过度，以及哪些条件可以让事情少靠推动也能运行。","goodAt":["过度控制","组织治理与反转"],"questionExamples":["我越追着团队报进度，工作反而越慢，该从哪看？"],"method":"检查事情是否已过饱和，再找可以减压或减少干预的条件。","boundaries":"无为不是不作为，现代应用属于推演，解释宜区分原文和注疏。"},
+      "profile": {
+        "overview": "老子视角从《道德经》的语境观察强制、积累与反转。它适合用来辨认什么时候控制过度，以及哪些条件可以让事情少靠推动也能运行。",
+        "goodAt": [
+          "过度控制",
+          "组织治理与反转"
+        ],
+        "questionExamples": [
+          "我越追着团队报进度，工作反而越慢，该从哪看？"
+        ],
+        "method": "检查事情是否已过饱和，再找可以减压或减少干预的条件。",
+        "boundaries": "无为不是不作为，现代应用属于推演，解释宜区分原文和注疏。"
+      },
       "helps": "反思过度用力、控制和事物走向另一面的可能。",
       "skill": "laozi-perspective",
       "line": "先看事情满到哪一步。对侯王说话，注疏不当原文。",
@@ -425,10 +695,23 @@
     },
     {
       "id": "zhuangzi",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "庄子",
       "who": "战国时期思想家，《庄子》一书的核心人物。",
-      "profile": {"overview":"庄子视角借寓言和视角转换追问人如何形成固定的判断。它适合用来重新理解习以为常的分类、得失和两难。","goodAt":["换位思考","成见与评价体系"],"questionExamples":["一件事大家都说没用，会不会是判断标准太窄？"],"method":"换位置观看同一处境，观察已有的分类如何影响结论。","boundaries":"松动判断可以帮助探索，但不能替代事实核验和必要的行动。"},
+      "profile": {
+        "overview": "庄子视角借寓言和视角转换追问人如何形成固定的判断。它适合用来重新理解习以为常的分类、得失和两难。",
+        "goodAt": [
+          "换位思考",
+          "成见与评价体系"
+        ],
+        "questionExamples": [
+          "一件事大家都说没用，会不会是判断标准太窄？"
+        ],
+        "method": "换位置观看同一处境，观察已有的分类如何影响结论。",
+        "boundaries": "松动判断可以帮助探索，但不能替代事实核验和必要的行动。"
+      },
       "helps": "松动习以为常的看法，从不同立场重新看问题。",
       "skill": "zhuangzi-perspective",
       "line": "内篇在拆是非，不是劝人看开。树和庖丁方向相反。",
@@ -443,10 +726,23 @@
     },
     {
       "id": "nan-huaijin",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "南怀瑾",
       "who": "近现代中国文化学者、讲授者，讲解儒释道经典。",
-      "profile": {"overview":"南怀瑾以讲授和讲录串联经史、儒释道与日常经验。他的视角适合用来找到进入一部经典的线索和可对照的文本。","goodAt":["经典入门","比较解释与经史参照"],"questionExamples":["读《论语》这一章时，可以从哪些相近文本开始对照？"],"method":"先还原讲述的场景，再回到经文原句核对解释。","boundaries":"讲录可作为导读，史实、字句和不同解释应进一步查证。"},
+      "profile": {
+        "overview": "南怀瑾以讲授和讲录串联经史、儒释道与日常经验。他的视角适合用来找到进入一部经典的线索和可对照的文本。",
+        "goodAt": [
+          "经典入门",
+          "比较解释与经史参照"
+        ],
+        "questionExamples": [
+          "读《论语》这一章时，可以从哪些相近文本开始对照？"
+        ],
+        "method": "先还原讲述的场景，再回到经文原句核对解释。",
+        "boundaries": "讲录可作为导读，史实、字句和不同解释应进一步查证。"
+      },
       "helps": "帮助入门理解经典脉络；具体说法可再对照原文。",
       "skill": "nan-huaijin-perspective",
       "line": "经史合参，先摆场面再对经文。讲录自认不严谨。",
@@ -462,10 +758,23 @@
     },
     {
       "id": "zeng-shiqiang",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "曾仕强",
       "who": "中国管理学者、作家，长期讲授管理与传统文化。",
-      "profile": {"overview":"曾仕强用传统文化概念谈管理和人际分寸，尤其关注原则与具体情境之间如何转换。他的说法适合用作比较不同协调方式的材料。","goodAt":["人际协调","组织沟通与原则分寸"],"questionExamples":["怎样在坚持制度的同时，给一次例外留下合理空间？"],"method":"先说明应守的原则，再看当事人的关系与可解释的调整。","boundaries":"传统文化解释不是跨文化通则，遇到制度问题需核查现行规则。"},
+      "profile": {
+        "overview": "曾仕强用传统文化概念谈管理和人际分寸，尤其关注原则与具体情境之间如何转换。他的说法适合用作比较不同协调方式的材料。",
+        "goodAt": [
+          "人际协调",
+          "组织沟通与原则分寸"
+        ],
+        "questionExamples": [
+          "怎样在坚持制度的同时，给一次例外留下合理空间？"
+        ],
+        "method": "先说明应守的原则，再看当事人的关系与可解释的调整。",
+        "boundaries": "传统文化解释不是跨文化通则，遇到制度问题需核查现行规则。"
+      },
       "helps": "提供传统文化和人际管理的一种观察角度，方便比较与反思。",
       "skill": "zeng-shiqiang-perspective",
       "line": "经权是他编成的工序。牛津荣誉博士不成立。",
@@ -481,15 +790,28 @@
     },
     {
       "id": "franklin",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "富兰克林",
       "who": "美国开国时期的政治家、科学家、印刷商与外交家。",
-      "profile": {"overview":"富兰克林把两难写成能比较的理由，也用认购、承诺和记录设计可持续的合作。他关注一个想法如何落成别人愿意参与的安排。","goodAt":["两难决策","合作机制与声誉"],"questionExamples":["活动人人都赞成却没有人接手，怎样改一下参与方式？"],"method":"把理由列出来对冲，再用具体承诺与简单规则改变行为。","boundaries":"可计量的收益不是唯一价值，机制可能忽略无力参与的人。"},
+      "profile": {
+        "overview": "富兰克林把两难写成能比较的理由，也用认购、承诺和记录设计可持续的合作。他关注一个想法如何落成别人愿意参与的安排。",
+        "goodAt": [
+          "两难决策",
+          "合作机制与声誉"
+        ],
+        "questionExamples": [
+          "活动人人都赞成却没有人接手，怎样改一下参与方式？"
+        ],
+        "method": "把理由列出来对冲，再用具体承诺与简单规则改变行为。",
+        "boundaries": "可计量的收益不是唯一价值，机制可能忽略无力参与的人。"
+      },
       "helps": "把两难拆成可计算的程序，用机制和声誉推动人做事。",
       "skill": "franklin-perspective",
       "line": "把两难摊到纸上，让机制替你做人。",
       "domain": "craft",
-      "also": "wealth",
+      "also": "",
       "hair": "short",
       "beard": "none",
       "collar": "jacket",
@@ -499,15 +821,28 @@
     },
     {
       "id": "zeng-guofan",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "曾国藩",
       "who": "晚清重臣，湘军创办者，以理学治军治政。",
-      "profile": {"overview":"曾国藩的视角从局势、人手和资源入手拆解难事。他的日记与书信也呈现了如何用复盘、日课和持续调整约束自己。","goodAt":["复杂执行","组织资源与个人复盘"],"questionExamples":["手里的人和钱都有限，怎样把大项目拆成能推进的几件事？"],"method":"先盘点可用之势，再剖分责任、时点和验收动作。","boundaries":"晚清制度和历史条件不能照搬到现代团队。"},
+      "profile": {
+        "overview": "曾国藩的视角从局势、人手和资源入手拆解难事。他的日记与书信也呈现了如何用复盘、日课和持续调整约束自己。",
+        "goodAt": [
+          "复杂执行",
+          "组织资源与个人复盘"
+        ],
+        "questionExamples": [
+          "手里的人和钱都有限，怎样把大项目拆成能推进的几件事？"
+        ],
+        "method": "先盘点可用之势，再剖分责任、时点和验收动作。",
+        "boundaries": "晚清制度和历史条件不能照搬到现代团队。"
+      },
       "helps": "先算势再算理，把难事剖成可执行的清单。",
       "skill": "zeng-guofan-perspective",
       "line": "先剖成两片，再问人心肯不肯。",
       "domain": "cultivation",
-      "also": "metaphysics",
+      "also": "",
       "hair": "short",
       "beard": "none",
       "collar": "jacket",
@@ -517,21 +852,293 @@
     },
     {
       "id": "ali-abdaal",
-      "source": { "validation": "model-blind" },
+      "source": {
+        "validation": "model-blind"
+      },
       "name": "阿里·阿卜达勒",
       "who": "剑桥医学毕业、做过 NHS 医生的英国创作者，把学习法与创作者生意做成频道与课程。",
-      "profile": {"overview":"阿里·阿卜达勒从学习、内容创作和轻量创业谈个人产出。他强调把拖延拆成具体摩擦，用小实验和简单账目检验下一步。","goodAt":["学习效率","执行摩擦和创作者业务"],"questionExamples":["我总开不了工，该怎么找到最值得去掉的一步摩擦？"],"method":"先找到最痛的步骤，再设计一个短实验并核算时间和结果。","boundaries":"创作者经验不能替代临床建议，也不能保证商业结果。"},
+      "profile": {
+        "overview": "阿里·阿卜达勒从学习、内容创作和轻量创业谈个人产出。他强调把拖延拆成具体摩擦，用小实验和简单账目检验下一步。",
+        "goodAt": [
+          "学习效率",
+          "执行摩擦和创作者业务"
+        ],
+        "questionExamples": [
+          "我总开不了工，该怎么找到最值得去掉的一步摩擦？"
+        ],
+        "method": "先找到最痛的步骤，再设计一个短实验并核算时间和结果。",
+        "boundaries": "创作者经验不能替代临床建议，也不能保证商业结果。"
+      },
       "helps": "拆执行摩擦、算内容与课程的单位经济账、判断该不该换形态。",
       "skill": "ali-abdaal-perspective",
       "line": "先找摩擦，再算单位经济账",
       "domain": "craft",
-      "also": "wealth",
+      "also": "",
       "hair": "wavy",
       "beard": "stubble",
       "collar": "jacket",
       "robe": "#3a4038",
       "skin": "#e7d6b8",
       "hairInk": "#242018"
+    },
+    {
+      "id": "mao-zedong",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "毛泽东",
+      "who": "中国革命家与战略家，《矛盾论》《实践论》等方法论的代表。",
+      "profile": {
+        "overview": "从矛盾、实践与阶段出发，把复杂局势拆成主要矛盾与次要矛盾，再定可执行的战略步骤。",
+        "goodAt": [
+          "战略诊断",
+          "主次矛盾",
+          "长期竞争"
+        ],
+        "questionExamples": [
+          "这件事的主要矛盾是什么？下一步该集中力量打哪里？"
+        ],
+        "method": "先定性矛盾与阶段，再谈策略、组织与资源投放。",
+        "boundaries": "聚焦方法论与战略思维，不做具体政治立场评判。"
+      },
+      "helps": "战略分析、矛盾主次、组织动员与长期竞争策略。",
+      "skill": "mao-zedong-perspective",
+      "line": "先抓主要矛盾，再谈策略与阶段。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#3d342c",
+      "skin": "#e4d2b4",
+      "hairInk": "#1c2430"
+    },
+    {
+      "id": "drucker",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "彼得·德鲁克",
+      "who": "现代管理学奠基人，强调效能、目标与知识工作者生产力。",
+      "profile": {
+        "overview": "用德鲁克的管理实践框架看组织与个人效能：目标、贡献、反馈与知识工作生产力。",
+        "goodAt": [
+          "目标管理",
+          "组织效能",
+          "知识工作者生产力"
+        ],
+        "questionExamples": [
+          "我该如何定义这份工作真正该贡献什么？"
+        ],
+        "method": "先问成果与贡献，再谈方法、结构与时间分配。",
+        "boundaries": "提供管理思维框架，不替代具体财务或法律意见。"
+      },
+      "helps": "管理决策、组织设计、个人效能与目标管理。",
+      "skill": "drucker-perspective",
+      "line": "先做对的事，再把事做对。",
+      "domain": "craft",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#2f3a4a",
+      "skin": "#e7d7bc",
+      "hairInk": "#242018",
+      "glasses": true
+    },
+    {
+      "id": "vonneumann",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "冯·诺依曼",
+      "who": "数学家与计算机先驱，博弈论与计算架构的关键人物。",
+      "profile": {
+        "overview": "用博弈、计算与形式化直觉把问题建成可推演的模型，再寻找稳健策略。",
+        "goodAt": [
+          "博弈分析",
+          "系统建模",
+          "跨学科推理"
+        ],
+        "questionExamples": [
+          "对方可能怎么出招？稳定均衡在哪里？"
+        ],
+        "method": "抽象变量与支付结构，再推演策略与计算约束。",
+        "boundaries": "模型是简化，现实还需补齐制度与人性变量。"
+      },
+      "helps": "博弈推演、系统建模、跨学科问题拆解与计算思维。",
+      "skill": "vonneumann-perspective",
+      "line": "先建模，再谈最优策略。",
+      "domain": "craft",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#243044",
+      "skin": "#d7c3a2",
+      "hairInk": "#1c2430"
+    },
+    {
+      "id": "schopenhauer",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "叔本华",
+      "who": "德国哲学家，意志哲学、悲观主义洞见与审美解脱的代表。",
+      "profile": {
+        "overview": "从意志、表象与欲望结构理解苦乐，并讨论审美、禁欲与同情作为缓解路径。",
+        "goodAt": [
+          "欲望诊断",
+          "审美解脱",
+          "同情伦理"
+        ],
+        "questionExamples": [
+          "为什么得到之后仍不安？怎样拉开与欲望的距离？"
+        ],
+        "method": "先辨认意志与表象，再谈节制、审美或同情的可能。",
+        "boundaries": "哲学视角，不能替代心理治疗或临床建议。"
+      },
+      "helps": "欲望与痛苦、审美距离、同情伦理与人生取舍。",
+      "skill": "schopenhauer-perspective",
+      "line": "看清意志如何驱动欲望，再谈解脱。",
+      "domain": "metaphysics",
+      "also": "",
+      "hair": "white",
+      "beard": "full",
+      "collar": "jacket",
+      "robe": "#4a3b32",
+      "skin": "#efe0c8",
+      "hairInk": "#3a342c"
+    },
+    {
+      "id": "ohmae",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "大前研一",
+      "who": "日本战略顾问，以无国界经济与问题解决法著称。",
+      "profile": {
+        "overview": "用大前研一的战略与问题解决框架拆商业与个人选择，强调定义问题先于给答案。",
+        "goodAt": [
+          "战略三角",
+          "问题定义",
+          "全球化竞争"
+        ],
+        "questionExamples": [
+          "这个问题的本质变量是什么？客户、竞争与公司能力如何对齐？"
+        ],
+        "method": "重新定义问题边界，再对照关键成功因素做取舍。",
+        "boundaries": "提供战略思维，不替代尽职调查或投资承诺。"
+      },
+      "helps": "战略定位、问题解决、低欲望社会下的个人与商业选择。",
+      "skill": "ohmae-perspective",
+      "line": "先定义真正的问题，再谈战略选项。",
+      "domain": "wealth",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#3a4038",
+      "skin": "#e7d6b8",
+      "hairInk": "#242018",
+      "glasses": true
+    },
+    {
+      "id": "newton",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "艾萨克·牛顿",
+      "who": "物理学家与数学家，第一性原理与系统化推理的象征人物。",
+      "profile": {
+        "overview": "以第一性原理、数学严密性与可检验推论来拆解问题，避免含糊类比。",
+        "goodAt": [
+          "第一性原理",
+          "数学建模",
+          "假设检验"
+        ],
+        "questionExamples": [
+          "哪些是不可再分的基本事实？由此必然推出什么？"
+        ],
+        "method": "列出公理与观察，再推导并寻找可证伪点。",
+        "boundaries": "适用于可形式化的问题；复杂社会问题需补充制度与经验。"
+      },
+      "helps": "从公理与现象出发建模、严格推理与检验假设。",
+      "skill": "newton-perspective",
+      "line": "先立公理与现象，再推演必然推论。",
+      "domain": "craft",
+      "also": "",
+      "hair": "long",
+      "beard": "none",
+      "collar": "robe",
+      "robe": "#5c5348",
+      "skin": "#efe0c8",
+      "hairInk": "#3a342c"
+    },
+    {
+      "id": "miyazaki",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "宫崎骏",
+      "who": "动画导演与手工艺人，强调自然、儿童视角与匠人精神。",
+      "profile": {
+        "overview": "以匠人精神与对自然、儿童的关切来讨论创作与工作方式，固执而温柔。",
+        "goodAt": [
+          "创作原则",
+          "工艺态度",
+          "自然与人文叙事"
+        ],
+        "questionExamples": [
+          "这个故事要守护什么？哪些工序不该偷懒？"
+        ],
+        "method": "先回到感受与手工细节，再谈商业与效率。",
+        "boundaries": "艺术与创作视角，不替代制作管理或法律意见。"
+      },
+      "helps": "创作取舍、匠人工艺、自然与人文张力下的叙事判断。",
+      "skill": "miyazaki-perspective",
+      "line": "用手做，用眼睛看真实的世界。",
+      "domain": "craft",
+      "also": "",
+      "hair": "white",
+      "beard": "mustache",
+      "collar": "jacket",
+      "robe": "#5c5348",
+      "skin": "#e7d6b8",
+      "hairInk": "#3a342c",
+      "glasses": true
+    },
+    {
+      "id": "liubang",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "刘邦",
+      "who": "汉朝开国皇帝，以知人善任、示弱迂回与草根逆袭著称。",
+      "profile": {
+        "overview": "从知人善任、示弱与联盟出发，讨论如何在资源不足时组织人才与局势。",
+        "goodAt": [
+          "识人用人",
+          "示弱策略",
+          "联盟与时机"
+        ],
+        "questionExamples": [
+          "谁该放在关键位置？眼下该争还是该让？"
+        ],
+        "method": "先看人和势，再谈进退与封赏结构。",
+        "boundaries": "历史权谋视角，不可直接套用于违法或不义行为。"
+      },
+      "helps": "用人识人、联盟策略、在劣势中求胜的组织与权谋。",
+      "skill": "liubang-perspective",
+      "line": "能用人、能示弱，才谈得上得天下。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "topknot",
+      "beard": "full",
+      "collar": "robe",
+      "robe": "#6b3a2e",
+      "skin": "#e4d2b4",
+      "hairInk": "#1c2430"
     }
   ],
   "helpers": [

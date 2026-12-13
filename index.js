@@ -40,6 +40,7 @@ const ASSET_ROOT = path.join(PLUGIN_ROOT, 'assets')
 const AVATAR_DIR = path.join(ASSET_ROOT, 'avatars')
 const THUMBNAIL_DIR = path.join(ASSET_ROOT, 'avatar-thumbnails')
 const DOOR_DIR = path.join(ASSET_ROOT, 'doors')
+const FEEDBACK_QR_FILE = path.join(ASSET_ROOT, 'feedback-qr.jpg')
 const SKILLS_DIR = path.join(PLUGIN_ROOT, 'skills')
 const ROSTER_FILE = path.join(PLUGIN_ROOT, 'roster.json')
 
@@ -123,6 +124,10 @@ async function handleRequest(request, response, env, fence) {
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/door') {
 			await sendImage(response, DOOR_DIR, url.searchParams.get('id'), method === 'HEAD', 'missing-door')
+			return
+		}
+		if ((method === 'GET' || method === 'HEAD') && route === '/feedback-qr') {
+			await sendAsset(response, FEEDBACK_QR_FILE, 'image/jpeg', method === 'HEAD', 'missing-feedback-qr', 'no-store')
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/health') {
@@ -777,6 +782,20 @@ function summarizeNote(n) {
 }
 
 // ─── HTTP & Security Helpers ─────────────────────────────────────────────────
+
+async function sendAsset(response, file, contentType, headOnly, missingCode, cacheControl = 'public, max-age=86400') {
+	try {
+		const body = await readFile(file)
+		response.writeHead(200, {
+			'content-type': contentType,
+			'cache-control': cacheControl,
+			'content-length': body.length,
+		})
+		response.end(headOnly ? undefined : body)
+	} catch {
+		sendJson(response, 404, { ok: false, error: { code: missingCode } })
+	}
+}
 
 async function sendImage(response, directory, rawId, headOnly, missingCode) {
 	const id = String(rawId ?? '')

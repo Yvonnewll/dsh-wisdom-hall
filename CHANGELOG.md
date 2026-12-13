@@ -1,5 +1,17 @@
 # 变更记录
 
+## 0.2.0-rc.8
+
+- 修复安装后使用反馈二维码不显示：二维码内嵌进客户端，不再依赖 Host 的 `/api/dsh-wisdom-hall/feedback-qr` 路由。
+- 新增 `npm run embed:feedback`，替换 `assets/feedback-qr.jpg` 后可同步内嵌数据。
+- 反馈按钮保持右下角 pill，会话页自动上移避开输入区。
+
+
+## 0.2.0-rc.7 · 2026-12-13
+
+- 新增右下角「使用反馈」悬浮按钮：打开微信群二维码，方便用户直接反馈问题、想要的新人物或新功能。
+- 二维码失效时提供 GitHub Issues 入口；新增本地二维码资源与 `/api/dsh-wisdom-hall/feedback-qr` 路由。
+
 ## 0.2.0-rc.6 · 2026-12-12
 
 - 面向新用户的介绍页由 `docs/index.html` 更名为 `docs/DSH-WisdomHall.html`；保留 `docs/index.html` 作为兼容跳转。

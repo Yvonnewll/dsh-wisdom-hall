@@ -1,6 +1,6 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.2.0-rc.6",
+  "version": "0.2.0-rc.8",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -19,7 +19,8 @@
     "check:syntax": "node scripts/check-syntax.mjs",
     "verify:package": "node scripts/verify-package.mjs",
     "build:release": "node scripts/build-release.mjs",
-    "verify": "npm run check:syntax && npm test && npm run validate:masters && npm run verify:package"
+    "verify": "npm run check:syntax && npm test && npm run validate:masters && npm run verify:package",
+    "embed:feedback": "node scripts/embed-feedback-qr.mjs"
   },
   "description": "智囊团：按领域请进一位人物，或邀请多位大师在一场共享会话里议事。女娲可按对话把新专家归类补进团里。",
   "exports": {
@@ -58,7 +59,8 @@
     "skills/huashu-nuwa/scripts/*.sh",
     "assets/avatars/*",
     "assets/avatar-thumbnails/*",
-    "assets/doors/*"
+    "assets/doors/*",
+    "assets/feedback-qr.jpg"
   ],
   "dsh": {
     "bundle": {

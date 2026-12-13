@@ -38,7 +38,7 @@ function loadClient({ pick, fetch, effects = false, sessionStorage } = {}) {
 		__DSH_DIRECTORY_PICKER__: pick && { pick },
 		__ModuleLoader__: { load: ({ factory }) => { client = factory(() => react) } },
 	}
-	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
+	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, FeedbackPanel, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
 		window, fetch, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 2, clearInterval() {},
 	})
 	return {
@@ -54,6 +54,17 @@ function matches(node, predicate) {
 	if (!node || typeof node !== 'object') return []
 	return [...(predicate(node) ? [node] : []), ...matches(node.children, predicate)]
 }
+
+test('使用反馈面板显示群二维码与失效兜底入口', () => {
+	const client = loadClient()
+	const tree = client.render('FeedbackPanel')
+	const image = matches(tree, (node) => node.type === 'img')[0]
+	assert.match(image.props.src, /^data:image\/jpeg;base64,/)
+	assert.match(image.props.alt, /微信群二维码/)
+	const issue = matches(tree, (node) => node.type === 'a' && node.props.href.includes('/issues'))[0]
+	assert.equal(issue.props.target, '_blank')
+	assert.match(issue.children[0], /GitHub Issues/)
+})
 
 test('详情页领域入口位于移除左侧，默认勾选当前领域并保存多选结果', async () => {
 	const calls = []

@@ -1,0 +1,103 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '仅执行校验与构建，不发布到 npm 和 GitHub Release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check version and tag match
+        id: meta
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [[ "$VERSION" == *-* ]]; then
+            echo "dist_tag=next" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dist_tag=latest" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            TAG_VERSION="${GITHUB_REF_NAME#v}"
+            if [[ "$TAG_VERSION" != "$VERSION" ]]; then
+              echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}"
+              exit 1
+            fi
+          fi
+
+      - name: Run verification and build release artifacts
+        run: npm run build:release
+
+      - name: Publish to npm
+        if: ${{ inputs.dry_run != true }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [[ -n "$NODE_AUTH_TOKEN" ]]; then
+            npm publish --access public --tag "${{ steps.meta.outputs.dist_tag }}"
+          else
+            npm publish --provenance --access public --tag "${{ steps.meta.outputs.dist_tag }}"
+          fi
+
+      - name: Prepare release notes
+        if: ${{ inputs.dry_run != true && github.ref_type == 'tag' }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const version = process.env.VERSION;
+            const changelog = fs.readFileSync("CHANGELOG.md", "utf8");
+            const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const match = changelog.match(new RegExp(`^## ${escaped}\\b[^\\n]*\\n([\\s\\S]*?)(?=^## |$)`, "m"));
+            const body = match ? match[1].trim() : `智囊团 v${version}`;
+            const notes = [
+              body,
+              "",
+              "### 安装或一键更新",
+              "",
+              "- **新用户安装**：在 DeepSeek Harness「插件管理 → 添加插件」中输入包名 `dsh-wisdom-hall`。",
+              "- **已有 npm 版用户**：在「插件管理」中找到「智囊团」直接点击「更新」即可一键升级。",
+              "- **早先 GitHub 地址安装的用户**：卸载旧版后改用包名 `dsh-wisdom-hall` 安装一次即可开启后续一键更新（个人历史对话、笔记与记忆卡保存在 `~/.dsh/dsh-wisdom-hall/`，不会丢失）。",
+            ].join("\n");
+            fs.writeFileSync("/tmp/release-notes.md", notes);
+          '
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+
+      - name: Create GitHub Release
+        if: ${{ inputs.dry_run != true && github.ref_type == 'tag' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PRERELEASE: ${{ steps.meta.outputs.prerelease }}
+        run: |
+          FLAGS=(--title "智囊团 v${VERSION}" --notes-file /tmp/release-notes.md)
+          if [[ "$PRERELEASE" == "true" ]]; then
+            FLAGS+=(--prerelease)
+          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/v${VERSION}/dsh-wisdom-hall-${VERSION}.tgz" \
+            "dist/v${VERSION}/dsh-wisdom-hall-${VERSION}-source.zip" \
+            "dist/v${VERSION}/SHA256SUMS" \
+            "${FLAGS[@]}"

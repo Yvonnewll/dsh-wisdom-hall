@@ -1,8 +1,17 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.2.0-rc.9",
-  "private": true,
+  "version": "0.2.0",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "wisdom-hall",
+    "skills"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/design-10/dsh-wisdom-hall.git"

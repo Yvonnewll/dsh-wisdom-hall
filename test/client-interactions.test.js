@@ -175,6 +175,160 @@ test('系统设置展示三种风格并持久保存选择，同时保留文件�
 	client.unmount()
 })
 
+test('系统设置支持手动检查更新并展示新版本升级指引，首页收到更新后显示可关闭提示条', async () => {
+	const routes = []
+	const client = loadClient({ effects: true, fetch: async (route) => {
+		routes.push(route)
+		if (route.includes('/update-check')) {
+			return { ok: true, json: async () => ({ ok: true, currentVersion: '0.2.0', latestVersion: '0.2.1', hasUpdate: true, releaseUrl: 'https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.2.1', offline: false, canAutoUpdate: true, manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }] }) }
+		}
+		if (route.includes('/overview')) {
+			return { ok: true, json: async () => ({ ok: true, domains: [{ id: 'psyche', name: '心智' }], people: [] }) }
+		}
+		return { ok: true, json: async () => ({ ok: true, replyStyle: 'balanced', version: '0.2.0' }) }
+	} })
+	client.render('App'); await client.flushEffects()
+	const hallTree = client.render('App')
+	assert.equal(matches(hallTree, (n) => n.props?.className === 'dsh-wh-update-banner').length, 1)
+	assert.equal(matches(hallTree, (n) => n.props?.className === 'dsh-wh-update-dot').length, 1)
+	assert.ok(matches(hallTree, (n) => n.type === 'button' && n.children?.[0] === '立即更新').length >= 1)
+	matches(hallTree, (n) => n.props?.['aria-label'] === '关闭新版本提示')[0].props.onClick()
+	assert.equal(matches(client.render('App'), (n) => n.props?.className === 'dsh-wh-update-banner').length, 0)
+	client.unmount()
+
+	const settingsClient = loadClient({ effects: true, fetch: async (route) => {
+		routes.push(route)
+		if (route.includes('/update-check?force=1')) {
+			return { ok: true, json: async () => ({ ok: true, currentVersion: '0.2.0', latestVersion: '0.2.1', hasUpdate: true, releaseUrl: 'https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.2.1', offline: false, canAutoUpdate: true, manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }] }) }
+		}
+		return { ok: true, json: async () => ({ ok: true, replyStyle: 'balanced', version: '0.2.0' }) }
+	} })
+	const renderSettings = () => settingsClient.render('SystemSettings', { directory: '/tmp/records', onStyleSaved() {}, onDirectorySaved() {} })
+	renderSettings(); await settingsClient.flushEffects()
+	await matches(renderSettings(), (n) => n.type === 'button' && n.children?.[0] === '检查更新')[0].props.onClick()
+	const text = JSON.stringify(renderSettings())
+	assert.match(text, /发现新版本 v0\.2\.1/)
+	assert.match(text, /dsh-wisdom-hall/)
+	assert.ok(matches(renderSettings(), (n) => n.type === 'button' && n.children?.[0] === '立即更新').length >= 1)
+	assert.ok(routes.some((route) => route.endsWith('/update-check?force=1')))
+	settingsClient.unmount()
+})
+
+test('一键更新：宿主降级到插件后端，成功后提示待重启；失败展示可复制手动命令', async () => {
+	const calls = []
+	const client = loadClient({
+		effects: true,
+		fetch: async (route, init) => {
+			calls.push({ route, method: init?.method || 'GET', body: init?.body })
+			if (String(route).includes('/dsh-market/')) {
+				return { ok: false, status: 404, json: async () => ({}) }
+			}
+			if (String(route).includes('/update-apply') && init?.method === 'POST') {
+				return {
+					ok: true,
+					json: async () => ({
+						ok: true,
+						status: 'succeeded',
+						restartRequired: true,
+						installedVersion: '0.2.1',
+						preservedUserData: true,
+						manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }],
+					}),
+				}
+			}
+			if (String(route).includes('/update-check')) {
+				return {
+					ok: true,
+					json: async () => ({
+						ok: true,
+						currentVersion: '0.2.0',
+						latestVersion: '0.2.1',
+						hasUpdate: true,
+						canAutoUpdate: true,
+						manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }],
+					}),
+				}
+			}
+			return { ok: true, json: async () => ({ ok: true, replyStyle: 'balanced', version: '0.2.0' }) }
+		},
+	})
+	const props = {
+		directory: '/tmp/records',
+		updateInfo: {
+			ok: true,
+			currentVersion: '0.2.0',
+			latestVersion: '0.2.1',
+			hasUpdate: true,
+			canAutoUpdate: true,
+			manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }],
+		},
+		onStyleSaved() {},
+		onDirectorySaved() {},
+		onUpdateInfo() {},
+	}
+	const render = () => client.render('SystemSettings', props)
+	render(); await client.flushEffects()
+	await matches(render(), (n) => n.type === 'button' && n.children?.[0] === '立即更新')[0].props.onClick()
+	await new Promise((resolve) => setImmediate(resolve))
+	await new Promise((resolve) => setImmediate(resolve))
+	const after = JSON.stringify(render())
+	assert.match(after, /更新成功|待重新加载|重新加载/)
+	assert.ok(calls.some((item) => String(item.route).includes('/update-apply') && item.method === 'POST'))
+	client.unmount()
+
+	const failClient = loadClient({
+		effects: true,
+		fetch: async (route, init) => {
+			if (String(route).includes('/dsh-market/')) return { ok: false, status: 404, json: async () => ({}) }
+			if (String(route).includes('/update-apply') && init?.method === 'POST') {
+				return {
+					ok: false,
+					status: 500,
+					json: async () => ({
+						ok: false,
+						status: 'failed',
+						failure: { code: 'UPDATE_NETWORK', reason: '暂时连不上 npm / 镜像源。请检查网络后重试，或改用下方手动命令。' },
+						manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }],
+					}),
+				}
+			}
+			if (String(route).includes('/update-apply')) {
+				return {
+					ok: true,
+					json: async () => ({
+						ok: true,
+						status: 'failed',
+						manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }],
+					}),
+				}
+			}
+			return { ok: true, json: async () => ({ ok: true, replyStyle: 'balanced', version: '0.2.0' }) }
+		},
+	})
+	const failProps = {
+		directory: '/tmp/records',
+		updateInfo: {
+			ok: true,
+			currentVersion: '0.2.0',
+			latestVersion: '0.2.1',
+			hasUpdate: true,
+			manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }],
+		},
+		onStyleSaved() {},
+		onDirectorySaved() {},
+	}
+	const renderFail = () => failClient.render('SystemSettings', failProps)
+	renderFail(); await failClient.flushEffects()
+	await matches(renderFail(), (n) => n.type === 'button' && n.children?.[0] === '立即更新')[0].props.onClick()
+	await new Promise((resolve) => setImmediate(resolve))
+	await new Promise((resolve) => setImmediate(resolve))
+	const failText = JSON.stringify(renderFail())
+	assert.match(failText, /连不上|镜像源|更新失败/)
+	assert.match(failText, /dsh plugin --profile web update dsh-wisdom-hall@0\.2\.1/)
+	assert.ok(matches(renderFail(), (n) => n.type === 'button' && n.children?.[0] === '一键复制').length >= 1)
+	failClient.unmount()
+})
+
 test('风格切换用于同一会话后续回复，显示和草稿只保留用户问题', async () => {
 	let style = 'concise'
 	const prompts = []

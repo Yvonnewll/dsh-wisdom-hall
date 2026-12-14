@@ -425,14 +425,167 @@ window.__ModuleLoader__.load({
 			);
 		}
 
+		var MARKET_CAPABILITIES = '/dsh-market/api/v1/capabilities';
+		var MARKET_UPDATES = '/dsh-market/api/v1/updates';
+		var MARKET_OPERATIONS = '/dsh-market/api/v1/operations';
+		var UPDATE_PACKAGE = 'dsh-wisdom-hall';
+
+		function copyText(value) {
+			var text = String(value || '');
+			if (!text) return Promise.reject(new Error('无可复制内容'));
+			if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+				return navigator.clipboard.writeText(text);
+			}
+			return new Promise(function (resolve, reject) {
+				try {
+					var area = document.createElement('textarea');
+					area.value = text;
+					area.setAttribute('readonly', '');
+					area.style.position = 'fixed';
+					area.style.opacity = '0';
+					document.body.appendChild(area);
+					area.select();
+					var ok = document.execCommand('copy');
+					document.body.removeChild(area);
+					if (ok) resolve();
+					else reject(new Error('复制失败'));
+				} catch (error) {
+					reject(error);
+				}
+			});
+		}
+
+		function marketJson(url, init) {
+			return fetch(url, Object.assign({ credentials: 'same-origin', headers: { accept: 'application/json' } }, init || {})).then(function (response) {
+				return response.json().catch(function () { return {}; }).then(function (payload) {
+					return { status: response.status, ok: response.ok, payload: payload || {} };
+				});
+			});
+		}
+
+		function sleep(ms) {
+			return new Promise(function (resolve) { setTimeout(resolve, ms); });
+		}
+
+		async function applyUpdateViaMarket(targetVersion) {
+			var caps = await marketJson(MARKET_CAPABILITIES);
+			if (!caps.ok || !caps.payload || caps.payload.schema !== 'dsh-market/update-api/v1') {
+				var miss = new Error('当前宿主未提供插件市场更新接口');
+				miss.code = 'HOST_RESTRICTED';
+				throw miss;
+			}
+			var start = await marketJson(MARKET_UPDATES, {
+				method: 'POST',
+				headers: { accept: 'application/json', 'content-type': 'application/json' },
+				body: JSON.stringify({ packageName: UPDATE_PACKAGE }),
+			});
+			if (start.status === 409 || (start.payload && start.payload.failureCode === 'OPERATION_BUSY')) {
+				var busy = new Error('已有更新任务在进行中');
+				busy.code = 'UPDATE_BUSY';
+				throw busy;
+			}
+			if (!(start.status === 202 || start.ok) || !start.payload || !start.payload.operationId) {
+				var fail = new Error((start.payload && (start.payload.error || start.payload.message)) || '市场更新接口拒绝了请求');
+				fail.code = start.status === 403 ? 'HOST_RESTRICTED' : 'UPDATE_FAILED';
+				throw fail;
+			}
+			var operationId = start.payload.operationId;
+			var deadline = Date.now() + 180000;
+			while (Date.now() < deadline) {
+				await sleep(1200);
+				var poll = await marketJson(MARKET_OPERATIONS + '?operationId=' + encodeURIComponent(operationId));
+				var op = poll.payload || {};
+				var state = String(op.state || op.status || '');
+				if (state === 'succeeded' || state === 'rolled-back') {
+					return {
+						ok: state === 'succeeded',
+						status: state === 'succeeded' ? 'succeeded' : 'failed',
+						source: 'market',
+						restartRequired: Boolean(op.restartRequired || op.refreshRequired || true),
+						targetVersion: targetVersion || op.targetVersion || '',
+						installedVersion: op.installedVersion || '',
+						failure: state === 'succeeded' ? null : { code: op.failureCode || 'UPDATE_FAILED', reason: op.failureMessage || op.message || '更新未完成' },
+					};
+				}
+				if (state === 'failed' || state === 'cancelled') {
+					return {
+						ok: false,
+						status: 'failed',
+						source: 'market',
+						failure: { code: op.failureCode || 'UPDATE_FAILED', reason: op.failureMessage || op.message || '更新失败' },
+						manualCommands: null,
+					};
+				}
+			}
+			var timeout = new Error('更新超时');
+			timeout.code = 'UPDATE_TIMEOUT';
+			throw timeout;
+		}
+
+		async function applyUpdateViaHost(targetVersion) {
+			var response = await fetch(API_BASE + '/update-apply', {
+				method: 'POST',
+				headers: { accept: 'application/json', 'content-type': 'application/json' },
+				body: JSON.stringify({ packageName: UPDATE_PACKAGE, targetVersion: targetVersion || undefined }),
+			});
+			var payload = await response.json().catch(function () { return {}; });
+			if (payload && typeof payload === 'object') {
+				if (payload.ok === false && !payload.failure && payload.error) {
+					payload.failure = {
+						code: payload.error.code || 'UPDATE_FAILED',
+						reason: payload.error.message || '更新失败',
+					};
+				}
+				return payload;
+			}
+			return { ok: false, status: 'failed', failure: { code: 'UPDATE_FAILED', reason: '更新接口无响应（' + response.status + '）' } };
+		}
+
+		function renderManualCommands(commands) {
+			var list = Array.isArray(commands) ? commands : [];
+			if (!list.length) return null;
+			return h('div', { className: 'dsh-wh-update-manual' },
+				h('p', { className: 'dsh-wh-version-hint' }, '可恢复的手动命令（不会删除本地对话与大师记忆）：'),
+				list.map(function (item, index) {
+					var command = typeof item === 'string' ? item : (item && item.command) || '';
+					var label = typeof item === 'string' ? '手动命令' : ((item && item.label) || '手动命令');
+					if (!command) return null;
+					return h('div', { key: index, className: 'dsh-wh-update-cmd' },
+						h('p', { className: 'dsh-wh-version-hint' }, label),
+						h('code', { className: 'dsh-wh-update-code' }, command),
+						h('button', {
+							type: 'button',
+							className: 'dsh-wh-btn',
+							'data-command': command,
+							onClick: function (event) {
+								var button = event && event.currentTarget;
+								copyText(command).then(function () {
+									if (button) button.textContent = '已复制';
+								}).catch(function () {});
+							},
+						}, '一键复制'));
+				}));
+		}
+
 		function SystemSettings(props) {
 			var [style, setStyle] = useState(replyStyle(props.replyStyle).id);
 			var [loading, setLoading] = useState(true);
 			var [saving, setSaving] = useState(false);
 			var [notice, setNotice] = useState('');
+			var [version, setVersion] = useState((props.updateInfo && props.updateInfo.currentVersion) || '');
+			var [updateInfo, setUpdateInfo] = useState(props.updateInfo || null);
+			var [checkingUpdate, setCheckingUpdate] = useState(false);
+			var [updating, setUpdating] = useState(false);
+			var [updatePhase, setUpdatePhase] = useState('idle');
+			var [updateNotice, setUpdateNotice] = useState('');
+			var [manualCommands, setManualCommands] = useState((props.updateInfo && props.updateInfo.manualCommands) || []);
 			useEffect(function () {
 				var cancelled = false;
-				api('/settings').then(function (settings) { if (!cancelled) setStyle(replyStyle(settings.replyStyle).id); })
+				api('/settings').then(function (settings) {
+					if (cancelled) return;
+					setStyle(replyStyle(settings.replyStyle).id);
+					if (settings.version) setVersion(settings.version);
+				})
 					.catch(function () { if (!cancelled) setNotice('系统设置服务尚未就绪，请重新加载 Harness 的插件服务后重试。'); })
 					.finally(function () { if (!cancelled) setLoading(false); });
 				return function () { cancelled = true; };
@@ -448,6 +601,74 @@ window.__ModuleLoader__.load({
 				} catch (error) { setNotice('保存失败：' + error.message); }
 				finally { setSaving(false); }
 			}
+			async function checkUpdateNow() {
+				if (checkingUpdate || updating) return;
+				setCheckingUpdate(true);
+				setUpdatePhase('checking');
+				setUpdateNotice('');
+				try {
+					var info = await api('/update-check?force=1');
+					setUpdateInfo(info);
+					if (info.manualCommands) setManualCommands(info.manualCommands);
+					if (info.currentVersion) setVersion(info.currentVersion);
+					if (props.onUpdateInfo) props.onUpdateInfo(info);
+					if (info.offline) setUpdateNotice('当前无法连接更新源，请检查网络后重试。');
+					else if (!info.hasUpdate) setUpdateNotice('当前已是最新版本' + (info.currentVersion ? '（v' + info.currentVersion + '）' : '') + '。');
+					setUpdatePhase('idle');
+				} catch (error) {
+					setUpdateNotice('检查更新失败：' + error.message);
+					setUpdatePhase('failed');
+				} finally {
+					setCheckingUpdate(false);
+				}
+			}
+			async function applyUpdateNow() {
+				if (checkingUpdate || updating) return;
+				var active = updateInfo || props.updateInfo || null;
+				var targetVersion = active && active.latestVersion ? active.latestVersion : '';
+				setUpdating(true);
+				setUpdatePhase('updating');
+				setUpdateNotice('正在更新智囊团，请稍候…');
+				try {
+					var result = null;
+					try {
+						result = await applyUpdateViaMarket(targetVersion);
+					} catch (marketError) {
+						if (marketError && marketError.code === 'UPDATE_BUSY') throw marketError;
+						result = await applyUpdateViaHost(targetVersion);
+					}
+					if (result && Array.isArray(result.manualCommands) && result.manualCommands.length) {
+						setManualCommands(result.manualCommands);
+					}
+					if (result && result.ok) {
+						setUpdatePhase('succeeded');
+						setUpdateNotice('更新成功，请重新加载 Harness 后生效。本地对话与大师记忆仍保留在用户资料目录。');
+						if (props.onUpdateInfo) props.onUpdateInfo(Object.assign({}, active || {}, { hasUpdate: false, currentVersion: result.installedVersion || targetVersion || (active && active.currentVersion) }));
+					} else {
+						setUpdatePhase('failed');
+						var reason = result && result.failure && result.failure.reason
+							? result.failure.reason
+							: ((result && result.error && result.error.message) || '更新失败');
+						setUpdateNotice(reason);
+						if (!manualCommands.length && result && result.manualCommands) setManualCommands(result.manualCommands);
+					}
+				} catch (error) {
+					setUpdatePhase('failed');
+					if (error && error.code === 'UPDATE_BUSY') setUpdateNotice('已有更新任务在进行中，请稍候再试。');
+					else if (error && error.code === 'UPDATE_TIMEOUT') setUpdateNotice('更新超时：网络较慢或源站无响应。可复制下方手动命令重试。');
+					else if (error && error.code === 'HOST_RESTRICTED') setUpdateNotice('当前宿主限制插件自行改安装目录。请打开「插件管理」更新，或复制下方安全手动命令。');
+					else setUpdateNotice('更新失败：' + (error && error.message ? error.message : '未知错误'));
+					try {
+						var status = await api('/update-apply');
+						if (status && status.manualCommands) setManualCommands(status.manualCommands);
+					} catch (_) {}
+				} finally {
+					setUpdating(false);
+				}
+			}
+			var activeUpdate = updateInfo || props.updateInfo || null;
+			var displayVersion = version || (activeUpdate && activeUpdate.currentVersion) || '';
+			var updateBusy = checkingUpdate || updating;
 			return h('div', { className: 'dsh-wh-settings' },
 				h('fieldset', { className: 'dsh-wh-style-settings', disabled: loading || saving },
 					h('legend', null, '回答风格'),
@@ -456,7 +677,34 @@ window.__ModuleLoader__.load({
 						h('input', { type: 'radio', name: 'dsh-wh-reply-style', value: item.id, checked: style === item.id, onChange: function () { return chooseStyle(item.id); } }),
 						h('span', null, h('strong', null, item.name), h('small', null, item.description))); })),
 				loading || saving || notice ? h('p', { role: 'status', className: 'dsh-wh-notice' }, loading ? '正在读取设置…' : saving ? '正在保存…' : notice) : null,
-				h(StorageSettings, { directory: props.directory, onSaved: props.onDirectorySaved }));
+				h(StorageSettings, { directory: props.directory, onSaved: props.onDirectorySaved }),
+				h('section', { className: 'dsh-wh-version-settings', 'aria-label': '版本与更新' },
+					h('div', { className: 'dsh-wh-version-head' },
+						h('strong', null, '版本与更新' + (displayVersion ? ' · v' + displayVersion : '')),
+						h('button', { type: 'button', className: 'dsh-wh-btn', disabled: updateBusy, onClick: checkUpdateNow }, checkingUpdate ? '检查中…' : '检查更新')),
+					activeUpdate && activeUpdate.hasUpdate
+						? h('div', { className: 'dsh-wh-version-card' },
+							h('p', { className: 'dsh-wh-version-title' }, '发现新版本 v' + activeUpdate.latestVersion),
+							h('p', { className: 'dsh-wh-version-hint' }, updatePhase === 'updating'
+								? '更新中…请勿关闭窗口。更新不会删除本地对话与大师记忆。'
+								: updatePhase === 'succeeded'
+									? updateNotice
+									: '可在此一键更新；若宿主受限将自动降级并给出可复制的手动命令。通过 GitHub 地址安装的用户，也可先改用包名 dsh-wisdom-hall 安装一次以开启官方一键更新。'),
+							h('div', { className: 'dsh-wh-update-actions' },
+								h('button', {
+									type: 'button',
+									className: 'dsh-wh-primary',
+									disabled: updateBusy || updatePhase === 'succeeded',
+									onClick: applyUpdateNow,
+								}, updating ? '更新中…' : updatePhase === 'succeeded' ? '待重新加载' : '立即更新'),
+								activeUpdate.releaseUrl ? h('a', { className: 'dsh-wh-link', href: activeUpdate.releaseUrl, target: '_blank', rel: 'noreferrer' }, '查看更新说明 →') : null),
+							updateNotice && updatePhase !== 'updating' ? h('p', { className: 'dsh-wh-notice', role: 'status' }, updateNotice) : null,
+							(updatePhase === 'failed' || updatePhase === 'succeeded' || (activeUpdate && activeUpdate.canAutoUpdate === false))
+								? renderManualCommands(manualCommands.length ? manualCommands : activeUpdate.manualCommands)
+								: null)
+						: h('div', null,
+							h('p', { className: 'dsh-wh-version-hint' }, updateNotice || '通过 npm 包名 dsh-wisdom-hall 安装后，可在此或 Harness「插件管理」一键更新。'),
+							updatePhase === 'failed' ? renderManualCommands(manualCommands) : null)));
 		}
 
 		function Modal(props) {
@@ -624,6 +872,15 @@ window.__ModuleLoader__.load({
 			var setRefresh = refreshState[1];
 			var [deletedSession, setDeletedSession] = useState(null);
 			var [restoring, setRestoring] = useState(false);
+			var [updateInfo, setUpdateInfo] = useState(null);
+			var [updateDismissed, setUpdateDismissed] = useState(false);
+			useEffect(function () {
+				var cancelled = false;
+				api('/update-check').then(function (data) {
+					if (!cancelled && data && data.ok) setUpdateInfo(data);
+				}).catch(function () {});
+				return function () { cancelled = true; };
+			}, []);
 			useEffect(function () {
 				rememberPage({ view: view, domainId: domainId, masterId: masterId, deskTarget: deskTarget,
 					conversation: activeConversation, agentPreset: agentPreset });
@@ -781,7 +1038,12 @@ window.__ModuleLoader__.load({
 					? h('button', { type: 'button', className: 'dsh-wh-btn', onClick: goArchive }, '历史对话')
 					: h('button', { type: 'button', className: 'dsh-wh-btn', disabled: syncing, onClick: function () { loadOverview(true); } }, syncing ? '刷新中…' : '刷新本地记录'),
 				view === 'hall' ? h('button', { type: 'button', className: 'dsh-wh-btn is-gold', onClick: function () { setError(''); setView('council'); } }, '多师议事') : null,
-				h('button', { type: 'button', className: 'dsh-wh-btn', onClick: function () { setStorageOpen(true); } }, '系统设置'));
+				h('button', {
+					type: 'button',
+					className: 'dsh-wh-btn' + (updateInfo && updateInfo.hasUpdate ? ' has-update' : ''),
+					title: updateInfo && updateInfo.hasUpdate ? '系统设置（发现新版本 v' + updateInfo.latestVersion + '）' : '系统设置',
+					onClick: function () { setStorageOpen(true); },
+				}, '系统设置', updateInfo && updateInfo.hasUpdate ? h('span', { className: 'dsh-wh-update-dot', 'aria-hidden': 'true' }) : null));
 
 			return h(
 				'div',
@@ -836,6 +1098,8 @@ window.__ModuleLoader__.load({
 			storageOpen
 				? h(Modal, { title: '系统设置', onClose: function () { setStorageOpen(false); } },
 					h(SystemSettings, { directory: overview.transcriptsDir, replyStyle: overview.replyStyle,
+						updateInfo: updateInfo,
+						onUpdateInfo: function (info) { setUpdateInfo(info); if (info && info.hasUpdate) setUpdateDismissed(false); },
 						onStyleSaved: function (style) { setOverview(function (prev) { return Object.assign({}, prev, { replyStyle: style }); }); },
 						onDirectorySaved: function (directory) {
 					setOverview(function (prev) { return Object.assign({}, prev, { transcriptsDir: directory, storageError: '' }); });
@@ -852,6 +1116,14 @@ window.__ModuleLoader__.load({
 					setTopicsNotice(action === 'copy' ? '已复制 ' + result.copied + ' 份资料，保留 ' + result.skipped + ' 份同名文件。' : '');
 					setRefresh(function (value) { return value + 1; });
 				} }) : null,
+				view === 'hall' && updateInfo && updateInfo.hasUpdate && !updateDismissed
+					? h('div', { className: 'dsh-wh-update-banner', role: 'status' },
+						h('span', null, '发现新版本 v' + updateInfo.latestVersion + (updateInfo.currentVersion ? '（当前 v' + updateInfo.currentVersion + '）' : '') + '，可在系统设置中一键更新。'),
+						h('div', { className: 'dsh-wh-update-banner-actions' },
+							h('button', { type: 'button', className: 'dsh-wh-btn is-gold', onClick: function () { setStorageOpen(true); } }, '立即更新'),
+							updateInfo.releaseUrl ? h('a', { className: 'dsh-wh-btn', href: updateInfo.releaseUrl, target: '_blank', rel: 'noreferrer' }, '更新说明') : null,
+							h('button', { type: 'button', className: 'dsh-wh-link', 'aria-label': '关闭新版本提示', onClick: function () { setUpdateDismissed(true); } }, '×')))
+					: null,
 				topicsNotice && view === 'hall' ? h('p', { className: 'dsh-wh-notice', role: 'status' }, topicsNotice) : null,
 				error && !(view === 'hall' && overviewStatus === 'error') ? h('p', { className: 'dsh-wh-error', role: 'alert' }, error) : null,
 					deletedSession ? h('div', { className: 'dsh-wh-toast' },
@@ -3716,6 +3988,20 @@ window.__ModuleLoader__.load({
 			'.dsh-wh.is-master-page .dsh-wh-reader-path{font-size:11px;line-height:1.5;overflow-wrap:anywhere;word-break:normal;}.dsh-wh.is-master-page .dsh-wh-doc{gap:10px;}',
 			'.dsh-wh.is-master-page .dsh-wh-md,.dsh-wh.is-conversation .dsh-wh-md{font-size:13px;line-height:1.65;}.dsh-wh.is-master-page .dsh-wh-msg{padding:11px 13px;}.dsh-wh.is-master-page .dsh-wh-chat{gap:10px;}',
 			'@media(max-width:760px){.dsh-wh.is-master-page,.dsh-wh.is-conversation{padding:12px;}.dsh-wh.is-master-page .dsh-wh-split{grid-template-columns:1fr;}.dsh-wh.is-master-page .dsh-wh-question-block{grid-template-columns:minmax(0,1fr);}.dsh-wh.is-master-page .dsh-wh-question-block>.dsh-wh-mode-picker{justify-self:start;}.dsh-wh-page-heading.is-pinned h1{font-size:23px;}}',
+			'.dsh-wh-btn.has-update{position:relative;padding-right:22px;}',
+			'.dsh-wh-update-dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#e2c27a;box-shadow:0 0 0 2px rgba(226,194,122,.28);}',
+			'.dsh-wh-update-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border-radius:10px;background:rgba(226,194,122,.1);border:1px solid rgba(226,194,122,.35);color:#f3dca6;font-size:13px;}',
+			'.dsh-wh-update-banner-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}',
+			'.dsh-wh-update-banner-actions a{text-decoration:none;}',
+			'.dsh-wh-version-settings{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid rgba(226,194,122,.18);}',
+			'.dsh-wh-version-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#f3dca6;}',
+			'.dsh-wh-version-card{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:8px;background:rgba(226,194,122,.08);border:1px solid rgba(226,194,122,.28);}',
+			'.dsh-wh-version-title{margin:0;font-size:13px;font-weight:600;color:#f6e7c2;}',
+			'.dsh-wh-version-hint{margin:0;font-size:12px;line-height:1.55;color:#cbbda2;}',
+			'.dsh-wh-update-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;}',
+			'.dsh-wh-update-manual{display:flex;flex-direction:column;gap:8px;margin-top:8px;}',
+			'.dsh-wh-update-cmd{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.18);border:1px solid rgba(226,194,122,.2);}',
+			'.dsh-wh-update-code{display:block;white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.5;color:#f3dca6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}',
 			'@media (prefers-reduced-motion: reduce){.dsh-wh h1,.dsh-wh-door,.dsh-wh-card,.dsh-wh.is-hall::before{animation:none}.dsh-wh-door,.dsh-wh-door-art,.dsh-wh-card,.dsh-wh-back{transition:none}.dsh-wh-door:hover .dsh-wh-door-art{transform:none}}',
 		].join('');
 

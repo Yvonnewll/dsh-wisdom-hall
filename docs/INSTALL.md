@@ -4,21 +4,29 @@
 
 ## 安装
 
-推荐在 Harness 的插件管理中选择「添加插件」，粘贴以下地址：
+推荐在 Harness 的「插件管理 → 添加插件」中直接输入 npm 包名安装：
+
+```text
+dsh-wisdom-hall
+```
+
+通过 npm 包名安装后，Harness 官方「插件管理」会自动检测后续新版本并提供**一键更新**（含失败自动回滚与国内镜像源回退），无需再删除重装。智囊团首页与「系统设置」也会在有新版本时给出轻量提醒。
+
+安装后确认插件已启用，然后重新加载 Harness。桌面版请使用应用内「插件管理」安装，并在安装后重新加载应用；不要直接编辑 `desktop` profile。终端管理非桌面 profile 的同事也可以执行：
+
+```sh
+dsh plugin --profile web add dsh-wisdom-hall
+```
+
+### 备用：从 GitHub 仓库直接安装
+
+如果希望直接追踪仓库源码分支（不提供 Harness 原生一键更新），可在插件管理中粘贴：
 
 ```text
 https://github.com/design-10/dsh-wisdom-hall#main
 ```
 
-保留完整地址。`main` 是更新分支；插件就位于仓库根目录，因此不要追加 `path:` 参数。若需要固定版本，将 `main` 替换为标签 `v0.2.0-rc.9`。
-
-仓库是公开仓库，按上面的地址安装即可，不需要登录 GitHub 或配置 Git 凭据。不要把访问令牌写进安装地址或分享给同事。
-
-安装后确认插件已启用，然后重新加载 Harness。桌面版请使用应用内「插件管理」安装，并在安装后重新加载应用；不要直接编辑 `desktop` profile。终端管理非桌面 profile 的同事也可以执行：
-
-```sh
-dsh plugin --profile web add 'https://github.com/design-10/dsh-wisdom-hall#main'
-```
+保留完整地址。`main` 是更新分支；插件就位于仓库根目录，因此不要追加 `path:` 参数。仓库是公开仓库，不需要登录 GitHub 或配置 Git 凭据。不要把访问令牌写进安装地址或分享给同事。
 
 `desktop` profile 由桌面应用管理，请优先使用其插件管理界面。安装工具会把新 bundle 加入 profile 的加载清单。
 
@@ -40,9 +48,12 @@ dsh plugin --profile web add 'https://github.com/design-10/dsh-wisdom-hall#main'
 
 桌面版从 GitHub 安装时，需要 `0.2.0-rc.4` 或更高版本。低于此版本会在启用时提示 `Cannot find module 'dsh-wisdom-hall/package.json'`，原因是桌面热加载环境无法从 profile 根目录解析 bundle。升级到 rc.4 后重新加载即可。
 
-## 升级
+## 升级与一键更新
 
-先按 [数据备份](../PRIVACY.md) 备份资料，再用同一个 profile 的 `dsh plugin … add` 指向新版包。重新加载后检查人物列表及历史记录；出现旧资料提示时，按 [配置指南](CONFIGURATION.md) 选择位置。
+- **插件内一键更新**：首页新版本提示或「系统设置 → 版本与更新」中点击「立即更新」。优先调用 Harness 市场 Update API；若宿主不支持则降级为校验固定包名后的安全 CLI 更新，并在失败时给出可复制的手动命令。更新不会删除 `~/.dsh/dsh-wisdom-hall/` 下的对话与大师记忆；成功后需重新加载 Harness。
+- **通过 npm 包名安装的用户**：也可打开 Harness「插件管理」，找到「智囊团」直接点击「更新」即可原地一键升级（支持热更新与失败自动回滚）。
+- **早先通过 GitHub 地址或本地 `.tgz` 安装的用户**：只需最后一次在插件管理中卸载旧版，再通过包名 `dsh-wisdom-hall` 安装即可开启后续官方一键更新。个人对话记录、笔记与长期记忆卡保存在 `~/.dsh/dsh-wisdom-hall/`，卸载/重装插件不会删除用户资料。
+- 升级前如需备份，可参考 [数据备份](../PRIVACY.md)；重新加载后若出现旧资料提示，按 [配置指南](CONFIGURATION.md) 选择位置。
 
 ## 卸载
 

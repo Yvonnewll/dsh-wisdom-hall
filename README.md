@@ -2,23 +2,23 @@
 
 智囊团是 DeepSeek Harness 的人物视角插件。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
 
-当前版本：`0.2.0-rc.9`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+当前版本：`0.2.0`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
 
 ## 快速开始
 
-1. 打开 Harness 的插件管理，选择添加插件，粘贴下方地址并安装，再重新加载 Harness。详细步骤及本地安装包方式见 [安装指南](docs/INSTALL.md)。
+1. 打开 Harness 的「插件管理 → 添加插件」，直接输入 npm 包名安装（**推荐，支持后续在插件管理中一键更新**，且自动回退国内镜像），然后重新加载 Harness：
 
    ```text
-   https://github.com/design-10/dsh-wisdom-hall#main
+   dsh-wisdom-hall
    ```
 
-   保留地址中的 `#main`，它指定更新分支。插件位于仓库根目录，不需要再追加 `path:` 参数。仓库是公开仓库，安装时无需额外的 GitHub 读取权限。
+   如需直接从 GitHub 仓库安装（备用方式，不支持原生一键更新），也可粘贴 `https://github.com/design-10/dsh-wisdom-hall#main`。详细步骤、老用户从 GitHub 切换到 npm 以及本地安装包方式见 [安装指南](docs/INSTALL.md)。
 
 2. 打开侧栏「智囊团」，选择领域和大师，在介绍下方填写议题，点击「开启新对话」。
 3. 多人讨论可点「多师议事」，按姓名和领域选择成员。
 4. 离开插件后再次打开会恢复原页面与会话。回复期间可查看模型公开提供的思考过程与等待时间。
 5. 「整理成笔记」「写入记忆卡」在右侧打开整场问答和前情的草稿，编辑确认后保存；历史记录可在「历史对话」查看。删除图标需要二次确认，已删除的对话可恢复。
-6. 首页工具栏最右侧的「系统设置」可选择简明扼要、均衡问答或详细讲解-深入分析，默认均衡问答，应用于新对话与已有对话后续回复。也可在此选择对话保存文件夹，默认数据目录为 `~/.dsh/dsh-wisdom-hall/`。
+6. 首页工具栏最右侧的「系统设置」可选择简明扼要、均衡问答或详细讲解-深入分析，默认均衡问答，应用于新对话与已有对话后续回复。也可在此选择对话保存文件夹（默认数据目录为 `~/.dsh/dsh-wisdom-hall/`）或手动点击「检查更新」查看新版本。
 7. 页面右下角的「使用反馈」悬浮按钮会显示微信群二维码；遇到问题或想补新人物、新功能，可以直接扫码反馈。
 
 二维码已内嵌到客户端，不依赖宿主路由，因此安装后即使未重启 Host 也能正常显示。换群时替换 `assets/feedback-qr.jpg`，执行 `npm run embed:feedback`，再更新插件版本即可。
@@ -29,7 +29,7 @@
 
 运行 `npm run build:release`，先自动执行 `npm run verify`，再在 `dist/v<版本号>/` 生成安装包 `.tgz`、精简源码 ZIP、文件清单和 SHA-256 校验文件。GitHub 直接安装使用已完成的 JavaScript 和资源，不需要安装时执行构建脚本。安装包适合放在 GitHub Releases 供同事安装；源码 ZIP 可解压后作为 GitHub 仓库内容维护。
 
-两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 35 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。npm 包元数据使用 `license: MIT`，同时保留 `private: true` 以避免误发 npm；GitHub 仓库公开，可直接 Git 安装，但尚未发布 npm。核心代码与原创内容的许可全文见 [LICENSE](LICENSE)，第三方来源与例外见 [NOTICE](NOTICE)。
+两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 35 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。正式版本通过 GitHub Actions 推送 `v*` 标签自动校验、发布至 npm（`dsh-wisdom-hall`）并生成 GitHub Release。核心代码与原创内容的许可全文见 [LICENSE](LICENSE)，第三方来源与例外见 [NOTICE](NOTICE)。
 
 ## 许可证
 

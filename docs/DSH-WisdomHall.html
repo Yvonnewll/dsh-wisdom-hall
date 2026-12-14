@@ -855,7 +855,7 @@
           <h2 id="install-title">把它请进<br>你的 Harness。</h2>
           <p class="install-note">需要 DeepSeek Harness，支持 Web 面板与会话服务。安装后重新加载 Harness，侧栏会出现「智囊团」。</p>
           <div class="install-steps">
-            <div class="install-step"><span class="n">1</span><div><h3>打开插件管理</h3><p>在 Harness 中选择添加插件，粘贴右侧地址并安装。</p></div></div>
+            <div class="install-step"><span class="n">1</span><div><h3>打开插件管理</h3><p>在 Harness 中选择添加插件，输入包名 <code>dsh-wisdom-hall</code> 安装（支持后续一键更新）。</p></div></div>
             <div class="install-step"><span class="n">2</span><div><h3>重新加载 Harness</h3><p>确认插件已启用，重新加载后从侧栏进入。</p></div></div>
             <div class="install-step"><span class="n">3</span><div><h3>选一位，或让几位同席</h3><p>第一次可以先从「多师议事」开始，看看不同视角如何拆同一个问题。</p></div></div>
           </div>
@@ -865,22 +865,21 @@
             <div class="code-head">
               <span>INSTALL SOURCE</span>
               <span class="code-actions">
-                <button class="code-copy" type="button" data-copy="https://github.com/design-10/dsh-wisdom-hall#main">复制地址</button>
+                <button class="code-copy" type="button" data-copy="dsh-wisdom-hall">复制包名</button>
                 <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               </span>
             </div>
-            <div class="code-body"><code><span class="dim"># 插件管理 → 添加插件 → 粘贴</span>
-https://github.com/design-10/dsh-wisdom-hall<wbr>#main
+            <div class="code-body"><code><span class="dim"># 插件管理 → 添加插件 → 输入包名（推荐，支持一键更新）</span>
+dsh-wisdom-hall
 
 <span class="dim"># 或终端安装（web profile 示例）</span>
-dsh plugin --profile web add \
-  "https://github.com/design-10/dsh-wisdom-hall#main"</code></div>
+dsh plugin --profile web add dsh-wisdom-hall</code></div>
             <div class="code-foot">
               <a class="mini-link" href="https://github.com/design-10/dsh-wisdom-hall/blob/main/docs/INSTALL.md">完整安装指南 <span aria-hidden="true">↗</span></a>
               <a class="mini-link" href="https://github.com/design-10/dsh-wisdom-hall/tree/main">源码与说明 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <p class="install-caution">当前为发布候选版本，仓库为公开仓库。插件位于仓库根目录：安装地址写到 <code>#main</code> 即可，不要再追加 <code>path:/...</code>；旧地址中的子目录参数会导致识别失败。安装包、升级与卸载见安装指南；人物来源与授权说明见 NOTICE。</p>
+          <p class="install-caution">通过 npm 包名 <code>dsh-wisdom-hall</code> 安装后，可在 Harness「插件管理」中一键原地更新，无需删除重装（自动回退国内镜像）。早先通过 GitHub 地址安装的用户卸载后改用包名安装一次即可切换，个人对话与记忆卡不会丢失。</p>
         </div>
       </div>
     </div>
@@ -898,7 +897,7 @@ dsh plugin --profile web add \
 
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-brand"><strong>智囊团</strong>WISDOM HALL · 0.2.0-rc.6</div>
+    <div class="footer-brand"><strong>智囊团</strong>WISDOM HALL · 0.2.0</div>
     <p class="footer-note">人物是视角，不是本人。回答由模型模拟，不代表本人观点，也不构成投资、医疗、法律或其他专业建议；重要决定请自行核验。</p>
     <div class="footer-links">
       <a href="https://github.com/design-10/dsh-wisdom-hall/tree/main">GitHub</a>

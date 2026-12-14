@@ -6,7 +6,7 @@
  * - 大师长期记忆卡读写（topics/智囊团/memories/<大师名>.md）
  * - 跨会话上下文包组装
  */
-import { constants } from 'node:fs'
+import { constants, readFileSync } from 'node:fs'
 import { access, mkdir, readFile, stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -18,6 +18,15 @@ import { pickMasterSource } from './lib/master-picker.js'
 import { scanDshSessions } from './lib/dsh-sessions.js'
 import { ID_PATTERN, buildRosterLookup, inactiveMastersDir, loadAllPeople, setMasterDomains, setMasterRemoved } from './lib/roster.js'
 import { installMaster, previewMaster, probeLocalMaster, scanLocalSkills, setMasterActive } from './lib/master-install.js'
+import { checkForUpdate } from './lib/update-check.js'
+import {
+	FIXED_PACKAGE_NAME,
+	applyPluginUpdate,
+	assertSafeUpdateRequest,
+	buildManualCommands,
+	createUpdateLock,
+	readInstallContext,
+} from './lib/update-apply.js'
 import {
 	buildContextPack,
 	appendMasterMemory,
@@ -43,6 +52,13 @@ const DOOR_DIR = path.join(ASSET_ROOT, 'doors')
 const FEEDBACK_QR_FILE = path.join(ASSET_ROOT, 'feedback-qr.jpg')
 const SKILLS_DIR = path.join(PLUGIN_ROOT, 'skills')
 const ROSTER_FILE = path.join(PLUGIN_ROOT, 'roster.json')
+const UPDATE_CACHE_TTL_MS = 30 * 60 * 1000
+const PLUGIN_PKG = (() => {
+	try { return JSON.parse(readFileSync(path.join(PLUGIN_ROOT, 'package.json'), 'utf8')) }
+	catch { return { name: 'dsh-wisdom-hall', version: '' } }
+})()
+const PLUGIN_NAME = typeof PLUGIN_PKG.name === 'string' && PLUGIN_PKG.name ? PLUGIN_PKG.name : 'dsh-wisdom-hall'
+const PLUGIN_VERSION = typeof PLUGIN_PKG.version === 'string' ? PLUGIN_PKG.version : ''
 
 export function apply(ctx, rawConfig) {
 	const config = resolveConfig(rawConfig)
@@ -61,6 +77,9 @@ export function apply(ctx, rawConfig) {
 	}).catch((error) => console.warn('[dsh-wisdom-hall] storage settings unavailable', error))
 	const fence = createFence(ctx)
 	const archivedRevisions = new Map()
+	const updateCache = { at: 0, data: null }
+	const updateLock = createUpdateLock()
+	const updateJob = { status: 'idle', result: null, startedAt: null }
 	let chain = Promise.resolve()
 	const locked = (fn) => {
 		const run = chain.then(fn, fn)
@@ -76,7 +95,7 @@ export function apply(ctx, rawConfig) {
 			ctx.webServer.register({
 				kind: 'prefix',
 				path: ROUTE_PREFIX,
-				handler: (request, response) => handleRequest(request, response, { config, locked, settingsReady, archivedRevisions }, fence),
+				handler: (request, response) => handleRequest(request, response, { config, locked, settingsReady, archivedRevisions, updateCache, updateLock, updateJob }, fence),
 			}),
 		'dsh-wisdom-hall: /api/dsh-wisdom-hall/*',
 	)
@@ -131,11 +150,60 @@ async function handleRequest(request, response, env, fence) {
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/health') {
-			sendJson(response, 200, { ok: true, topicsRoot: env.config.topicsRoot, hallDir: env.config.hallDir, transcriptsDir: env.config.transcriptsDir, capabilities: ['settings', 'master-pick', 'storage-pick', 'master-domains'] })
+			sendJson(response, 200, { ok: true, version: PLUGIN_VERSION, topicsRoot: env.config.topicsRoot, hallDir: env.config.hallDir, transcriptsDir: env.config.transcriptsDir, capabilities: ['settings', 'master-pick', 'storage-pick', 'master-domains', 'update-check', 'update-apply'] })
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/settings') {
-			sendJson(response, 200, { ok: true, replyStyle: env.config.replyStyle, transcriptsDir: env.config.transcriptsDir })
+			sendJson(response, 200, { ok: true, version: PLUGIN_VERSION, replyStyle: env.config.replyStyle, transcriptsDir: env.config.transcriptsDir })
+			return
+		}
+		if ((method === 'GET' || method === 'HEAD') && route === '/update-check') {
+			const force = url.searchParams.get('force') === '1'
+			if (!force && env.updateCache?.data && Date.now() - env.updateCache.at < UPDATE_CACHE_TTL_MS) {
+				sendJson(response, 200, env.updateCache.data)
+				return
+			}
+			const result = await checkForUpdate({ currentVersion: PLUGIN_VERSION, packageName: PLUGIN_NAME })
+			const install = await readInstallContext({ pluginRoot: PLUGIN_ROOT })
+			const enriched = {
+				...result,
+				packageName: FIXED_PACKAGE_NAME,
+				installKind: install.installKind,
+				canAutoUpdate: install.canAutoUpdate,
+				profile: install.profile,
+				manualCommands: buildManualCommands({
+					profile: install.profile,
+					targetVersion: result.latestVersion || '',
+					installKind: install.installKind,
+				}),
+			}
+			if (env.updateCache && !result.offline) {
+				env.updateCache.at = Date.now()
+				env.updateCache.data = enriched
+			}
+			sendJson(response, 200, enriched)
+			return
+		}
+		if ((method === 'GET' || method === 'HEAD') && route === '/update-apply') {
+			const install = await readInstallContext({ pluginRoot: PLUGIN_ROOT })
+			sendJson(response, 200, {
+				ok: true,
+				status: env.updateJob?.status || 'idle',
+				busy: Boolean(env.updateLock?.isBusy?.()),
+				result: env.updateJob?.result || null,
+				startedAt: env.updateJob?.startedAt || null,
+				packageName: FIXED_PACKAGE_NAME,
+				currentVersion: PLUGIN_VERSION,
+				installKind: install.installKind,
+				canAutoUpdate: install.canAutoUpdate,
+				profile: install.profile,
+				manualCommands: buildManualCommands({
+					profile: install.profile,
+					targetVersion: '',
+					installKind: install.installKind,
+				}),
+				preservedUserData: true,
+			})
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/storage') {
@@ -216,6 +284,75 @@ async function handleRequest(request, response, env, fence) {
 				return
 			}
 			const body = await readJson(request, masterUpload ? 12 * 1024 * 1024 : undefined)
+			if (route === '/update-apply') {
+				if (!isLocalSkillRequest(request) || !/^application\/json(?:;|$)/i.test(request.headers?.['content-type'] || '')) {
+					sendError(response, 403, 'local-only', '一键更新只能在运行 Harness 的本机发起。')
+					return
+				}
+				if (env.updateLock?.isBusy?.() || env.updateJob?.status === 'running') {
+					sendJson(response, 409, {
+						ok: false,
+						status: 'busy',
+						error: { code: 'UPDATE_BUSY', message: '已有更新任务在进行中，请稍候。' },
+						result: env.updateJob?.result || null,
+						manualCommands: (env.updateJob?.result?.manualCommands) || buildManualCommands({ profile: '', targetVersion: '', installKind: 'unknown' }),
+					})
+					return
+				}
+				let requestSpec
+				try {
+					requestSpec = assertSafeUpdateRequest({
+						packageName: body.packageName || FIXED_PACKAGE_NAME,
+						targetVersion: body.targetVersion || body.latestVersion || '',
+					})
+				} catch (error) {
+					sendError(response, 400, error.code || 'bad-request', error.message)
+					return
+				}
+				env.updateJob.status = 'running'
+				env.updateJob.startedAt = new Date().toISOString()
+				env.updateJob.result = null
+				let result
+				try {
+					result = await applyPluginUpdate({
+						packageName: requestSpec.packageName,
+						targetVersion: requestSpec.targetVersion,
+						pluginRoot: PLUGIN_ROOT,
+						lock: env.updateLock,
+					})
+				} catch (error) {
+					const install = await readInstallContext({ pluginRoot: PLUGIN_ROOT })
+					const manualCommands = buildManualCommands({
+						profile: install.profile,
+						targetVersion: requestSpec.targetVersion,
+						installKind: install.installKind,
+					})
+					result = {
+						ok: false,
+						status: 'failed',
+						packageName: requestSpec.packageName,
+						targetVersion: requestSpec.targetVersion,
+						failure: {
+							code: error.code || 'UPDATE_FAILED',
+							reason: error.code === 'UPDATE_BUSY'
+								? '已有更新任务在进行中，请稍候再试。'
+								: (error.message || '更新失败'),
+							retryable: error.code === 'UPDATE_BUSY',
+						},
+						manualCommands,
+						preservedUserData: true,
+						userDataDir: install.userDataDir,
+					}
+				}
+				env.updateJob.status = result.ok ? 'succeeded' : 'failed'
+				env.updateJob.result = result
+				sendJson(response, result.ok ? 200 : (result.failure?.code === 'UPDATE_BUSY' ? 409 : 500), {
+					ok: result.ok,
+					status: result.status,
+					...result,
+				})
+				return
+			}
 			if (route === '/settings') {
 				if (!REPLY_STYLES.includes(body.replyStyle)) {
 					sendError(response, 400, 'bad-reply-style', '请选择有效的回答风格。')

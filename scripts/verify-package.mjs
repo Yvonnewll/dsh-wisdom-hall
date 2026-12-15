@@ -14,6 +14,7 @@ try {
 	const roster = JSON.parse(readFileSync(path.join(root, 'roster.json'), 'utf8'))
 	const required = [
 		'NOTICE', 'README.md', 'index.js', 'client.js', 'cordis.patch.yml', 'lib/topics-migration.js',
+		'lib/onboarding-matcher.js', 'lib/settings.js',
 		'docs/INSTALL.md', 'docs/CONFIGURATION.md', 'docs/CONTENT-POLICY.md', 'PRIVACY.md', 'SECURITY.md',
 		'skills/huashu-nuwa/LICENSE', 'skills/huashu-nuwa/SKILL.md', 'skills/huashu-nuwa/references/skill-template.md',
 		...roster.people.flatMap((person) => [`skills/${person.skill}/SKILL.md`, `skills/${person.skill}/FIDELITY.md`, `assets/avatars/${person.id}.jpg`, `assets/avatar-thumbnails/${person.id}.jpg`]),

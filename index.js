@@ -13,6 +13,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { REPLY_STYLES, resolveConfig } from './lib/config.js'
+import { createOnboardingKit } from './lib/onboarding-matcher.js'
+import {
+	applySettingsPatch,
+	defaultOnboarding,
+	normalizeOnboarding,
+	publicSettings,
+	resolveStoredThemeMode,
+	validateSettingsPatch,
+} from './lib/settings.js'
 import { initializeTopicsStorage, resolveTopicsMigration } from './lib/topics-migration.js'
 import { pickMasterSource } from './lib/master-picker.js'
 import { scanDshSessions } from './lib/dsh-sessions.js'
@@ -49,6 +58,7 @@ const ASSET_ROOT = path.join(PLUGIN_ROOT, 'assets')
 const AVATAR_DIR = path.join(ASSET_ROOT, 'avatars')
 const THUMBNAIL_DIR = path.join(ASSET_ROOT, 'avatar-thumbnails')
 const DOOR_DIR = path.join(ASSET_ROOT, 'doors')
+const DOOR_LIGHT_DIR = path.join(ASSET_ROOT, 'doors-light')
 const FEEDBACK_QR_FILE = path.join(ASSET_ROOT, 'feedback-qr.jpg')
 const SKILLS_DIR = path.join(PLUGIN_ROOT, 'skills')
 const ROSTER_FILE = path.join(PLUGIN_ROOT, 'roster.json')
@@ -62,8 +72,14 @@ const PLUGIN_VERSION = typeof PLUGIN_PKG.version === 'string' ? PLUGIN_PKG.versi
 
 export function apply(ctx, rawConfig) {
 	const config = resolveConfig(rawConfig)
+	config.themeMode = 'dark'
+	config.onboarding = defaultOnboarding()
+	config.settingsReady = true
+	config.settingsError = null
 	const settingsReady = loadMetaStore(config.metaStorePath).then(async (meta) => {
 		if (REPLY_STYLES.includes(meta.settings?.replyStyle)) config.replyStyle = meta.settings.replyStyle
+		config.themeMode = resolveStoredThemeMode(meta.settings)
+		config.onboarding = normalizeOnboarding(meta.settings?.onboarding)
 		const saved = validStoredDirectory(meta.settings?.transcriptsDir)
 		if (saved) {
 			config.legacyTranscriptsDirs = uniqueDirectories([
@@ -74,7 +90,16 @@ export function apply(ctx, rawConfig) {
 			config.transcriptsDir = saved
 		}
 		await initializeTopicsStorage(config, meta.settings)
-	}).catch((error) => console.warn('[dsh-wisdom-hall] storage settings unavailable', error))
+		config.settingsReady = true
+		config.settingsError = null
+	}).catch((error) => {
+		console.warn('[dsh-wisdom-hall] storage settings unavailable', error)
+		config.settingsReady = false
+		config.settingsError = {
+			code: error?.code || 'meta-unreadable',
+			message: error instanceof Error ? error.message : String(error),
+		}
+	})
 	const fence = createFence(ctx)
 	const archivedRevisions = new Map()
 	const updateCache = { at: 0, data: null }
@@ -142,7 +167,13 @@ async function handleRequest(request, response, env, fence) {
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/door') {
-			await sendImage(response, DOOR_DIR, url.searchParams.get('id'), method === 'HEAD', 'missing-door')
+			const id = url.searchParams.get('id')
+			const isLight = url.searchParams.get('theme') === 'light'
+			if (isLight) {
+				await sendDoorLight(response, id, method === 'HEAD')
+				return
+			}
+			await sendDoorImage(response, DOOR_DIR, id, method === 'HEAD', 'missing-door')
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/feedback-qr') {
@@ -154,7 +185,17 @@ async function handleRequest(request, response, env, fence) {
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/settings') {
-			sendJson(response, 200, { ok: true, version: PLUGIN_VERSION, replyStyle: env.config.replyStyle, transcriptsDir: env.config.transcriptsDir })
+			if (env.config.settingsReady === false) {
+				sendError(response, 503, env.config.settingsError?.code || 'meta-unreadable', env.config.settingsError?.message || '本地设置暂不可用')
+				return
+			}
+			sendJson(response, 200, publicSettings({
+				version: PLUGIN_VERSION,
+				replyStyle: env.config.replyStyle,
+				transcriptsDir: env.config.transcriptsDir,
+				themeMode: env.config.themeMode,
+				onboarding: env.config.onboarding,
+			}))
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/update-check') {
@@ -229,6 +270,10 @@ async function handleRequest(request, response, env, fence) {
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/overview') {
+			if (env.config.settingsReady === false) {
+				sendError(response, 503, env.config.settingsError?.code || 'meta-unreadable', env.config.settingsError?.message || '本地设置暂不可用')
+				return
+			}
 			const forceSync = url.searchParams.get('sync') === '1'
 			const payload = await env.locked(() => buildOverview(env.config, { forceSync }))
 			sendJson(response, 200, payload)
@@ -354,17 +399,40 @@ async function handleRequest(request, response, env, fence) {
 				return
 			}
 			if (route === '/settings') {
-				if (!REPLY_STYLES.includes(body.replyStyle)) {
-					sendError(response, 400, 'bad-reply-style', '请选择有效的回答风格。')
+				if (env.config.settingsReady === false) {
+					sendError(response, 503, env.config.settingsError?.code || 'meta-unreadable', env.config.settingsError?.message || '本地设置暂不可用')
 					return
 				}
-				await env.locked(async () => {
+				const validated = validateSettingsPatch(body)
+				if (!validated.ok) {
+					sendError(response, 400, validated.errorCode, validated.errorMessage)
+					return
+				}
+				const snapshot = await env.locked(async () => {
 					const meta = await loadMetaStore(env.config.metaStorePath)
-					meta.settings = { ...meta.settings, replyStyle: body.replyStyle }
+					let people
+					if (validated.patch.onboarding?.onboardingCompleted === true) {
+						const loaded = await loadAllPeople(ROSTER_FILE, env.config.customSkillsDir)
+						people = loaded.people
+					}
+					const now = new Date().toISOString()
+					applySettingsPatch(meta, validated.patch, { now, people, createOnboardingKit })
 					await saveMetaStore(env.config.metaStorePath, meta)
-					env.config.replyStyle = body.replyStyle
+					if (Object.hasOwn(validated.patch, 'replyStyle')) env.config.replyStyle = validated.patch.replyStyle
+					if (Object.hasOwn(validated.patch, 'themeMode')) env.config.themeMode = validated.patch.themeMode
+					env.config.onboarding = normalizeOnboarding(meta.settings?.onboarding, {
+						availablePeople: people,
+						matchMasters: createOnboardingKit().matchMasters,
+					})
+					return publicSettings({
+						version: PLUGIN_VERSION,
+						replyStyle: env.config.replyStyle,
+						transcriptsDir: env.config.transcriptsDir,
+						themeMode: env.config.themeMode,
+						onboarding: env.config.onboarding,
+					})
 				})
-				sendJson(response, 200, { ok: true, replyStyle: env.config.replyStyle, transcriptsDir: env.config.transcriptsDir })
+				sendJson(response, 200, snapshot)
 				return
 			}
 			if (masterUpload && (Object.hasOwn(body, 'localPath') || Object.hasOwn(body, 'path')) && !isLocalSkillRequest(request)) {
@@ -494,6 +562,10 @@ async function handleRequest(request, response, env, fence) {
 				return
 			}
 			if (route === '/sync') {
+				if (env.config.settingsReady === false) {
+					sendError(response, 503, env.config.settingsError?.code || 'meta-unreadable', env.config.settingsError?.message || '本地设置暂不可用')
+					return
+				}
 				const payload = await env.locked(() => buildOverview(env.config, { forceSync: true }))
 				sendJson(response, 200, payload)
 				return
@@ -782,10 +854,18 @@ async function buildOverview(config, options = {}) {
 		if (!c.lastAt || n.updated > c.lastAt) c.lastAt = n.updated
 	}
 
+	const onboarding = normalizeOnboarding(config.onboarding, {
+		availablePeople: people,
+		matchMasters: createOnboardingKit().matchMasters,
+	})
+
 	return {
 		ok: true,
+		version: PLUGIN_VERSION,
 		skillsDir: SKILLS_DIR,
 		replyStyle: config.replyStyle,
+		themeMode: config.themeMode,
+		onboarding,
 		rosterFile: ROSTER_FILE,
 		topicsRoot: config.topicsRoot,
 		hallDir: config.hallDir,
@@ -935,12 +1015,20 @@ async function sendAsset(response, file, contentType, headOnly, missingCode, cac
 }
 
 async function sendImage(response, directory, rawId, headOnly, missingCode) {
+	return sendNamedImage(response, directory, rawId, headOnly, missingCode, '.jpg', 'image/jpeg')
+}
+
+async function sendDoorImage(response, directory, rawId, headOnly, missingCode) {
+	return sendNamedImage(response, directory, rawId, headOnly, missingCode, '.webp', 'image/webp')
+}
+
+async function sendNamedImage(response, directory, rawId, headOnly, missingCode, ext, contentType) {
 	const id = String(rawId ?? '')
 	if (!ID_PATTERN.test(id)) {
 		sendJson(response, 400, { ok: false, error: { code: 'bad-id' } })
 		return
 	}
-	const file = path.join(directory, `${id}.jpg`)
+	const file = path.join(directory, `${id}${ext}`)
 	if (!file.startsWith(directory + path.sep)) {
 		sendJson(response, 400, { ok: false, error: { code: 'bad-id' } })
 		return
@@ -948,7 +1036,7 @@ async function sendImage(response, directory, rawId, headOnly, missingCode) {
 	try {
 		const body = await readFile(file)
 		response.writeHead(200, {
-			'content-type': 'image/jpeg',
+			'content-type': contentType,
 			'cache-control': 'public, max-age=86400',
 			'content-length': body.length,
 		})
@@ -956,6 +1044,10 @@ async function sendImage(response, directory, rawId, headOnly, missingCode) {
 	} catch {
 		sendJson(response, 404, { ok: false, error: { code: missingCode } })
 	}
+}
+
+async function sendDoorLight(response, rawId, headOnly) {
+	return sendNamedImage(response, DOOR_LIGHT_DIR, rawId, headOnly, 'missing-door', '.webp', 'image/webp')
 }
 
 async function readJson(request, limit = MAX_BODY_BYTES) {

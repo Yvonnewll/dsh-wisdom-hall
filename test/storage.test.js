@@ -10,7 +10,42 @@ import { apply } from '../index.js'
 import { resolveConfig } from '../lib/config.js'
 import { scanDshSessions } from '../lib/dsh-sessions.js'
 import { initializeTopicsStorage, resolveTopicsMigration } from '../lib/topics-migration.js'
-import { appendMasterMemory, loadMetaStore, scanArchivedTranscripts, syncAndMergeSessions, writeDistilledNote } from '../lib/vault.js'
+import { appendMasterMemory, loadMetaStore, saveMetaStore, scanArchivedTranscripts, syncAndMergeSessions, writeDistilledNote } from '../lib/vault.js'
+
+async function createApiHarness(root, extraOptions = {}) {
+	const options = {
+		topicsRoot: path.join(root, 'topics'),
+		transcriptsDir: path.join(root, 'records'),
+		metaStorePath: path.join(root, 'meta.json'),
+		dshSessionsDir: path.join(root, 'dsh-sessions'),
+		...extraOptions,
+	}
+	let handler
+	const ctx = {
+		get: () => undefined,
+		effect: (register) => register(),
+		webServer: { register: (entry) => { handler = entry.handler; return () => {} } },
+	}
+	const call = async (route, body, overrides = {}) => {
+		const request = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : [])
+		Object.assign(request, {
+			method: body ? 'POST' : 'GET',
+			url: '/api/dsh-wisdom-hall' + route,
+			headers: { host: '127.0.0.1', 'content-type': 'application/json' },
+			socket: { remoteAddress: '127.0.0.1' },
+		}, overrides)
+		const response = {
+			status: 0,
+			body: null,
+			writeHead(status) { this.status = status },
+			end(payload) { this.body = payload ? JSON.parse(payload) : null },
+		}
+		await handler(request, response)
+		return response
+	}
+	apply(ctx, options)
+	return { options, call, reapply: () => apply(ctx, options) }
+}
 
 const person = { id: 'test-master', name: '测试大师', domain: 'thinking' }
 const lookup = { resolve: ({ id, name }) => id === person.id || name === person.name ? person : null }
@@ -240,6 +275,193 @@ test('保存位置 API 校验路径并在重启后保留选择', async () => {
 	}
 })
 
+test('主题与引导设置可局部更新，并拒绝非法补丁', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-m2-settings-'))
+	try {
+		const { call, options, reapply } = await createApiHarness(root)
+		const initial = await call('/settings')
+		assert.equal(initial.status, 200)
+		assert.equal(initial.body.themeMode, 'dark')
+		assert.equal(initial.body.onboarding.onboardingCompleted, false)
+		assert.equal(initial.body.onboarding.skippedAt, '')
+
+		const themeOnly = await call('/settings', { themeMode: 'light' })
+		assert.equal(themeOnly.status, 200)
+		assert.equal(themeOnly.body.themeMode, 'light')
+		assert.equal(themeOnly.body.replyStyle, 'balanced')
+
+		const complete = await call('/settings', {
+			onboarding: {
+				onboardingCompleted: true,
+				habitProfile: { q1: 'decision_work', q2: '', q3: '', freeIssue: '' },
+			},
+		})
+		assert.equal(complete.status, 200)
+		assert.equal(complete.body.onboarding.onboardingCompleted, true)
+		assert.ok(complete.body.onboarding.completedAt)
+		assert.equal(complete.body.onboarding.skippedAt, '')
+		assert.equal(complete.body.onboarding.habitProfile.q1, 'decision_work')
+		assert.ok(Array.isArray(complete.body.onboarding.recommendedMasters))
+		assert.ok(complete.body.onboarding.recommendedMasters.length <= 3)
+
+		const skipAfterComplete = await call('/settings', { onboarding: { skipped: true } })
+		assert.equal(skipAfterComplete.status, 200)
+		assert.equal(skipAfterComplete.body.onboarding.onboardingCompleted, true)
+		assert.equal(skipAfterComplete.body.onboarding.habitProfile.q1, 'decision_work')
+
+		const cleared = await call('/settings', { clearOnboarding: true })
+		assert.equal(cleared.status, 200)
+		assert.equal(cleared.body.onboarding.onboardingCompleted, false)
+		assert.ok(cleared.body.onboarding.skippedAt)
+		assert.deepEqual(cleared.body.onboarding.habitProfile, { q1: '', q2: '', q3: '', freeIssue: '' })
+		assert.deepEqual(cleared.body.onboarding.recommendedMasters, [])
+
+		const skippedFresh = await call('/settings', { onboarding: { skipped: true } })
+		assert.equal(skippedFresh.status, 200)
+		assert.equal(skippedFresh.body.onboarding.onboardingCompleted, false)
+		assert.ok(skippedFresh.body.onboarding.skippedAt)
+
+		assert.equal((await call('/settings', { themeMode: 'neon' })).status, 400)
+		assert.equal((await call('/settings', { themeMode: 'neon' })).body.error.code, 'bad-theme-mode')
+		assert.equal((await call('/settings', { replyStyle: 'invalid' })).body.error.code, 'bad-reply-style')
+		assert.equal((await call('/settings', {})).body.error.code, 'bad-settings-patch')
+		assert.equal((await call('/settings', { clearOnboarding: false })).body.error.code, 'bad-settings-patch')
+		assert.equal((await call('/settings', { clearOnboarding: true, onboarding: { skipped: true } })).body.error.code, 'bad-settings-patch')
+		assert.equal((await call('/settings', { onboarding: { onboardingCompleted: true } })).body.error.code, 'bad-onboarding')
+		assert.equal((await call('/settings', { onboarding: { onboardingCompleted: true, habitProfile: { q1: 'nope', q2: '', q3: '', freeIssue: '' } } })).body.error.code, 'bad-onboarding')
+		assert.equal((await call('/settings', { unknown: 1 })).body.error.code, 'bad-settings-patch')
+		assert.equal((await call('/settings')).body.themeMode, 'light')
+
+		const overview = await call('/overview')
+		assert.equal(overview.status, 200)
+		assert.equal(overview.body.version, initial.body.version)
+		assert.equal(overview.body.themeMode, 'light')
+		assert.equal(overview.body.onboarding.skippedAt, skippedFresh.body.onboarding.skippedAt)
+		assert.equal(overview.body.replyStyle, 'balanced')
+		assert.ok(Array.isArray(overview.body.sessions))
+		assert.ok(Array.isArray(overview.body.deletedSessions))
+
+		reapply()
+		const restarted = await call('/settings')
+		assert.equal(restarted.body.themeMode, 'light')
+		assert.ok(restarted.body.onboarding.skippedAt)
+		assert.equal((await loadMetaStore(options.metaStorePath)).settings.themeMode, 'light')
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})
+
+test('旧版 themeMode=system 读盘静默归一为 dark，且不丢其他设置', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-theme-system-legacy-'))
+	try {
+		const metaPath = path.join(root, 'meta.json')
+		await saveMetaStore(metaPath, {
+			sessions: { 'session-keep': { title: '保留会话' } },
+			settings: { themeMode: 'system', replyStyle: 'detailed' },
+			extraRoot: true,
+		})
+		const { call } = await createApiHarness(root, { metaStorePath: metaPath })
+		const settings = await call('/settings')
+		assert.equal(settings.status, 200)
+		assert.equal(settings.body.themeMode, 'dark')
+		assert.equal(settings.body.replyStyle, 'detailed')
+
+		const fromSystemPatch = await call('/settings', { themeMode: 'system' })
+		assert.equal(fromSystemPatch.status, 200)
+		assert.equal(fromSystemPatch.body.themeMode, 'dark')
+		const stored = await loadMetaStore(metaPath)
+		assert.equal(stored.settings.themeMode, 'dark')
+		assert.equal(stored.settings.replyStyle, 'detailed')
+		assert.equal(stored.sessions['session-keep'].title, '保留会话')
+		assert.equal(stored.extraRoot, true)
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})
+
+test('旧版 settings.theme 别名可读，首次写入主题后剥离', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-theme-alias-'))
+	try {
+		const metaPath = path.join(root, 'meta.json')
+		await saveMetaStore(metaPath, {
+			sessions: { 'session-keep': { title: '保留会话' } },
+			settings: { theme: 'dark', replyStyle: 'concise' },
+			extraRoot: true,
+		})
+		const { call } = await createApiHarness(root, { metaStorePath: metaPath })
+		const settings = await call('/settings')
+		assert.equal(settings.status, 200)
+		assert.equal(settings.body.themeMode, 'dark')
+		assert.equal(settings.body.replyStyle, 'concise')
+		assert.equal((await loadMetaStore(metaPath)).settings.theme, 'dark')
+
+		const patched = await call('/settings', { themeMode: 'light' })
+		assert.equal(patched.status, 200)
+		assert.equal(patched.body.themeMode, 'light')
+		const stored = await loadMetaStore(metaPath)
+		assert.equal(stored.settings.themeMode, 'light')
+		assert.equal(Object.hasOwn(stored.settings, 'theme'), false)
+		assert.equal(stored.sessions['session-keep'].title, '保留会话')
+		assert.equal(stored.extraRoot, true)
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})
+
+test('损坏的 meta 不会被空库覆盖，设置接口返回可恢复错误', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-meta-corrupt-'))
+	try {
+		const metaPath = path.join(root, 'meta.json')
+		const corrupt = '{not-json'
+		await writeFile(metaPath, corrupt, 'utf8')
+		await assert.rejects(() => loadMetaStore(metaPath), (error) => error?.code === 'meta-unreadable')
+		assert.equal(await readFile(metaPath, 'utf8'), corrupt)
+
+		const { call } = await createApiHarness(root, { metaStorePath: metaPath })
+		const settings = await call('/settings')
+		assert.equal(settings.status, 503)
+		assert.equal(settings.body.error.code, 'meta-unreadable')
+		const overview = await call('/overview')
+		assert.equal(overview.status, 503)
+		assert.equal(await readFile(metaPath, 'utf8'), corrupt)
+
+		const post = await call('/settings', { themeMode: 'light' })
+		assert.equal(post.status, 503)
+		assert.equal(await readFile(metaPath, 'utf8'), corrupt)
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})
+
+test('串行锁定写入设置后仍保留 sessions', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-settings-lock-'))
+	try {
+		const metaPath = path.join(root, 'meta.json')
+		await saveMetaStore(metaPath, {
+			sessions: { 'session-a': { title: '议题 A' }, 'session-b': { title: '议题 B', deletedAt: '2026-12-01T00:00:00.000Z' } },
+			settings: { replyStyle: 'balanced' },
+		})
+		const { call } = await createApiHarness(root, { metaStorePath: metaPath })
+		await call('/settings', { themeMode: 'dark' })
+		await call('/settings', { replyStyle: 'detailed' })
+		await call('/settings', { onboarding: { skipped: true } })
+		await call('/session-meta', { sessionId: 'session-a', title: '议题 A 改名' })
+
+		const stored = await loadMetaStore(metaPath)
+		assert.equal(stored.settings.themeMode, 'dark')
+		assert.equal(stored.settings.replyStyle, 'detailed')
+		assert.ok(stored.settings.onboarding.skippedAt)
+		assert.equal(stored.sessions['session-a'].title, '议题 A 改名')
+		assert.equal(stored.sessions['session-b'].deletedAt, '2026-12-01T00:00:00.000Z')
+
+		const overview = await call('/overview')
+		assert.equal(overview.body.themeMode, 'dark')
+		assert.equal(overview.body.replyStyle, 'detailed')
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})
+
 test('大师案头软删除同步到问策录与前情，并可恢复归档', async () => {
 	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-delete-'))
 	try {
@@ -275,6 +497,49 @@ test('大师案头软删除同步到问策录与前情，并可恢复归档', as
 		assert.match(await readFile(archived.archiveAbsPath, 'utf8'), /大师的回答/)
 		await call('/session-delete', { sessionId, deleted: false })
 		assert.equal((await call('/master?id=jung')).sessions[0].sessionId, sessionId)
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})
+
+test('更高 schemaVersion 的 onboarding 保留原文、禁止覆盖，同时允许独立更新主题与风格', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-future-schema-'))
+	try {
+		const metaPath = path.join(root, 'meta.json')
+		await saveMetaStore(metaPath, {
+			sessions: {},
+			settings: {
+				replyStyle: 'balanced',
+				themeMode: 'dark',
+				onboarding: {
+					schemaVersion: 2,
+					onboardingCompleted: true,
+					completedAt: '2027-01-01T00:00:00.000Z',
+					futureNote: 'preserve-me',
+					habitProfile: { q1: 'decision_work', q2: '', q3: '', freeIssue: '' },
+					recommendedMasters: [],
+				},
+			},
+		})
+		const { call } = await createApiHarness(root, { metaStorePath: metaPath })
+		const got = await call('/settings')
+		assert.equal(got.status, 200)
+		assert.equal(got.body.onboarding.schemaVersion, 2)
+		assert.equal(got.body.onboarding.futureNote, 'preserve-me')
+
+		const themeRes = await call('/settings', { themeMode: 'light', replyStyle: 'concise' })
+		assert.equal(themeRes.status, 200)
+		assert.equal(themeRes.body.themeMode, 'light')
+		assert.equal(themeRes.body.replyStyle, 'concise')
+		assert.equal(themeRes.body.onboarding.schemaVersion, 2)
+
+		const blocked = await call('/settings', { clearOnboarding: true })
+		assert.equal(blocked.status, 409)
+		assert.equal(blocked.body.error.code, 'unsupported-onboarding-schema')
+
+		const stored = await loadMetaStore(metaPath)
+		assert.equal(stored.settings.onboarding.schemaVersion, 2)
+		assert.equal(stored.settings.onboarding.futureNote, 'preserve-me')
 	} finally {
 		await rm(root, { recursive: true, force: true })
 	}

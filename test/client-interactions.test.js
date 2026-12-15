@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm'
 
 const source = await readFile(new URL('../client.js', import.meta.url), 'utf8')
 
-function loadClient({ pick, fetch, effects = false, sessionStorage } = {}) {
+function loadClient({ pick, fetch, effects = false, sessionStorage, localStorage, matchMedia } = {}) {
 	let client
 	let index = 0
 	let effectIndex = 0
@@ -13,12 +13,13 @@ function loadClient({ pick, fetch, effects = false, sessionStorage } = {}) {
 	const effectSlots = []
 	let scheduled = []
 	const react = {
+		Fragment: Symbol.for('react.fragment'),
 		createElement: (type, props, ...children) => ({ type, props, children }),
 		useEffect(callback, deps) {
 			if (!effects) return
 			const slot = effectIndex++
 			const previous = effectSlots[slot]
-			if (!previous || deps.some((value, i) => value !== previous.deps[i])) {
+			if (!previous || !deps || deps.some((value, i) => value !== previous.deps?.[i])) {
 				scheduled.push(() => { previous?.cleanup?.(); effectSlots[slot] = { deps, cleanup: callback() } })
 			}
 		},
@@ -29,16 +30,18 @@ function loadClient({ pick, fetch, effects = false, sessionStorage } = {}) {
 		},
 		useState(initial) {
 			const position = index++
-			if (!(position in state)) state[position] = initial
+			if (!(position in state)) state[position] = typeof initial === 'function' ? initial() : initial
 			return [state[position], (next) => { state[position] = typeof next === 'function' ? next(state[position]) : next }]
 		},
 	}
 	const window = {
 		sessionStorage,
+		localStorage,
+		matchMedia,
 		__DSH_DIRECTORY_PICKER__: pick && { pick },
 		__ModuleLoader__: { load: ({ factory }) => { client = factory(() => react) } },
 	}
-	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, FeedbackPanel, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
+	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, FeedbackPanel, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, HallIcon, ThemeToggle, AppearancePicker, OnboardingWizard, shouldAutoOpen, readThemeMode, resolveTheme, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
 		window, fetch, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 2, clearInterval() {},
 	})
 	return {
@@ -767,13 +770,18 @@ test('女娲提炼输入姓名与需求后带入首轮指令', async () => {
 	assert.match(prompt, /使用需求：帮助判断 AI 产品可靠性/)
 })
 
-test('首页历史对话按钮只显示名称，系统设置最右侧并保留首页导航', () => {
+test('首页历史对话按钮只显示名称，顶栏外露系统设置与新手引导并保留首页导航', () => {
 	const client = loadClient()
 	const render = () => client.render('App')
 	const find = (check) => matches(render(), check)[0]
 	const actions = find((node) => node.props?.className === 'dsh-wh-actions')
-	assert.deepEqual(actions.children.map((node) => node.children[0]), ['历史对话', '多师议事', '系统设置'])
-	find((node) => node.type === 'button' && node.children[0] === '系统设置').props.onClick()
+	assert.deepEqual(actions.children.filter(Boolean).map((node) => node.children[0]), ['历史对话', '多师议事'])
+	const chrome = find((node) => node.props?.className === 'dsh-wh-chrome')
+	assert.ok(chrome)
+	assert.ok(matches(chrome, (node) => node.props?.className?.includes('dsh-wh-guide-btn')).length === 1)
+	const settingsBtn = matches(chrome, (node) => node.props?.className?.includes('dsh-wh-settings-btn'))[0]
+	assert.ok(settingsBtn)
+	settingsBtn.props.onClick()
 	const modal = find((node) => node.props?.title === '系统设置' && node.props.onClose)
 	assert.ok(modal)
 	modal.props.onClose()
@@ -862,3 +870,175 @@ test('粘贴路径后需审阅确认，默认停用且不要求填写人物表�
 	assert.equal(matches(render(), (n) => n.children?.[0] === '大师姓名').length, 0)
 })
 
+test('HallIcon 去除硬编码浅金色，激活态使用语义变量并兼容宿主侧栏', () => {
+	const client = loadClient()
+	const activeSvg = client.render('HallIcon', { active: true })
+	const idleSvg = client.render('HallIcon', { active: false })
+	assert.doesNotMatch(JSON.stringify(activeSvg), /#e4d2a8/i)
+	assert.match(JSON.stringify(activeSvg), /var\(--dsh-accent, currentColor\)/)
+	assert.match(JSON.stringify(idleSvg), /currentColor/)
+})
+
+test('两档主题默认深色；旧 system / 非法 localStorage 静默归一为 dark 并持久化', async () => {
+	const store = new Map([['dsh-wisdom-hall:theme:v1', 'system']])
+	const localStorage = {
+		getItem: (key) => (store.has(key) ? store.get(key) : null),
+		setItem: (key, val) => store.set(key, String(val)),
+	}
+	const matchMedia = (query) => ({
+		matches: String(query).includes('max-width') ? false : false,
+		addEventListener() {},
+		removeEventListener() {},
+		addListener() {},
+		removeListener() {},
+	})
+	const client = loadClient({
+		effects: true,
+		localStorage,
+		matchMedia,
+		fetch: async (route) => {
+			if (route.includes('/overview')) {
+				return { ok: true, json: async () => ({ ok: true, version: '0.2.0', domains: [{ id: 'psyche', name: '心理' }], people: [], sessions: [{ sessionId: 's1' }], deletedSessions: [], topicsMigration: null, themeMode: 'dark', onboarding: { schemaVersion: 1, onboardingCompleted: false, skippedAt: '' } }) }
+			}
+			return { ok: true, json: async () => ({ ok: true, hasUpdate: false }) }
+		},
+	})
+	assert.equal(client.invoke('readThemeMode'), 'dark')
+	assert.equal(store.get('dsh-wisdom-hall:theme:v1'), 'dark')
+	assert.equal(client.invoke('resolveTheme', 'light'), 'light')
+	assert.equal(client.invoke('resolveTheme', 'dark'), 'dark')
+	assert.equal(client.invoke('resolveTheme', 'system'), 'dark')
+
+	store.set('dsh-wisdom-hall:theme:v1', 'neon')
+	assert.equal(client.invoke('readThemeMode'), 'dark')
+	assert.equal(store.get('dsh-wisdom-hall:theme:v1'), 'dark')
+
+	const first = client.render('App')
+	assert.equal(first.props['data-theme-mode'], 'dark')
+	assert.equal(first.props['data-theme'], 'dark')
+	await client.flushEffects()
+	assert.equal(store.get('dsh-wisdom-hall:theme:v1'), 'dark')
+	client.unmount()
+
+	const ui = loadClient({ localStorage, matchMedia })
+	const toggleWide = ui.render('ThemeToggle', { mode: 'dark', onChange() {} })
+	const labels = JSON.stringify(toggleWide)
+	assert.match(labels, /浅色/)
+	assert.match(labels, /深色/)
+	assert.doesNotMatch(labels, /跟随系统/)
+	assert.equal((labels.match(/"role":"radio"/g) || []).length, 2)
+
+	const picker = ui.render('AppearancePicker', { mode: 'dark', onChange() {} })
+	const pickerText = JSON.stringify(picker)
+	assert.match(pickerText, /浅色/)
+	assert.match(pickerText, /深色/)
+	assert.doesNotMatch(pickerText, /跟随系统/)
+	assert.equal((pickerText.match(/"role":"radio"/g) || []).length, 2)
+})
+
+test('shouldAutoOpen 严格守卫全新用户，老用户/已删历史/待迁移/跳过/高版本均不自动弹', () => {
+	const client = loadClient()
+	const base = {
+		view: 'hall',
+		overviewStatus: 'ready',
+		source: 'overview',
+		sessions: [],
+		deletedSessions: [],
+		topicsMigration: null,
+		onboarding: { schemaVersion: 1, onboardingCompleted: false, skippedAt: '' },
+		modal: false,
+		busyId: '',
+		autoChecked: false,
+	}
+	assert.equal(client.invoke('shouldAutoOpen', base), true)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, sessions: [{ sessionId: 's1' }] }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, deletedSessions: [{ sessionId: 'd1' }] }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, topicsMigration: { pending: true } }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, source: 'roster' }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, source: 'sync' }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, view: 'master' }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, onboarding: { schemaVersion: 1, onboardingCompleted: true, skippedAt: '' } }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, onboarding: { schemaVersion: 1, onboardingCompleted: false, skippedAt: '2026-12-14T00:00:00.000Z' } }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, onboarding: { schemaVersion: 2, onboardingCompleted: false, skippedAt: '' } }), false)
+	assert.equal(client.invoke('shouldAutoOpen', { ...base, autoChecked: true }), false)
+})
+
+test('引导 Step 3 deferOpenUntilPrompt 仅在 prompt 成功后切页，失败保留 sessionId 供手动继续', async () => {
+	const opened = []
+	const errors = []
+	const client = loadClient({ fetch: async () => ({ ok: true, json: async () => ({ ok: true, replyStyle: 'balanced' }) }) })
+	client.invoke('setHost', {
+		sessions: {
+			create: async () => 'sess-fail-1',
+			get: () => ({
+				prompt: async () => ({ ok: false, error: { message: '模型繁忙' } }),
+			}),
+		},
+	})
+	await assert.rejects(
+		() => client.invoke(
+			'startMasterSession',
+			{ id: 'munger', name: '芒格', skill: 'munger-perspective' },
+			{ replyStyle: 'balanced' },
+			{ topic: '测试开场白', deferOpenUntilPrompt: true },
+			() => {},
+			(msg) => { if (msg) errors.push(msg) },
+			(sid) => opened.push(sid),
+		),
+		(err) => err?.sessionId === 'sess-fail-1' && /模型繁忙/.test(err.message),
+	)
+	assert.deepEqual(opened, [])
+	assert.ok(errors.some((m) => m.includes('模型繁忙')))
+
+	client.invoke('setHost', {
+		sessions: {
+			create: async () => 'sess-ok-2',
+			get: () => ({
+				prompt: async () => ({ ok: true }),
+				rename: async () => {},
+			}),
+		},
+	})
+	await client.invoke(
+		'startMasterSession',
+		{ id: 'munger', name: '芒格', skill: 'munger-perspective' },
+		{ replyStyle: 'balanced' },
+		{ topic: '测试开场白', deferOpenUntilPrompt: true },
+		() => {},
+		() => {},
+		(sid) => opened.push(sid),
+	)
+	assert.deepEqual(opened, ['sess-ok-2'])
+})
+
+test('MasterDesk 与 CouncilHall 正确消费预填种子且保持推荐顺序，不自动发送', () => {
+	const client = loadClient()
+	const people = [
+		{ id: 'frankl', name: '弗兰克尔', domain: 'psyche' },
+		{ id: 'munger', name: '芒格', domain: 'wealth' },
+		{ id: 'covey', name: '柯维', domain: 'cultivation' },
+	]
+	let started = null
+	const councilTree = client.render('CouncilHall', {
+		domains: [{ id: 'wealth', name: '财富' }, { id: 'cultivation', name: '修身' }, { id: 'psyche', name: '心理' }],
+		people,
+		initialParticipantIds: ['munger', 'covey', 'frankl'],
+		initialTopic: '请从各自视角指出盲区',
+		seedNonce: 101,
+		onStart: (opts) => { started = opts },
+	})
+	const textarea = matches(councilTree, (n) => n.type === 'textarea' && n.props?.id === 'dsh-wh-council-topic')[0]
+	assert.equal(textarea.props.value, '请从各自视角指出盲区')
+	assert.equal(started, null)
+	matches(councilTree, (n) => n.type === 'button' && n.children?.[0] === '开启多师议事')[0].props.onClick()
+	assert.deepEqual(Array.from(started.participantIds), ['munger', 'covey', 'frankl'])
+
+	const deskClient = loadClient()
+	const deskTree = deskClient.render('MasterDesk', {
+		master: { id: 'munger', name: '芒格', domain: 'wealth', domains: ['wealth'] },
+		overview: { domains: [{ id: 'wealth', name: '财富' }] },
+		deskSeed: { id: 'munger', topic: '反向拆解这个决定', nonce: 202 },
+	})
+	const input = matches(deskTree, (n) => n.type === 'input' && n.props?.className === 'dsh-wh-input')[0]
+	assert.equal(input.props.value, '反向拆解这个决定')
+})

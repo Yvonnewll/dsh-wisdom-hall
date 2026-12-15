@@ -1,6 +1,6 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -70,6 +70,7 @@
     "assets/avatars/*",
     "assets/avatar-thumbnails/*",
     "assets/doors/*",
+    "assets/doors-light/*",
     "assets/feedback-qr.jpg"
   ],
   "dsh": {

@@ -332,6 +332,60 @@ test('一键更新：宿主降级到插件后端，成功后提示待重启；�
 	failClient.unmount()
 })
 
+test('一键更新：宿主不允许时展示插件管理更新与重装引导', async () => {
+	const client = loadClient({
+		effects: true,
+		fetch: async (route, init) => {
+			if (String(route).includes('/dsh-market/')) return { ok: false, status: 404, json: async () => ({}) }
+			if (String(route).includes('/update-apply') && init?.method === 'POST') {
+				return {
+					ok: false,
+					status: 500,
+					json: async () => ({
+						ok: false,
+						status: 'failed',
+						failure: { code: 'HOST_RESTRICTED', reason: '当前宿主不允许插件自动更新（常见于桌面版受管环境）。请打开 Harness「插件管理」找到「智囊团」点「更新」；若没有「更新」按钮，请先卸载「智囊团」，再点「添加插件」重新安装（推荐输入包名 dsh-wisdom-hall）。' },
+						manualCommands: [{ label: '终端', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.4.1' }],
+					}),
+				}
+			}
+			return { ok: true, json: async () => ({ ok: true, replyStyle: 'balanced', version: '0.4.0' }) }
+		},
+	})
+	const props = {
+		directory: '/tmp/records',
+		updateInfo: {
+			ok: true,
+			currentVersion: '0.4.0',
+			latestVersion: '0.4.1',
+			hasUpdate: true,
+			canAutoUpdate: true,
+			manualCommands: [{ label: '终端', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.4.1' }],
+		},
+		onStyleSaved() {},
+		onDirectorySaved() {},
+		onUpdateInfo() {},
+	}
+	const render = () => client.render('SystemSettings', props)
+	render(); await client.flushEffects()
+	await matches(render(), (n) => n.type === 'button' && n.children?.[0] === '立即更新')[0].props.onClick()
+	await new Promise((resolve) => setImmediate(resolve))
+	await new Promise((resolve) => setImmediate(resolve))
+	const tree = render()
+	const text = JSON.stringify(tree)
+	assert.match(text, /插件管理/)
+	assert.match(text, /卸载/)
+	assert.match(text, /添加插件/)
+	assert.match(text, /github\.com\/design-10\/dsh-wisdom-hall#main/)
+	assert.match(text, /\.dsh\/dsh-wisdom-hall/)
+	const copies = matches(tree, (n) => n.type === 'button' && n.children?.[0] === '一键复制')
+	const commands = copies.map((n) => n.props['data-command'])
+	assert.ok(commands.includes('dsh-wisdom-hall'))
+	assert.ok(commands.includes('https://github.com/design-10/dsh-wisdom-hall#main'))
+	assert.doesNotMatch(text, /dsh plugin --profile/)
+	client.unmount()
+})
+
 test('风格切换用于同一会话后续回复，显示和草稿只保留用户问题', async () => {
 	let style = 'concise'
 	const prompts = []

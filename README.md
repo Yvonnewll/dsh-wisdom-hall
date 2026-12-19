@@ -2,7 +2,7 @@
 
 智囊团是 DeepSeek Harness 的人物视角插件。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
 
-当前版本：`0.4.0`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+当前版本：`0.4.1`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
 
 ## 快速开始
 

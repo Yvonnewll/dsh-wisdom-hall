@@ -2376,6 +2376,7 @@ window.__ModuleLoader__.load({
 		var MARKET_UPDATES = '/dsh-market/api/v1/updates';
 		var MARKET_OPERATIONS = '/dsh-market/api/v1/operations';
 		var UPDATE_PACKAGE = 'dsh-wisdom-hall';
+		var GITHUB_INSTALL_URL = 'https://github.com/design-10/dsh-wisdom-hall#main';
 
 		function copyText(value) {
 			var text = String(value || '');
@@ -2492,7 +2493,7 @@ window.__ModuleLoader__.load({
 			var list = Array.isArray(commands) ? commands : [];
 			if (!list.length) return null;
 			return h('div', { className: 'dsh-wh-update-manual' },
-				h('p', { className: 'dsh-wh-version-hint' }, '可恢复的手动命令（不会删除本地对话与大师记忆）：'),
+				h('p', { className: 'dsh-wh-version-hint' }, '终端命令行手动更新（不会删除本地对话与大师记忆）：'),
 				list.map(function (item, index) {
 					var command = typeof item === 'string' ? item : (item && item.command) || '';
 					var label = typeof item === 'string' ? '手动命令' : ((item && item.label) || '手动命令');
@@ -2511,7 +2512,37 @@ window.__ModuleLoader__.load({
 								}).catch(function () {});
 							},
 						}, '一键复制'));
-				}));
+				}),
+				h('p', { className: 'dsh-wh-version-hint' }, '提示：资料目录在 ~/.dsh/dsh-wisdom-hall/，更新或重装插件不会清空。'));
+		}
+
+		function renderCopyField(label, value) {
+			if (!value) return null;
+			return h('div', { key: value, className: 'dsh-wh-update-cmd' },
+				h('p', { className: 'dsh-wh-version-hint' }, label),
+				h('code', { className: 'dsh-wh-update-code' }, value),
+				h('button', {
+					type: 'button',
+					className: 'dsh-wh-btn',
+					'data-command': value,
+					onClick: function (event) {
+						var button = event && event.currentTarget;
+						copyText(value).then(function () {
+							if (button) button.textContent = '已复制';
+						}).catch(function () {});
+					},
+				}, '一键复制'));
+		}
+
+		function renderReinstallGuide() {
+			return h('div', { className: 'dsh-wh-update-manual', role: 'note', 'aria-label': '宿主受限时的手动更新步骤' },
+				h('p', { className: 'dsh-wh-version-hint' }, '当前无法直接自动更新，请按下面步骤在 Harness「插件管理」中操作：'),
+				h('p', { className: 'dsh-wh-version-hint' }, '1. 打开 Harness「插件管理」，找到「智囊团」，点击「更新」。'),
+				h('p', { className: 'dsh-wh-version-hint' }, '2. 如果没有「更新」按钮（之前从 GitHub 地址或本地安装包装的），先卸载「智囊团」，再点「添加插件」重新安装。推荐填 npm 包名，之后可继续在插件管理里一键更新：'),
+				renderCopyField('推荐安装源（npm 包名）', UPDATE_PACKAGE),
+				h('p', { className: 'dsh-wh-version-hint' }, '3. 如果插件管理只支持 GitHub 安装地址，就填下面的仓库地址（保留 #main）：'),
+				renderCopyField('备用安装源（GitHub 仓库地址）', GITHUB_INSTALL_URL),
+				h('p', { className: 'dsh-wh-version-hint' }, '4. 更新或安装完成后重新加载 Harness 即可生效。本地对话与大师记忆保存在 ~/.dsh/dsh-wisdom-hall/，卸载、重装插件都不会删除。'));
 		}
 
 		function SystemSettings(props) {
@@ -2536,6 +2567,7 @@ window.__ModuleLoader__.load({
 			}
 			var [updateNotice, setUpdateNotice] = useState('');
 			var [manualCommands, setManualCommands] = useState((props.updateInfo && props.updateInfo.manualCommands) || []);
+			var [updateFailureCode, setUpdateFailureCode] = useState('');
 			var [clearNotice, setClearNotice] = useState('');
 			var [clearing, setClearing] = useState(false);
 			var versionCardRef = useRef(null);
@@ -2608,6 +2640,7 @@ window.__ModuleLoader__.load({
 				setCheckingUpdate(true);
 				setPhase('checking');
 				setUpdateNotice('');
+				setUpdateFailureCode('');
 				try {
 					var info = await api('/update-check?force=1');
 					setUpdateInfo(info);
@@ -2636,6 +2669,7 @@ window.__ModuleLoader__.load({
 				setUpdating(true);
 				setPhase('updating');
 				setUpdateNotice('正在更新智囊团，请稍候…');
+				setUpdateFailureCode('');
 				try {
 					var result = null;
 					try {
@@ -2649,6 +2683,7 @@ window.__ModuleLoader__.load({
 					}
 					if (result && result.ok) {
 						setPhase('succeeded');
+						setUpdateFailureCode('');
 						setUpdateNotice('更新成功，请重新加载 Harness 后生效。本地对话与大师记忆仍保留在用户资料目录。');
 						if (props.onUpdateInfo) props.onUpdateInfo(Object.assign({}, active || {}, {
 							hasUpdate: false,
@@ -2658,6 +2693,7 @@ window.__ModuleLoader__.load({
 						}));
 					} else {
 						setPhase('failed');
+						setUpdateFailureCode((result && result.failure && result.failure.code) || (result && result.error && result.error.code) || 'UPDATE_FAILED');
 						var reason = result && result.failure && result.failure.reason
 							? result.failure.reason
 							: ((result && result.error && result.error.message) || '更新失败');
@@ -2666,9 +2702,10 @@ window.__ModuleLoader__.load({
 					}
 				} catch (error) {
 					setPhase('failed');
+					setUpdateFailureCode((error && error.code) || 'UPDATE_FAILED');
 					if (error && error.code === 'UPDATE_BUSY') setUpdateNotice('已有更新任务在进行中，请稍候再试。');
 					else if (error && error.code === 'UPDATE_TIMEOUT') setUpdateNotice('更新超时：网络较慢或源站无响应。可复制下方手动命令重试。');
-					else if (error && error.code === 'HOST_RESTRICTED') setUpdateNotice('当前宿主限制插件自行改安装目录。请打开「插件管理」更新，或复制下方安全手动命令。');
+					else if (error && error.code === 'HOST_RESTRICTED') setUpdateNotice('当前宿主不允许插件自动更新。请在 Harness「插件管理」中更新；没有「更新」按钮时，先卸载「智囊团」，再从「添加插件」重新安装包名 dsh-wisdom-hall。');
 					else setUpdateNotice('更新失败：' + (error && error.message ? error.message : '未知错误'));
 					try {
 						var status = await api('/update-apply');
@@ -2689,6 +2726,7 @@ window.__ModuleLoader__.load({
 							: activeUpdate && activeUpdate.offline ? '离线'
 								: (displayVersion ? ('已是最新 · v' + displayVersion) : '版本与更新');
 			var emphasizeUpdate = Boolean(props.emphasizeUpdate || (activeUpdate && activeUpdate.hasUpdate) || phase === 'succeeded' || phase === 'failed');
+			var showReinstallGuide = updateFailureCode === 'HOST_RESTRICTED' || updateFailureCode === 'UNSUPPORTED_INSTALL' || Boolean(activeUpdate && activeUpdate.hasUpdate && activeUpdate.canAutoUpdate === false);
 			var currentStyle = controlledStyle ? replyStyle(props.replyStyle).id : style;
 			var currentTheme = controlledTheme ? props.themeMode : themeMode;
 			var profileBits = [];
@@ -2813,7 +2851,7 @@ window.__ModuleLoader__.load({
 								? '更新中…请勿关闭窗口。更新不会删除本地对话与大师记忆。'
 								: phase === 'succeeded'
 									? updateNotice
-									: '可在此一键更新；若宿主受限将自动降级并给出可复制的手动命令。通过 GitHub 地址安装的用户，也可先改用包名 dsh-wisdom-hall 安装一次以开启官方一键更新。'),
+									: '可在此一键更新；若宿主不允许插件自动更新，会在下方给出「插件管理」重装步骤。'),
 							h('div', { className: 'dsh-wh-update-actions' },
 								h('button', {
 									type: 'button',
@@ -2823,13 +2861,17 @@ window.__ModuleLoader__.load({
 								}, updating ? '更新中…' : phase === 'succeeded' ? '待重新加载' : '立即更新'),
 								activeUpdate.releaseUrl ? h('a', { className: 'dsh-wh-link', href: activeUpdate.releaseUrl, target: '_blank', rel: 'noreferrer' }, '查看更新说明 →') : null),
 							updateNotice && phase !== 'updating' ? h('p', { className: 'dsh-wh-notice', role: 'status' }, updateNotice) : null,
-							(phase === 'failed' || phase === 'succeeded' || (activeUpdate && activeUpdate.canAutoUpdate === false))
-								? renderManualCommands(manualCommands.length ? manualCommands : activeUpdate.manualCommands)
-								: null)
+							showReinstallGuide
+								? renderReinstallGuide()
+								: (phase === 'failed' || phase === 'succeeded')
+									? renderManualCommands(manualCommands.length ? manualCommands : activeUpdate.manualCommands)
+									: null)
 						: h('div', null,
 							h('p', { className: 'dsh-wh-version-hint' }, updateNotice || '通过 npm 包名 dsh-wisdom-hall 安装后，可在此或 Harness「插件管理」一键更新。'),
 							phase === 'succeeded' ? h('p', { className: 'dsh-wh-notice', role: 'status' }, '已安装新版本，重新加载 Harness 后生效，本地对话与记忆完整保留。') : null,
-							phase === 'failed' ? renderManualCommands(manualCommands) : null)));
+							showReinstallGuide
+								? renderReinstallGuide()
+								: phase === 'failed' ? renderManualCommands(manualCommands) : null)));
 		}
 
 
@@ -4302,8 +4344,8 @@ window.__ModuleLoader__.load({
 					: h('img', {
 							className: 'dsh-wh-door-art',
 							src: isLight
-								? DOOR_BASE + encodeURIComponent(domain.id) + '&theme=light&v=4'
-								: DOOR_BASE + encodeURIComponent(domain.id) + '&v=9',
+								? DOOR_BASE + encodeURIComponent(domain.id) + '&theme=light&v=5'
+								: DOOR_BASE + encodeURIComponent(domain.id) + '&v=10',
 							alt: '',
 							draggable: false,
 							onError: function () { setFailed(true); },
@@ -6657,15 +6699,16 @@ window.__ModuleLoader__.load({
 			'--wh-shadow-lg:0 18px 64px rgba(0,0,0,.72);--wh-shadow-composer:0 -12px 30px rgba(7,6,5,.65);',
 			'--wh-door-bg:#070605;--wh-door-ink:#f6edd4;--wh-door-shadow:inset 0 0 48px rgba(0,0,0,.28);',
 			'--wh-door-hover-shadow:inset 0 0 48px rgba(0,0,0,.28),0 0 18px color-mix(in srgb,var(--wh-tint) 18%,transparent);',
-			'--wh-door-seal-bg:#070605;--wh-door-frame-border:color-mix(in srgb,var(--wh-tint) 55%,transparent);',
-			'--wh-door-plain-bg:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--wh-tint) 16%,transparent),#070605 68%);',
+			'--wh-door-seal-bg:#070605;--wh-door-frame-border:color-mix(in srgb,var(--wh-tint) 38%,transparent);',
+			'--wh-door-plain-bg:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--wh-tint) 14%,transparent),#070605 68%);',
 			'--wh-hall-aura:radial-gradient(1.4px 1.4px at 14% 16%,rgba(226,194,122,.85) 50%,transparent 52%),radial-gradient(1px 1px at 32% 62%,rgba(226,194,122,.40) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 78% 20%,rgba(226,194,122,.90) 50%,transparent 52%),radial-gradient(1px 1px at 86% 74%,rgba(226,194,122,.35) 50%,transparent 52%),radial-gradient(1px 1px at 52% 40%,rgba(226,194,122,.30) 50%,transparent 52%);}',
 			'.dsh-wh[data-theme="light"]{' + LIGHT_TOKENS + '}',
 			'.dsh-wh{height:100%;box-sizing:border-box;overflow:auto;padding:34px 40px 56px;color:var(--wh-text-primary);background:var(--wh-bg-canvas);font-family:var(--wh-font-serif);}',
 			'.dsh-wh.is-conversation{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:24px;}',
 			'.dsh-wh.is-conversation>*{flex-shrink:0;}',
 			'.dsh-wh.is-conversation>.dsh-wh-chat-layout{flex:1 1 0;}',
-			'.dsh-wh.is-hall{position:relative;background:var(--wh-bg-canvas);}',
+			'.dsh-wh.is-hall{position:relative;padding:20px 36px 24px;background:var(--wh-bg-canvas);}',
+			'.dsh-wh.is-hall .dsh-wh-top{margin-bottom:14px;}',
 			'.dsh-wh.is-hall::before{content:"";pointer-events:none;position:absolute;inset:0;background-image:var(--wh-hall-aura);animation:dsh-wh-drift 18s ' + EASE + ' infinite alternate;}',
 			'@keyframes dsh-wh-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-10px,0)}}',
 			'.dsh-wh-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px;}',
@@ -6876,7 +6919,7 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-storage-row .dsh-wh-input{min-width:min(100%,280px);}',
 			'.dsh-wh-kicker{margin:0 0 6px;letter-spacing:.42em;font-size:12px;color:var(--wh-accent);}',
 			'.dsh-wh h1{margin:0;font-size:42px;font-weight:400;letter-spacing:.2em;color:var(--wh-text-heading);animation:dsh-wh-fade .5s ' + EASE + ' both;}',
-			'.dsh-wh.is-hall h1{font-size:52px;font-weight:400;letter-spacing:.32em;}',
+			'.dsh-wh.is-hall h1{font-size:clamp(32px,4.2vh,46px);font-weight:400;letter-spacing:.32em;}',
 			'.dsh-wh-back,.dsh-wh-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wh-border-default);background:var(--wh-bg-surface);color:var(--wh-text-primary);font:inherit;font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:8px;cursor:pointer;transition:border-color .25s ' + EASE + ',background .25s ' + EASE + ';}',
 			'.dsh-wh-back{box-shadow:inset 0 0 0 3px var(--wh-bg-canvas),inset 0 0 0 4px var(--wh-border-inner);}',
 			'.dsh-wh-back:hover,.dsh-wh-btn:hover:not(:disabled){border-color:var(--wh-border-hover);background:var(--wh-bg-surface-2);}',
@@ -6887,41 +6930,41 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-link{appearance:none;border:none;background:none;color:var(--wh-accent);font:inherit;font-size:12px;cursor:pointer;padding:2px 6px;text-decoration:underline;text-underline-offset:3px;}',
 			'.dsh-wh-link:hover{color:var(--wh-accent-strong);}',
 			'.dsh-wh-error{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-left:2px solid var(--wh-danger-border);border-radius:6px;background:var(--wh-danger-bg);color:var(--wh-danger-text);font-size:13px;}',
-			'.dsh-wh-doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;}',
+			'.dsh-wh-doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;width:100%;max-width:min(100%,1060px,calc((100dvh - 168px) * 1.25 + 24px));margin:0 auto;}',
 			'@keyframes dsh-wh-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}',
 			'@keyframes dsh-wh-fade{from{opacity:0}to{opacity:1}}',
-			'.dsh-wh-door{appearance:none;position:relative;overflow:hidden;display:block;aspect-ratio:2/3.2;min-height:0;padding:0;border-radius:12px;border:1px solid var(--wh-door-frame-border);background:var(--wh-door-bg);color:var(--wh-door-ink);font:inherit;cursor:pointer;text-align:center;box-shadow:var(--wh-door-shadow);animation:dsh-wh-rise .6s ' + EASE + ' both;transition:border-color .45s ' + EASE + ',box-shadow .45s ' + EASE + ';}',
+			'.dsh-wh-door{appearance:none;position:relative;overflow:hidden;display:block;aspect-ratio:5/8;min-height:0;padding:0;border-radius:12px;border:1px solid var(--wh-door-frame-border);background:var(--wh-door-bg);color:var(--wh-door-ink);font:inherit;cursor:pointer;text-align:center;box-shadow:var(--wh-door-shadow);animation:dsh-wh-rise .6s ' + EASE + ' both;transition:border-color .45s ' + EASE + ',box-shadow .45s ' + EASE + ';}',
 			'.dsh-wh-door:hover{border-color:var(--wh-tint);box-shadow:var(--wh-door-hover-shadow);}',
 			'.dsh-wh-door-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;display:block;transform:scale(1);transition:transform 1.2s ' + EASE + ';}',
-			'.dsh-wh-door.is-nuwa .dsh-wh-door-shade{height:100%;background:linear-gradient(180deg,rgba(7,6,5,.28) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.08) 55%,rgba(7,6,5,.84) 100%);}',
-			'.dsh-wh-door.is-nuwa .dsh-wh-door-copy{top:auto;bottom:58px;gap:9px;}',
+			'.dsh-wh-door.is-nuwa .dsh-wh-door-shade{height:100%;background:linear-gradient(180deg,rgba(7,6,5,.28) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.08) 55%,rgba(7,6,5,.86) 100%);}',
+			'.dsh-wh-door.is-nuwa .dsh-wh-door-copy{top:auto;bottom:clamp(42px,15%,56px);gap:clamp(4px,1.8%,8px);}',
 			'.dsh-wh-door-hit{position:absolute;inset:0;z-index:2;appearance:none;padding:0;border:0;background:transparent;cursor:pointer;}',
 			'.dsh-wh-door-hit:focus-visible{outline:2px solid var(--wh-focus-ring);outline-offset:-4px;}',
-			'.dsh-wh-nuwa-import{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);appearance:none;padding:6px 12px;border:1px solid rgba(226,194,122,.72);border-radius:999px;background:rgba(11,10,8,.84);color:#f6e7c2;font:inherit;font-size:11px;letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:border-color .3s ' + EASE + ',background .3s ' + EASE + ';}',
+			'.dsh-wh-nuwa-import{position:absolute;z-index:3;left:50%;bottom:clamp(10px,3.2%,14px);transform:translateX(-50%);appearance:none;padding:4px 10px;border:1px solid rgba(203,176,114,.62);border-radius:999px;background:rgba(11,10,8,.84);color:#efe0bc;font:inherit;font-size:10.5px;letter-spacing:.1em;white-space:nowrap;cursor:pointer;transition:border-color .3s ' + EASE + ',background .3s ' + EASE + ';}',
 			'.dsh-wh-nuwa-import:hover:not(:disabled){border-color:#f6e7c2;background:#17130d;}',
 			'.dsh-wh-nuwa-import:disabled{cursor:progress;opacity:.6;}',
-			'.dsh-wh-nuwa-tagline{font-size:11px;letter-spacing:.16em;color:var(--wh-door-ink);text-shadow:0 1px 8px rgba(7,6,5,.9);}',
+			'.dsh-wh-nuwa-tagline{font-size:10.5px;letter-spacing:.12em;color:var(--wh-door-ink);text-shadow:0 1px 8px rgba(7,6,5,.9);}',
 			'.dsh-wh-door.is-busy{cursor:progress;opacity:.72;}',
 			'.dsh-wh-door:hover .dsh-wh-door-art{transform:scale(1.02);}',
-			'.dsh-wh-door-shade{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,rgba(7,6,5,.18) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.10) 56%,rgba(7,6,5,.86) 100%);pointer-events:none;}',
+			'.dsh-wh-door-shade{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,rgba(7,6,5,.16) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.10) 56%,rgba(7,6,5,.86) 100%);pointer-events:none;}',
 			'.dsh-wh-door-frame{display:none;}',
 			'.dsh-wh-door.is-plain{background:var(--wh-door-plain-bg);}',
-			'.dsh-wh-door-copy{position:absolute;z-index:1;top:auto;bottom:58px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:9px;}',
+			'.dsh-wh-door-copy{position:absolute;z-index:1;top:auto;bottom:clamp(30px,14%,52px);left:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,2.2%,8px);}',
 			'.dsh-wh-hall-state{position:relative;z-index:1;min-height:280px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--wh-text-secondary);border:1px solid var(--wh-border-subtle);border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--wh-accent-soft),transparent 55%),var(--wh-bg-surface);font-size:14px;letter-spacing:.08em;}',
 			'.dsh-wh-hall-state.is-error{min-height:220px;flex-direction:column;gap:16px;}',
 			'.dsh-wh-hall-state-seal{width:34px;height:34px;border:1px solid var(--wh-border-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--wh-accent);animation:dsh-wh-fade .7s ' + EASE + ' infinite alternate;}',
-			'.dsh-wh-seal{width:34px;height:34px;border-radius:50%;border:1px solid var(--wh-tint);box-shadow:0 0 0 3px var(--wh-door-seal-bg),0 0 0 4px color-mix(in srgb,var(--wh-tint) 80%,transparent);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--wh-tint);background:var(--wh-door-seal-bg);}',
-			'.dsh-wh-door-name{font-size:22px;letter-spacing:.34em;line-height:1;color:var(--wh-door-ink);text-indent:.34em;text-shadow:0 1px 10px rgba(7,6,5,.92);}',
+			'.dsh-wh-seal{width:clamp(26px,2.4vw,32px);height:clamp(26px,2.4vw,32px);border-radius:50%;border:1px solid var(--wh-tint);box-shadow:0 0 0 2.5px var(--wh-door-seal-bg),0 0 0 3.5px color-mix(in srgb,var(--wh-tint) 65%,transparent);display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1.1vw,14px);color:var(--wh-tint);background:var(--wh-door-seal-bg);}',
+			'.dsh-wh-door-name{font-size:clamp(16px,1.5vw,20px);letter-spacing:.28em;line-height:1;color:var(--wh-door-ink);text-indent:.28em;text-shadow:0 1px 10px rgba(7,6,5,.92);}',
 			/* 浅色主题 7 领域卡：宣纸七色矿物淡彩藏书票（仅 [data-theme=light]） */
 			'.dsh-wh-door-meta{display:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa){background:var(--wh-d-aura,none),var(--wh-d-bg,linear-gradient(180deg,#fdfbf5 0%,#f5efe4 100%));border:1px solid var(--wh-d-border,#c8b080);color:var(--wh-d-title,#1e1811);box-shadow:inset 0 1px 0 rgba(255,253,248,.85),inset 0 0 28px rgba(138,104,52,.06),0 6px 18px rgba(48,35,18,.09),0 1px 2px rgba(48,35,18,.05);transition:border-color .35s ' + EASE + ',box-shadow .35s ' + EASE + ',transform .35s ' + EASE + ';}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa):hover,.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa):focus-visible{border-color:var(--wh-d-border-hover,#7d5618);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,253,248,.92),inset 0 0 26px var(--wh-d-hover-inset,rgba(196,148,62,.14)),0 12px 26px rgba(48,35,18,.14),0 0 0 1px var(--wh-d-border-hover,#7d5618);outline:none;}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-art{object-fit:fill;filter:none;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-art{object-fit:cover;object-position:center;filter:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-shade{height:100%;background:linear-gradient(180deg,rgba(253,250,243,0) 0%,rgba(253,250,243,0) 50%,var(--wh-d-bottom-veil,rgba(249,241,225,.78)) 76%,var(--wh-d-bottom-veil-strong,rgba(248,240,222,.96)) 100%);}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-copy{top:auto;bottom:68px;gap:7px;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-copy{top:auto;bottom:clamp(46px,18%,62px);gap:clamp(4px,1.8%,6px);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-seal{background:var(--wh-d-seal-bg,#faf3e3);border-color:var(--wh-d-seal-border,#8b621d);color:var(--wh-d-seal-text,#6b4910);font-weight:500;box-shadow:0 0 0 2.5px var(--wh-d-seal-gap,#fbf7ee),0 0 0 3.5px var(--wh-d-seal-outer,rgba(139,98,29,.44)),0 2px 6px rgba(48,35,18,.08);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-name{color:var(--wh-d-title,#231b11);font-weight:500;text-shadow:0 1px 0 rgba(255,253,248,.85);}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-meta{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-meta{position:absolute;z-index:1;left:12px;right:12px;bottom:clamp(10px,3.2%,14px);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door-sub{font-family:var(--wh-font-sans);font-size:11px;line-height:1.35;letter-spacing:.04em;color:var(--wh-d-sub,#574939);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door-count{font-family:var(--wh-font-sans);font-size:10.5px;line-height:1;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--wh-d-count-bg,rgba(139,98,29,.10));border:1px solid var(--wh-d-count-border,rgba(139,98,29,.26));color:var(--wh-d-count-text,#684710);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa).is-plain{background:var(--wh-d-aura,none),var(--wh-d-bg,linear-gradient(180deg,#fdfbf5 0%,#f5efe4 100%));box-shadow:inset 0 0 0 6px rgba(255,253,248,.45),inset 0 0 0 7px var(--wh-d-border,#c8b080),0 6px 18px rgba(48,35,18,.09);}',
@@ -7125,7 +7168,7 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-update-manual{display:flex;flex-direction:column;gap:8px;margin-top:8px;}',
 			'.dsh-wh-update-cmd{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:8px;background:var(--wh-bg-surface-2);border:1px solid var(--wh-border-subtle);}',
 			'.dsh-wh-update-code{display:block;white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.5;color:var(--wh-code-text);font-family:var(--wh-font-mono);}',
-			'@media (max-width:980px){.dsh-wh{padding:22px 16px 32px}.dsh-wh h1,.dsh-wh.is-hall h1{font-size:34px;letter-spacing:.18em}.dsh-wh-doors{grid-template-columns:1fr 1fr}.dsh-wh-split{grid-template-columns:1fr}.dsh-wh-list,.dsh-wh-reader{max-height:none}.dsh-wh-hero-id{grid-template-columns:auto 1fr;align-items:center}.dsh-wh-hero-id>.dsh-wh-master-tools{grid-column:2;grid-row:1;justify-self:end;flex-wrap:wrap}.dsh-wh-hero-meta{grid-column:1/-1;grid-row:2}.dsh-wh-row-card{flex-direction:column}.dsh-wh-row-ops{justify-content:flex-start}}',
+			'@media (max-width:980px){.dsh-wh{padding:22px 16px 32px}.dsh-wh h1,.dsh-wh.is-hall h1{font-size:34px;letter-spacing:.18em}.dsh-wh-doors{grid-template-columns:1fr 1fr;max-width:none}.dsh-wh-split{grid-template-columns:1fr}.dsh-wh-list,.dsh-wh-reader{max-height:none}.dsh-wh-hero-id{grid-template-columns:auto 1fr;align-items:center}.dsh-wh-hero-id>.dsh-wh-master-tools{grid-column:2;grid-row:1;justify-self:end;flex-wrap:wrap}.dsh-wh-hero-meta{grid-column:1/-1;grid-row:2}.dsh-wh-row-card{flex-direction:column}.dsh-wh-row-ops{justify-content:flex-start}}',
 			'@media (max-width:760px){.dsh-wh.is-master-page,.dsh-wh.is-conversation{padding:12px;}.dsh-wh.is-master-page .dsh-wh-split{grid-template-columns:1fr;}.dsh-wh.is-master-page .dsh-wh-question-block{grid-template-columns:minmax(0,1fr);}.dsh-wh.is-master-page .dsh-wh-question-block>.dsh-wh-mode-picker{justify-self:start;}.dsh-wh-page-heading.is-pinned h1{font-size:23px;}.dsh-wh-guide-btn{width:34px;padding:0;}.dsh-wh-guide-label{display:none;}.dsh-wh-settings-btn{padding:0 10px;font-size:12px;}.dsh-wh-feedback-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:38px;min-height:38px;padding:0 12px 0 7px;font-size:11px;}.dsh-wh-feedback-qr img{width:min(220px,62vw);}}',
 			'@media (max-width:640px){.dsh-wh-modal.dsh-wh-onboarding-modal{width:calc(100vw - 20px);max-height:calc(100dvh - 24px);}.dsh-wh-onboarding-body{padding:16px;}.dsh-wh-onboarding-progress,.dsh-wh-onboarding-footer{padding:10px 14px;}.dsh-wh-onboarding-step:not(.is-current) .dsh-wh-step-text{display:none;}.dsh-wh-onboarding-step1 .dsh-wh-style-grid{grid-template-columns:1fr;}.dsh-wh-recommend-grid{grid-template-columns:1fr;}.dsh-wh-recommend-head{flex-direction:row;text-align:left;}.dsh-wh-recommend-meta,.dsh-wh-recommend-tags{align-items:flex-start;justify-content:flex-start;}.dsh-wh-medallion.is-md{width:48px;height:48px;}}',
 			'@media (max-width:520px){.dsh-wh-settings-card .dsh-wh-theme-cards,.dsh-wh-settings-card .dsh-wh-style-grid{grid-template-columns:1fr;}}',

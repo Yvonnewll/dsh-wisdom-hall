@@ -1,5 +1,5 @@
 /**
- * M2 定向修复验收：浅色/深色五域卡满铺截图 + 新手引导偏好选择零 undefined。
+ * M2 定向修复验收：浅色/深色七域卡满铺截图 + 新手引导偏好选择零 undefined。
  * Playwright 装在系统临时目录，截图写入 topics/智囊团/outputs/m2-preview/。
  */
 import { createServer } from 'node:http'

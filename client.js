@@ -1,4 +1,4 @@
-/* 智囊团 — 侧栏「智囊团」：五域门牌 → 大师个人案头（历史对话 / 沉淀笔记 / 长期记忆卡 / 跨会话新对话）+ 历史对话。 */
+/* 智囊团 — 侧栏「智囊团」：七域门牌 → 大师个人案头（历史对话 / 沉淀笔记 / 长期记忆卡 / 跨会话新对话）+ 历史对话。 */
 window.__ModuleLoader__.load({
 	id: 'dsh-wisdom-hall',
 	factory: function (require) {
@@ -166,7 +166,7 @@ window.__ModuleLoader__.load({
 
 					placeholder: '例如：手里项目太多不知先砍哪个 / 明知该拒绝却开不了口 / 想换赛道但怕试错成本高',
 
-					hint: '仅在本机用于加权推荐并带入开场白，不会单独发送给模型。',
+					hint: '',
 
 				},
 
@@ -1793,7 +1793,7 @@ window.__ModuleLoader__.load({
 		var REPLY_STYLES = [
 			{ id: 'concise', name: '简明扼要', description: '直接给结论、关键理由和下一步。', instruction: '直接给出结论，保留最关键的理由与下一步，避免长篇铺垫。' },
 			{ id: 'balanced', name: '均衡问答', description: '解释主要原因，结合必要示例和建议。', instruction: '先给结论，再解释主要原因；必要时结合具体例子，提供可执行的建议，篇幅适中。' },
-			{ id: 'detailed', name: '详细讲解-深入分析', description: '分层讲解背景、判断依据、方案取舍和行动步骤。', instruction: '充分讲解必要的背景与概念，说明判断依据和前提条件，按需对比不同方案、风险与适用条件，最后给出具体行动步骤。分层展开、避免重复，简单问题无需刻意拉长。' },
+			{ id: 'detailed', name: '深入分析', description: '分层讲解背景、判断依据、方案取舍和行动步骤。', instruction: '充分讲解必要的背景与概念，说明判断依据和前提条件，按需对比不同方案、风险与适用条件，最后给出具体行动步骤。分层展开、避免重复，简单问题无需刻意拉长。' },
 		];
 		function replyStyle(value) { return REPLY_STYLES.find(function (item) { return item.id === value; }) || REPLY_STYLES[1]; }
 		function replyStyleRule(value) {
@@ -2493,7 +2493,10 @@ window.__ModuleLoader__.load({
 			var list = Array.isArray(commands) ? commands : [];
 			if (!list.length) return null;
 			return h('div', { className: 'dsh-wh-update-manual' },
-				h('p', { className: 'dsh-wh-version-hint' }, '终端命令行手动更新（不会删除本地对话与大师记忆）：'),
+				h('p', { className: 'dsh-wh-version-hint' }, '如果你用的是终端版 Harness（不是桌面应用），可按下面 3 步手动更新：'),
+				h('p', { className: 'dsh-wh-version-hint' }, '1. 打开电脑的「终端」应用（macOS 可在启动台搜索「终端」，Windows 用 PowerShell）。'),
+				h('p', { className: 'dsh-wh-version-hint' }, '2. 复制下面整行命令，粘贴到终端窗口后按回车。'),
+				h('p', { className: 'dsh-wh-version-hint' }, '3. 执行完成后回到 Harness 重新加载插件。'),
 				list.map(function (item, index) {
 					var command = typeof item === 'string' ? item : (item && item.command) || '';
 					var label = typeof item === 'string' ? '手动命令' : ((item && item.label) || '手动命令');
@@ -2535,14 +2538,14 @@ window.__ModuleLoader__.load({
 		}
 
 		function renderReinstallGuide() {
-			return h('div', { className: 'dsh-wh-update-manual', role: 'note', 'aria-label': '宿主受限时的手动更新步骤' },
-				h('p', { className: 'dsh-wh-version-hint' }, '当前无法直接自动更新，请按下面步骤在 Harness「插件管理」中操作：'),
+			return h('div', { className: 'dsh-wh-update-manual', role: 'note', 'aria-label': '在插件管理中手动更新的步骤' },
+				h('p', { className: 'dsh-wh-version-hint' }, '无需命令行，按下面步骤在 Harness「插件管理」中操作：'),
 				h('p', { className: 'dsh-wh-version-hint' }, '1. 打开 Harness「插件管理」，找到「智囊团」，点击「更新」。'),
-				h('p', { className: 'dsh-wh-version-hint' }, '2. 如果没有「更新」按钮（之前从 GitHub 地址或本地安装包装的），先卸载「智囊团」，再点「添加插件」重新安装。推荐填 npm 包名，之后可继续在插件管理里一键更新：'),
+				h('p', { className: 'dsh-wh-version-hint' }, '2. 如果没有「更新」按钮：先在插件管理里卸载「智囊团」，再点「添加插件」重新安装，推荐直接复制 npm 包名（之后可继续一键更新）：'),
 				renderCopyField('推荐安装源（npm 包名）', UPDATE_PACKAGE),
-				h('p', { className: 'dsh-wh-version-hint' }, '3. 如果插件管理只支持 GitHub 安装地址，就填下面的仓库地址（保留 #main）：'),
+				h('p', { className: 'dsh-wh-version-hint' }, '3. 如果插件管理只接受 GitHub 安装地址，请复制下面的仓库地址（保留 #main）：'),
 				renderCopyField('备用安装源（GitHub 仓库地址）', GITHUB_INSTALL_URL),
-				h('p', { className: 'dsh-wh-version-hint' }, '4. 更新或安装完成后重新加载 Harness 即可生效。本地对话与大师记忆保存在 ~/.dsh/dsh-wisdom-hall/，卸载、重装插件都不会删除。'));
+				h('p', { className: 'dsh-wh-version-hint' }, '4. 更新或安装完成后重新加载 Harness 即可生效。聊天记录与大师记忆保存在 ~/.dsh/dsh-wisdom-hall/，卸载、重装插件都不会删除。'));
 		}
 
 		function SystemSettings(props) {
@@ -2705,7 +2708,7 @@ window.__ModuleLoader__.load({
 					setUpdateFailureCode((error && error.code) || 'UPDATE_FAILED');
 					if (error && error.code === 'UPDATE_BUSY') setUpdateNotice('已有更新任务在进行中，请稍候再试。');
 					else if (error && error.code === 'UPDATE_TIMEOUT') setUpdateNotice('更新超时：网络较慢或源站无响应。可复制下方手动命令重试。');
-					else if (error && error.code === 'HOST_RESTRICTED') setUpdateNotice('当前宿主不允许插件自动更新。请在 Harness「插件管理」中更新；没有「更新」按钮时，先卸载「智囊团」，再从「添加插件」重新安装包名 dsh-wisdom-hall。');
+					else if (error && error.code === 'HOST_RESTRICTED') setUpdateNotice('当前宿主不允许插件自动更新（常见于桌面版）。请按下方步骤在 Harness「插件管理」中更新或重新安装。');
 					else setUpdateNotice('更新失败：' + (error && error.message ? error.message : '未知错误'));
 					try {
 						var status = await api('/update-apply');
@@ -2847,11 +2850,9 @@ window.__ModuleLoader__.load({
 					activeUpdate && activeUpdate.hasUpdate
 						? h('div', { className: 'dsh-wh-version-card' },
 							h('p', { className: 'dsh-wh-version-title' }, '发现新版本 v' + activeUpdate.latestVersion),
-							h('p', { className: 'dsh-wh-version-hint' }, phase === 'updating'
-								? '更新中…请勿关闭窗口。更新不会删除本地对话与大师记忆。'
-								: phase === 'succeeded'
-									? updateNotice
-									: '可在此一键更新；若宿主不允许插件自动更新，会在下方给出「插件管理」重装步骤。'),
+							phase === 'updating'
+								? h('p', { className: 'dsh-wh-version-hint' }, '更新中…请勿关闭窗口。更新不会删除本地对话与大师记忆。')
+								: null,
 							h('div', { className: 'dsh-wh-update-actions' },
 								h('button', {
 									type: 'button',
@@ -3172,7 +3173,7 @@ window.__ModuleLoader__.load({
 					h('p', { className: 'dsh-wh-sr-only', 'aria-live': 'polite' }, '第 ' + step + ' 步，共 3 步：' + stepTitles[step]),
 					step === 1 ? h('div', { className: 'dsh-wh-onboarding-step1' },
 						h('h3', { tabIndex: -1, ref: titleRef }, '欢迎来到智囊团'),
-						h('p', { className: 'dsh-wh-onboarding-lead' }, '这里住着 35 位不同领域的大师。你可以单独请教一位，或邀 2–4 位同场议事；所有对话自动以 Markdown 存在本机。'),
+						h('p', { className: 'dsh-wh-onboarding-lead' }, '这里住着 42 位不同领域的大师。你可以单独请教一位，或邀 2–4 位同场议事；所有对话自动以 Markdown 存在本机。'),
 						h('p', { className: 'dsh-wh-muted' }, '以下三项已按常用默认配好，直接继续即可，之后随时能在「系统设置」调整。'),
 						h('div', { className: 'dsh-wh-field' },
 							h('strong', null, '外观主题'),
@@ -3182,19 +3183,16 @@ window.__ModuleLoader__.load({
 							h(ReplyStylePicker, { value: props.replyStyle, onChange: props.onReplyStyleChange })),
 						h('div', { className: 'dsh-wh-field' },
 							h('strong', null, '对话存档位置'),
-							h('p', { className: 'dsh-wh-muted' }, props.storageError
-								? '当前默认目录暂不可写，仍可继续对话，建议先点右侧「更换目录」。'
-								: '已就绪 · 自动保存为本机 Markdown'),
+							props.storageError
+								? h('p', { className: 'dsh-wh-muted' }, '当前默认目录暂不可写，仍可继续对话，建议先点右侧「更换目录」。')
+								: null,
 							h(StorageSettings, { directory: props.directory, onSaved: props.onDirectorySaved })))
 					: null,
-					step === 2 ? h('div', { className: 'dsh-wh-onboarding-step2' },
-						h('div', { className: 'dsh-wh-onboarding-step2-head' },
-							h('div', null,
-								h('h3', { tabIndex: -1, ref: titleRef }, '不用先背 35 位大师是谁'),
-								h('p', { className: 'dsh-wh-muted' }, '点选 3 个小问题，先帮你挑出最适合开场的 3 位。全部可选，漏选也能推荐。')),
-							props.hasSavedProfile
-								? h('button', { type: 'button', className: 'dsh-wh-link', onClick: goStep3 }, '查看上次推荐 →')
-								: null),
+					step === 2 ? h('div', { className: 'dsh-wh-onboarding-step2', tabIndex: -1, ref: titleRef },
+						props.hasSavedProfile
+							? h('div', { className: 'dsh-wh-onboarding-step2-head' },
+								h('button', { type: 'button', className: 'dsh-wh-link', onClick: goStep3 }, '查看上次推荐 →'))
+							: null,
 						[['q1', q1, setQ1, (questions.q1.title || '此刻最想理清哪类事？') + '（单选，可不选）', questions.q1.options],
 							['q2', q2, setQ2, (questions.q2.title || '你更吃哪种对话方式？') + '（单选，可不选）', questions.q2.options],
 							['q3', q3, setQ3, (questions.q3.title || '聊一件卡住的事，你习惯从哪切入？') + '（单选，可不选）', questions.q3.options]].map(function (row) {
@@ -3226,17 +3224,18 @@ window.__ModuleLoader__.load({
 						}),
 						h('label', { className: 'dsh-wh-field', htmlFor: 'dsh-wh-free-issue' },
 							h('strong', null, questions.freeIssue.label),
-							h('textarea', {
-								id: 'dsh-wh-free-issue',
-								className: 'dsh-wh-textarea',
-								rows: 2,
-								placeholder: questions.freeIssue.placeholder,
-								value: freeIssue,
-								onChange: onFreeChange,
-								onCompositionStart: onFreeCompositionStart,
-								onCompositionEnd: onFreeCompositionEnd,
-							}),
-							h('span', { className: 'dsh-wh-muted' }, freeCount + ' / 120 · ' + questions.freeIssue.hint)))
+							h('div', { className: 'dsh-wh-textarea-wrap' },
+								h('textarea', {
+									id: 'dsh-wh-free-issue',
+									className: 'dsh-wh-textarea',
+									rows: 2,
+									placeholder: questions.freeIssue.placeholder,
+									value: freeIssue,
+									onChange: onFreeChange,
+									onCompositionStart: onFreeCompositionStart,
+									onCompositionEnd: onFreeCompositionEnd,
+								}),
+								h('span', { className: 'dsh-wh-textarea-count', 'aria-live': 'polite' }, freeCount + ' / 120'))))
 					: null,
 					step === 3 ? h('div', { className: 'dsh-wh-onboarding-step3' },
 						h('h3', { tabIndex: -1, ref: titleRef }, '先从这几位开始聊，最省力'),
@@ -3308,12 +3307,12 @@ window.__ModuleLoader__.load({
 					: null),
 				h('div', { className: 'dsh-wh-onboarding-footer' },
 					step === 1 ? h(React.Fragment, null,
-						h('button', { type: 'button', className: 'dsh-wh-link', onClick: function () { props.onDismiss('skip'); } }, '跳过，直接逛五域'),
+						h('button', { type: 'button', className: 'dsh-wh-link', onClick: function () { props.onDismiss('skip'); } }, '跳过，直接逛七域'),
 						h('button', { type: 'button', className: 'dsh-wh-primary', onClick: function () { setStep(2); } }, '下一步，30 秒挑大师')) : null,
 					step === 2 ? h(React.Fragment, null,
 						h('button', { type: 'button', className: 'dsh-wh-link', onClick: function () { setStep(1); } }, '上一步'),
 						h('div', { className: 'dsh-wh-onboarding-footer-right' },
-							h('button', { type: 'button', className: 'dsh-wh-btn', onClick: function () { props.onDismiss('skip'); } }, '跳过，直接逛五域'),
+							h('button', { type: 'button', className: 'dsh-wh-btn', onClick: function () { props.onDismiss('skip'); } }, '跳过，直接逛七域'),
 							h('button', { type: 'button', className: 'dsh-wh-primary', onClick: goStep3 }, hasStep2Input ? '查看推荐大师' : '直接看精选'))) : null,
 					step === 3 ? h(React.Fragment, null,
 						h('button', { type: 'button', className: 'dsh-wh-link', disabled: Boolean(openingId) || saving, onClick: function () { setStep(2); } }, '修改偏好'),
@@ -4293,8 +4292,8 @@ window.__ModuleLoader__.load({
 				failed ? null : h('img', {
 					className: 'dsh-wh-door-art dsh-wh-nuwa-image',
 					src: isLight
-						? DOOR_BASE + encodeURIComponent('nuwa') + '&theme=light&v=3'
-						: DOOR_BASE + encodeURIComponent('nuwa') + '&v=8',
+						? DOOR_BASE + encodeURIComponent('nuwa') + '&theme=light&v=4'
+						: DOOR_BASE + encodeURIComponent('nuwa') + '&v=9',
 					alt: '',
 					draggable: false,
 					onError: function () { setFailed(true); },
@@ -4344,8 +4343,8 @@ window.__ModuleLoader__.load({
 					: h('img', {
 							className: 'dsh-wh-door-art',
 							src: isLight
-								? DOOR_BASE + encodeURIComponent(domain.id) + '&theme=light&v=5'
-								: DOOR_BASE + encodeURIComponent(domain.id) + '&v=10',
+								? DOOR_BASE + encodeURIComponent(domain.id) + '&theme=light&v=6'
+								: DOOR_BASE + encodeURIComponent(domain.id) + '&v=11',
 							alt: '',
 							draggable: false,
 							onError: function () { setFailed(true); },
@@ -6742,7 +6741,7 @@ window.__ModuleLoader__.load({
 			'.dsh-wh[data-theme="light"] .dsh-wh-modal::backdrop{background:rgba(38,29,19,.42);backdrop-filter:blur(3px);}',
 			'.dsh-wh-modal-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;}',
 			'.dsh-wh-modal-heading h2{margin:0;font-size:20px;font-weight:500;color:var(--wh-text-heading);}',
-			'.dsh-wh-settings-modal{width:min(640px,calc(100vw - 32px));padding:0 22px 22px;}',
+			'.dsh-wh-settings-modal{width:min(760px,calc(100vw - 32px));min-height:min(640px,calc(100dvh - 56px));max-height:calc(100dvh - 36px);padding:0 28px 28px;}',
 			'.dsh-wh-settings-modal .dsh-wh-modal-heading{position:sticky;top:0;z-index:4;background:var(--wh-bg-surface-elevated);padding:18px 0 14px;margin:0 0 14px;border-bottom:1px solid var(--wh-border-subtle);}',
 			'.dsh-wh-modal .dsh-wh-storage-row{display:flex;gap:10px;flex-wrap:wrap;}',
 			'.dsh-wh-modal .dsh-wh-storage-row .dsh-wh-input{box-sizing:border-box;min-width:0;width:100%;}',
@@ -6757,8 +6756,8 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-feedback-qr img{display:block;width:min(248px,62vw);height:auto;border-radius:3px;}',
 			'.dsh-wh-feedback-note{max-width:390px;margin:0!important;color:var(--wh-text-secondary)!important;font-size:12px!important;line-height:1.7!important;}',
 			'.dsh-wh-feedback-note.is-muted{color:var(--wh-text-muted)!important;font-size:11px!important;}',
-			'.dsh-wh-settings{display:flex;flex-direction:column;gap:14px;}',
-			'.dsh-wh-settings-card{display:flex;flex-direction:column;gap:10px;padding:15px 16px;border:1px solid var(--wh-border-default);border-radius:12px;background:var(--wh-bg-surface);}',
+			'.dsh-wh-settings{display:flex;flex-direction:column;gap:18px;}',
+			'.dsh-wh-settings-card{display:flex;flex-direction:column;gap:12px;padding:18px 20px;border:1px solid var(--wh-border-default);border-radius:12px;background:var(--wh-bg-surface);}',
 			'.dsh-wh-settings-card.is-emphasis{border-color:var(--wh-border-strong);box-shadow:0 0 0 1px var(--wh-accent-soft-strong);}',
 			'.dsh-wh-settings-card h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--wh-accent);}',
 			'.dsh-wh-settings-card .dsh-wh-storage{margin:0;border-color:var(--wh-border-subtle);background:var(--wh-bg-surface-elevated);}',
@@ -6800,17 +6799,20 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-onboarding-top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}',
 			'.dsh-wh-onboarding-body{flex:1 1 auto;min-height:0;overflow:auto;padding:15px 22px;}',
 			'.dsh-wh-onboarding-body h3{margin:0 0 4px;font-size:18px;font-weight:500;color:var(--wh-text-heading);outline:none;}',
-			'.dsh-wh-onboarding-step1,.dsh-wh-onboarding-step2,.dsh-wh-onboarding-step3{display:flex;flex-direction:column;gap:9px;}',
+			'.dsh-wh-onboarding-step1,.dsh-wh-onboarding-step3{display:flex;flex-direction:column;gap:10px;}',
+			'.dsh-wh-onboarding-step2{display:flex;flex-direction:column;gap:18px;outline:none;}',
 			'.dsh-wh-onboarding-lead{margin:0;font-size:13px;line-height:1.55;color:var(--wh-text-primary);}',
 			'.dsh-wh-field{display:flex;flex-direction:column;gap:6px;}',
 			'.dsh-wh-field>strong{font-size:13px;font-weight:600;color:var(--wh-text-heading);}',
 			'.dsh-wh-onboarding-step1 .dsh-wh-storage{margin:0;padding:10px 12px;gap:6px;}',
-			'.dsh-wh-onboarding-step2-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}',
-			'.dsh-wh-onboard-q{display:flex;flex-direction:column;gap:6px;}',
+			'.dsh-wh-onboarding-step2-head{display:flex;justify-content:flex-end;align-items:center;gap:10px;}',
+			'.dsh-wh-onboard-q{display:flex;flex-direction:column;gap:9px;}',
 			'.dsh-wh-onboard-q-title{margin:0;font-size:13px;font-weight:600;color:var(--wh-text-heading);}',
 			'.dsh-wh-chip-row{display:flex;flex-wrap:wrap;gap:7px;}',
 			'.dsh-wh-onboarding-step2 .dsh-wh-chip{min-height:32px;padding:5px 12px;font-size:12.5px;}',
-			'.dsh-wh-onboarding-step2 .dsh-wh-textarea{min-height:54px;padding:9px 12px;font-size:13px;line-height:1.45;}',
+			'.dsh-wh-textarea-wrap{position:relative;display:block;width:100%;}',
+			'.dsh-wh-onboarding-step2 .dsh-wh-textarea{display:block;width:100%;box-sizing:border-box;min-height:66px;padding:9px 12px 26px;font-size:13px;line-height:1.45;}',
+			'.dsh-wh-textarea-count{position:absolute;right:10px;bottom:8px;font-size:11px;line-height:1;color:var(--wh-text-muted);pointer-events:none;font-variant-numeric:tabular-nums;}',
 			'.dsh-wh-onboard-summary{display:flex;flex-direction:column;gap:4px;padding:10px 13px;border:1px solid var(--wh-border-default);border-radius:10px;background:var(--wh-bg-surface);}',
 			'.dsh-wh-onboard-summary-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}',
 			'.dsh-wh-onboard-summary p{margin:0;font-size:13px;line-height:1.55;color:var(--wh-text-primary);}',
@@ -6920,7 +6922,7 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-kicker{margin:0 0 6px;letter-spacing:.42em;font-size:12px;color:var(--wh-accent);}',
 			'.dsh-wh h1{margin:0;font-size:42px;font-weight:400;letter-spacing:.2em;color:var(--wh-text-heading);animation:dsh-wh-fade .5s ' + EASE + ' both;}',
 			'.dsh-wh.is-hall h1{font-size:clamp(32px,4.2vh,46px);font-weight:400;letter-spacing:.32em;}',
-			'.dsh-wh-back,.dsh-wh-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wh-border-default);background:var(--wh-bg-surface);color:var(--wh-text-primary);font:inherit;font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:8px;cursor:pointer;transition:border-color .25s ' + EASE + ',background .25s ' + EASE + ';}',
+			'.dsh-wh-back,.dsh-wh-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--wh-border-default);border-radius:9px;background:var(--wh-bg-surface);color:var(--wh-text-primary);font:inherit;font-size:13px;letter-spacing:.05em;white-space:nowrap;cursor:pointer;transition:border-color .25s ' + EASE + ',background .25s ' + EASE + ';}',
 			'.dsh-wh-back{box-shadow:inset 0 0 0 3px var(--wh-bg-canvas),inset 0 0 0 4px var(--wh-border-inner);}',
 			'.dsh-wh-back:hover,.dsh-wh-btn:hover:not(:disabled){border-color:var(--wh-border-hover);background:var(--wh-bg-surface-2);}',
 			'.dsh-wh-btn.is-gold{border-color:var(--wh-border-strong);color:var(--wh-accent-strong);background:var(--wh-accent-soft);}',
@@ -6930,7 +6932,7 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-link{appearance:none;border:none;background:none;color:var(--wh-accent);font:inherit;font-size:12px;cursor:pointer;padding:2px 6px;text-decoration:underline;text-underline-offset:3px;}',
 			'.dsh-wh-link:hover{color:var(--wh-accent-strong);}',
 			'.dsh-wh-error{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-left:2px solid var(--wh-danger-border);border-radius:6px;background:var(--wh-danger-bg);color:var(--wh-danger-text);font-size:13px;}',
-			'.dsh-wh-doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;width:100%;max-width:min(100%,1060px,calc((100dvh - 168px) * 1.25 + 24px));margin:0 auto;}',
+			'.dsh-wh-doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;width:100%;max-width:min(100%,1060px,calc((100dvh - 168px) * 1.25 + 24px));margin:0;}',
 			'@keyframes dsh-wh-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}',
 			'@keyframes dsh-wh-fade{from{opacity:0}to{opacity:1}}',
 			'.dsh-wh-door{appearance:none;position:relative;overflow:hidden;display:block;aspect-ratio:5/8;min-height:0;padding:0;border-radius:12px;border:1px solid var(--wh-door-frame-border);background:var(--wh-door-bg);color:var(--wh-door-ink);font:inherit;cursor:pointer;text-align:center;box-shadow:var(--wh-door-shadow);animation:dsh-wh-rise .6s ' + EASE + ' both;transition:border-color .45s ' + EASE + ',box-shadow .45s ' + EASE + ';}',
@@ -6949,14 +6951,16 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-door-shade{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,rgba(7,6,5,.16) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.10) 56%,rgba(7,6,5,.86) 100%);pointer-events:none;}',
 			'.dsh-wh-door-frame{display:none;}',
 			'.dsh-wh-door.is-plain{background:var(--wh-door-plain-bg);}',
-			'.dsh-wh-door-copy{position:absolute;z-index:1;top:auto;bottom:clamp(30px,14%,52px);left:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,2.2%,8px);}',
+			'.dsh-wh-door-copy{position:absolute;z-index:1;top:auto;bottom:clamp(46px,18%,62px);left:10px;right:10px;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.8%,6px);}',
 			'.dsh-wh-hall-state{position:relative;z-index:1;min-height:280px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--wh-text-secondary);border:1px solid var(--wh-border-subtle);border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--wh-accent-soft),transparent 55%),var(--wh-bg-surface);font-size:14px;letter-spacing:.08em;}',
 			'.dsh-wh-hall-state.is-error{min-height:220px;flex-direction:column;gap:16px;}',
 			'.dsh-wh-hall-state-seal{width:34px;height:34px;border:1px solid var(--wh-border-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--wh-accent);animation:dsh-wh-fade .7s ' + EASE + ' infinite alternate;}',
 			'.dsh-wh-seal{width:clamp(26px,2.4vw,32px);height:clamp(26px,2.4vw,32px);border-radius:50%;border:1px solid var(--wh-tint);box-shadow:0 0 0 2.5px var(--wh-door-seal-bg),0 0 0 3.5px color-mix(in srgb,var(--wh-tint) 65%,transparent);display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1.1vw,14px);color:var(--wh-tint);background:var(--wh-door-seal-bg);}',
 			'.dsh-wh-door-name{font-size:clamp(16px,1.5vw,20px);letter-spacing:.28em;line-height:1;color:var(--wh-door-ink);text-indent:.28em;text-shadow:0 1px 10px rgba(7,6,5,.92);}',
 			/* 浅色主题 7 领域卡：宣纸七色矿物淡彩藏书票（仅 [data-theme=light]） */
-			'.dsh-wh-door-meta{display:none;}',
+			'.dsh-wh-door-meta{position:absolute;z-index:1;left:12px;right:12px;bottom:clamp(10px,3.2%,14px);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;}',
+			'.dsh-wh-door-sub{font-family:var(--wh-font-sans);font-size:11px;line-height:1.35;letter-spacing:.04em;color:rgba(232,222,202,.82);text-shadow:0 1px 6px rgba(7,6,5,.92);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+			'.dsh-wh-door-count{font-family:var(--wh-font-sans);font-size:10.5px;line-height:1;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--wh-tint) 14%,rgba(11,10,8,.82));border:1px solid color-mix(in srgb,var(--wh-tint) 42%,transparent);color:color-mix(in srgb,var(--wh-tint) 82%,#f5ecda);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa){background:var(--wh-d-aura,none),var(--wh-d-bg,linear-gradient(180deg,#fdfbf5 0%,#f5efe4 100%));border:1px solid var(--wh-d-border,#c8b080);color:var(--wh-d-title,#1e1811);box-shadow:inset 0 1px 0 rgba(255,253,248,.85),inset 0 0 28px rgba(138,104,52,.06),0 6px 18px rgba(48,35,18,.09),0 1px 2px rgba(48,35,18,.05);transition:border-color .35s ' + EASE + ',box-shadow .35s ' + EASE + ',transform .35s ' + EASE + ';}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa):hover,.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa):focus-visible{border-color:var(--wh-d-border-hover,#7d5618);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,253,248,.92),inset 0 0 26px var(--wh-d-hover-inset,rgba(196,148,62,.14)),0 12px 26px rgba(48,35,18,.14),0 0 0 1px var(--wh-d-border-hover,#7d5618);outline:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-art{object-fit:cover;object-position:center;filter:none;}',
@@ -7119,7 +7123,9 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-chip{appearance:none;border:1px solid var(--wh-border-default);background:var(--wh-bg-surface);color:var(--wh-text-secondary);font:inherit;font-size:12px;padding:7px 12px;border-radius:999px;cursor:pointer;}',
 			'.dsh-wh-chip:hover{border-color:var(--wh-border-hover);color:var(--wh-text-heading);}',
 			'.dsh-wh-chip.is-on{border-color:var(--wh-accent);background:var(--wh-accent-soft-strong);color:var(--wh-accent-strong);font-weight:500;}',
-			'.dsh-wh-select{border:1px solid var(--wh-border-input);background:var(--wh-bg-input);color:var(--wh-text-primary);font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;}',
+			'.dsh-wh-select{appearance:none;-webkit-appearance:none;box-sizing:border-box;height:34px;line-height:32px;padding:0 28px 0 8px;border:1px solid var(--wh-border-input);border-radius:9px;background-color:var(--wh-bg-input);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22 fill=%22none%22%3E%3Cpath d=%22M3 4.5L6 7.5L9 4.5%22 stroke=%22%23c9b794%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:12px 12px;color:var(--wh-text-primary);font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s ' + EASE + ',background-color .2s ' + EASE + ';}',
+			'.dsh-wh-select:hover{border-color:var(--wh-border-hover);}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22 fill=%22none%22%3E%3Cpath d=%22M3 4.5L6 7.5L9 4.5%22 stroke=%22%236e542a%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");}',
 			'.dsh-wh-timeline{display:flex;flex-direction:column;gap:10px;}',
 			'.dsh-wh-row-card{border:1px solid var(--wh-border-subtle);background:var(--wh-bg-surface);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;transition:border-color .25s ' + EASE + ',background .25s ' + EASE + ';}',
 			'.dsh-wh-row-card:hover{border-color:var(--wh-border-hover);background:var(--wh-bg-surface-2);}',

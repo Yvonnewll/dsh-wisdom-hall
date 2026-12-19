@@ -178,7 +178,7 @@ description: >-
 
 ## 核心著作精读
 
-### 《蒙台梭利方法》（The Montessori Method, 1912）
+### 《蒙特梭利方法》（The Montessori Method, 1912）
 
 这是蒙特梭利的第一本主要著作，系统阐述了她在罗马圣洛伦佐贫民区"儿童之家"（Casa dei Bambini）的实践发现。
 

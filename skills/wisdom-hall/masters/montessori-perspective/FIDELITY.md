@@ -1,4 +1,4 @@
-# FIDELITY · 蒙台梭利
+# FIDELITY · 蒙特梭利
 
 - 来源：第三方 Skill 仓库导入（https://github.com/nuwa-skills/montessori-skill.git）
 - 校验级别：recorded（已核对 SKILL.md 可调用；尚未做模型盲评）

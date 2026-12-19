@@ -6,49 +6,49 @@
       "name": "心理",
       "seal": "心",
       "line": "关系、自卑、意义、此时此地",
-      "tint": "#c49ce8"
+      "tint": "#b096c8"
     },
     {
       "id": "cultivation",
       "name": "认知",
       "seal": "知",
       "line": "思维、学习、怀疑、第一性",
-      "tint": "#7fd4a0"
+      "tint": "#82b298"
     },
     {
       "id": "management",
       "name": "管理",
       "seal": "管",
       "line": "组织、战略、用人、执行",
-      "tint": "#e38b82"
+      "tint": "#c4857e"
     },
     {
       "id": "wealth",
       "name": "财富",
       "seal": "财",
       "line": "生意、周期、价格、本分",
-      "tint": "#e8c66a"
+      "tint": "#cbb072"
     },
     {
       "id": "craft",
       "name": "创新",
       "seal": "器",
       "line": "产品、技术、趋势、工艺",
-      "tint": "#78b8f0"
+      "tint": "#82a6c8"
     },
     {
       "id": "parenting",
       "name": "育儿",
       "seal": "育",
       "line": "观察、环境、敏感期、自主",
-      "tint": "#f0a35e"
+      "tint": "#c8986c"
     },
     {
       "id": "metaphysics",
       "name": "玄思",
       "seal": "玄",
       "line": "存在、经典、是非、主体性",
-      "tint": "#7ec8cc"
+      "tint": "#7eabaf"
     }
   ],
   "people": [

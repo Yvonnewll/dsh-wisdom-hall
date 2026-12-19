@@ -1,6 +1,6 @@
 {
   "name": "dsh-wisdom-hall",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "license": "MIT",
   "publishConfig": {
     "access": "public"

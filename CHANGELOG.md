@@ -1,5 +1,10 @@
 # 变更记录
 
+## 0.4.2 · 2026-12-19
+
+- 重绘 7 个领域的深色与浅色门牌插画（`assets/doors/`、`assets/doors-light/`），统一纸张质感与更沉稳的画面配色。
+- 同步调整 `roster.json` 中 7 个领域的强调色 tint，使领域标签与新版门牌画面更协调。
+
 ## 0.4.1 · 2026-12-19
 
 - 优化宿主受限时的一键更新失败引导：「系统设置 → 版本与更新」改为展示清晰步骤，优先引导到 Harness「插件管理」更新；没有更新按钮时卸载后用 npm 包名 `dsh-wisdom-hall` 重新安装，并附备用 GitHub 仓库地址 `https://github.com/design-10/dsh-wisdom-hall#main`，不再把 `--profile web` 命令行当作主要指引。

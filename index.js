@@ -155,7 +155,16 @@ async function handleRequest(request, response, env, fence) {
 		if ((method === 'GET' || method === 'HEAD') && route === '/avatar') {
 			const id = url.searchParams.get('id')
 			const skill = url.searchParams.get('custom')
+			const targetDir = url.searchParams.get('size') === '256' ? THUMBNAIL_DIR : AVATAR_DIR
 			if (skill && ID_PATTERN.test(skill)) {
+				const bundledAvatar = ID_PATTERN.test(String(id ?? '')) ? path.join(targetDir, `${id}.jpg`) : ''
+				if (bundledAvatar && bundledAvatar.startsWith(targetDir + path.sep)) {
+					try {
+						await access(bundledAvatar, constants.R_OK)
+						await sendImage(response, targetDir, id, method === 'HEAD', 'missing-avatar')
+						return
+					} catch {}
+				}
 				const { byId } = await loadAllPeople(ROSTER_FILE, env.config.customSkillsDir)
 				const person = byId.get(id)
 				if (person?.skill === skill && ['imported', 'nuwa'].includes(person.source?.type)) {
@@ -164,7 +173,7 @@ async function handleRequest(request, response, env, fence) {
 					return
 				}
 			}
-			await sendImage(response, url.searchParams.get('size') === '256' ? THUMBNAIL_DIR : AVATAR_DIR, id, method === 'HEAD', 'missing-avatar')
+			await sendImage(response, targetDir, id, method === 'HEAD', 'missing-avatar')
 			return
 		}
 		if ((method === 'GET' || method === 'HEAD') && route === '/door') {

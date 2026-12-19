@@ -2114,7 +2114,7 @@ window.__ModuleLoader__.load({
 			useEffect(function () { setFailed(false); }, [item && item.id]);
 			if (!failed && item && item.id !== 'nuwa') {
 				var custom = item.source && item.source.type !== 'bundled';
-				var url = AVATAR_BASE + encodeURIComponent(item.id) + (custom ? '&custom=' + encodeURIComponent(item.skill) : '') + '&v=5';
+				var url = AVATAR_BASE + encodeURIComponent(item.id) + (custom ? '&custom=' + encodeURIComponent(item.skill) : '') + '&v=13';
 				return h('img', {
 					className: 'dsh-wh-face',
 					src: !props.large && !custom ? url + '&size=256' : url,

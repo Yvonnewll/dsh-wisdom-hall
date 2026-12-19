@@ -38,13 +38,13 @@ test('矩阵 42 人 No.1–42 连续唯一，且与 roster people ID 一致', ()
 	for (const id of rosterIds) assert.ok(matrixIds.has(id), 'matrix missing ' + id)
 })
 
-test('名册七域人数 5/9/8/7/7/1/5（排除 helpers 与 nuwa）', () => {
+test('名册七域人数 5/10/8/7/7/1/4（排除 helpers 与 nuwa）', () => {
 	const people = roster.people.filter((person) => person.id !== 'nuwa' && person.helper !== true)
 	const helpers = roster.helpers || []
 	assert.ok(helpers.some((item) => item.id === 'nuwa') || true)
 	const counts = { psyche: 0, cultivation: 0, management: 0, wealth: 0, craft: 0, parenting: 0, metaphysics: 0 }
 	for (const person of people) counts[person.domain] = (counts[person.domain] || 0) + 1
-	assert.deepEqual(counts, { psyche: 5, cultivation: 9, management: 8, wealth: 7, craft: 7, parenting: 1, metaphysics: 5 })
+	assert.deepEqual(counts, { psyche: 5, cultivation: 10, management: 8, wealth: 7, craft: 7, parenting: 1, metaphysics: 4 })
 })
 
 test('场景1 全空 → munger/covey/frankl，摘要含入门铁三角', () => {

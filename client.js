@@ -32,9 +32,13 @@ window.__ModuleLoader__.load({
 
 				cultivation: 'habit_action',
 
+				management: 'decision_work',
+
 				wealth: 'career_wealth',
 
 				craft: 'decision_work',
+
+				parenting: 'emotion_relation',
 
 				metaphysics: 'meaning_perspective',
 
@@ -868,6 +872,146 @@ window.__ModuleLoader__.load({
 					defaultOpening: '最近在进退取舍之间心有点浮，想借经史典故和你的视角聊一聊怎么定下来。',
 
 					openingTemplate: '遇到「{{issue}}」让我心神很浮，想听听从经史与处世脉络看，眼下该如何进退和炼心？',
+
+				},
+
+				{
+
+					starterOrder: 36, id: 'montaigne',
+
+					q1Primary: 'meaning_perspective', q1Secondary: ['habit_action'],
+
+					q2Primary: 'gentle_insight', q2Secondary: ['cycle_tradeoff'],
+
+					q3Primary: 'multi_angle', q3Secondary: ['big_picture'],
+
+					keywordGroups: [['偏见', '不确定', '怀疑', '自省'], ['自我认知', '接纳', '宽容', '随笔']],
+
+					reason: '不急着下绝对结论，陪你用坦诚的自我观察和温和怀疑松开执念。',
+
+					defaultOpening: '面对一件充满不确定性的事，我想先诚实观察自己的偏见，和你随便聊聊。',
+
+					openingTemplate: '关于「{{issue}}」，我拿不准是不是被自己的偏见带偏了，想借你温和怀疑的视角聊聊。',
+
+				},
+
+				{
+
+					starterOrder: 37, id: 'curie',
+
+					q1Primary: 'habit_action', q1Secondary: ['decision_work'],
+
+					q2Primary: 'system_framework', q2Secondary: ['direct_critique'],
+
+					q3Primary: 'concrete_blocker', q3Secondary: ['big_picture'],
+
+					keywordGroups: [['排查', '实验', '数据', '度量', '记录'], ['科研', '专注', '毅力', '偏见', '证明']],
+
+					reason: '擅长用精确记录、系统排查和可复现事实替代情绪争论，稳步啃下长期难题。',
+
+					defaultOpening: '我面前有个需要长期攻克的复杂难题，想请你帮我建立系统排查和用事实推进的方法。',
+
+					openingTemplate: '面对「{{issue}}」，我想剥离主观争论，请帮我设计一套精确记录和系统排查的步骤。',
+
+				},
+
+				{
+
+					starterOrder: 38, id: 'dongmingzhu',
+
+					q1Primary: 'decision_work', q1Secondary: ['habit_action'],
+
+					q2Primary: 'direct_critique', q2Secondary: ['system_framework'],
+
+					q3Primary: 'concrete_blocker', q3Secondary: ['big_picture'],
+
+					keywordGroups: [['制度', '品质', '质量', '执行力', '销售'], ['管人', '松散', '红线', '核心技术', '渠道']],
+
+					reason: '直切制度松散、人情破坏规则和品质底线问题，给出不绕弯的强执行方案。',
+
+					defaultOpening: '团队里制度总被人情打折扣、执行也松散，想听听你怎样立规矩、抓结果。',
+
+					openingTemplate: '在「{{issue}}」上团队执行和品质底线都守不住，请你直接告诉我该怎么立规矩、怎么管。',
+
+				},
+
+				{
+
+					starterOrder: 39, id: 'kevinkelly',
+
+					q1Primary: 'decision_work', q1Secondary: ['career_wealth'],
+
+					q2Primary: 'cycle_tradeoff', q2Secondary: ['gentle_insight'],
+
+					q3Primary: 'big_picture', q3Secondary: ['multi_angle'],
+
+					keywordGroups: [['趋势', '未来', 'AI', '人工智能', '科技'], ['必然', '长期主义', '协作', '演化', '5000天']],
+
+					reason: '帮你把眼前的技术焦虑拉长到十年尺度，看清不可逆的科技趋势和人机协作机会。',
+
+					defaultOpening: 'AI 和新技术变化太快，想请你从长期趋势帮我看看哪些方向是真正必然的。',
+
+					openingTemplate: '面对「{{issue}}」，我想跳出短期焦虑，请你从十年科技演化视角帮我看看顺势切入点。',
+
+				},
+
+				{
+
+					starterOrder: 40, id: 'turing',
+
+					q1Primary: 'decision_work', q1Secondary: ['habit_action'],
+
+					q2Primary: 'system_framework', q2Secondary: ['direct_critique'],
+
+					q3Primary: 'concrete_blocker', q3Secondary: ['big_picture'],
+
+					keywordGroups: [['分解', '安全', '漏洞', '攻击者', '计算'], ['可计算', '算法', '密码', '验证', '跨界']],
+
+					reason: '把庞杂问题拆成可验证的原子步骤，并从攻击者视角提前审视系统漏洞与边界。',
+
+					defaultOpening: '我手头有个复杂的系统问题无从下手，想请你帮我分解成可验证的原子步骤。',
+
+					openingTemplate: '针对「{{issue}}」，请帮我做原子级问题分解，并从攻击者视角检查潜在边界漏洞。',
+
+				},
+
+				{
+
+					starterOrder: 41, id: 'montessori',
+
+					q1Primary: 'emotion_relation', q1Secondary: ['habit_action'],
+
+					q2Primary: 'gentle_insight', q2Secondary: ['system_framework'],
+
+					q3Primary: 'concrete_blocker', q3Secondary: ['big_picture'],
+
+					keywordGroups: [['育儿', '孩子', '宝宝', '敏感期', '早教'], ['专注力', '自主', '哭闹', '秩序', '亲子', '教育']],
+
+					reason: '先停下来观察孩子正在经历的敏感期与秩序需求，用“预备环境”代替强硬纠正。',
+
+					defaultOpening: '最近在带娃和建立日常秩序上有些卡壳，想请你教我怎么先观察孩子、调整环境。',
+
+					openingTemplate: '关于育儿里的「{{issue}}」，请用观察优先和预备环境的视角，帮我看看孩子真正需要什么。',
+
+				},
+
+				{
+
+					starterOrder: 42, id: 'beauvoir',
+
+					q1Primary: 'meaning_perspective', q1Secondary: ['emotion_relation'],
+
+					q2Primary: 'direct_critique', q2Secondary: ['gentle_insight'],
+
+					q3Primary: 'big_picture', q3Secondary: ['multi_angle'],
+
+					keywordGroups: [['主体性', '女性', '性别', '他者', '自由'], ['婚姻', '规训', '角色期待', '独立', '处境']],
+
+					reason: '帮你拆解习以为常的角色脚本与“他者”处境，在具体现实里重建自由选择和主体性。',
+
+					defaultOpening: '我觉得自己被很多“理所当然”的角色期待框住了，想请你帮我拆一拆里面的处境与自由。',
+
+					openingTemplate: '在「{{issue}}」里，我想分清哪些是自己的选择、哪些是被社会规训的角色脚本，请帮我剖析。',
 
 				},
 
@@ -1772,6 +1916,19 @@ window.__ModuleLoader__.load({
 				h('circle', { cx: 12, cy: 12, r: 3 }),
 				h('path', { d: 'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z' }));
 		}
+		function IconHistory() {
+			return h('svg', { width: 15, height: 15, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+				h('path', { d: 'M3 12a9 9 0 1 0 3-6.7L3 8' }),
+				h('path', { d: 'M3 3v5h5' }),
+				h('path', { d: 'M12 7v5l3 2' }));
+		}
+		function IconCouncil() {
+			return h('svg', { width: 15, height: 15, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+				h('path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }),
+				h('circle', { cx: 9, cy: 7, r: 3.5 }),
+				h('path', { d: 'M22 21v-2a4 4 0 0 0-3-3.87' }),
+				h('path', { d: 'M16 3.13a3.5 3.5 0 0 1 0 6.75' }));
+		}
 		function ThemeToggle(props) {
 			var mode = THEME_MODES.indexOf(props.mode) >= 0 ? props.mode : DEFAULT_THEME_MODE;
 			var [narrow, setNarrow] = useState(typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 760px)').matches : false);
@@ -1957,7 +2114,7 @@ window.__ModuleLoader__.load({
 			useEffect(function () { setFailed(false); }, [item && item.id]);
 			if (!failed && item && item.id !== 'nuwa') {
 				var custom = item.source && item.source.type !== 'bundled';
-				var url = AVATAR_BASE + encodeURIComponent(item.id) + (custom ? '&custom=' + encodeURIComponent(item.skill) : '') + '&v=4';
+				var url = AVATAR_BASE + encodeURIComponent(item.id) + (custom ? '&custom=' + encodeURIComponent(item.skill) : '') + '&v=5';
 				return h('img', {
 					className: 'dsh-wh-face',
 					src: !props.large && !custom ? url + '&size=256' : url,
@@ -2947,7 +3104,7 @@ window.__ModuleLoader__.load({
 			var stepTitles = { 1: '基础就位', 2: '偏好选择', 3: '初次推荐' };
 			var peopleById = {};
 			((props.overview && props.overview.people) || []).forEach(function (person) { peopleById[person.id] = person; });
-			var domainSeal = { psyche: '心', cultivation: '修', wealth: '财', craft: '器', metaphysics: '玄' };
+			var domainSeal = { psyche: '心', cultivation: '知', management: '管', wealth: '财', craft: '器', parenting: '育', metaphysics: '玄' };
 			var hasStep2Input = Boolean(q1 || q2 || q3 || kit.current.cleanIssueText(freeIssue));
 
 			return h('div', { className: 'dsh-wh-onboarding' },
@@ -3686,7 +3843,7 @@ window.__ModuleLoader__.load({
 				}, IconCompass(), h('span', { className: 'dsh-wh-guide-label' }, '新手引导')) : null,
 				h('button', {
 					type: 'button',
-					className: 'dsh-wh-settings-btn is-accent-outline' + (settingsBadge ? ' has-update' : ''),
+					className: 'dsh-wh-settings-btn' + (settingsBadge ? ' has-update' : ''),
 					title: settingsTitle,
 					onClick: function () { openSettings(Boolean(settingsBadge)); },
 				}, IconSettings(), h('span', { className: 'dsh-wh-settings-label' }, '系统设置'),
@@ -3694,9 +3851,9 @@ window.__ModuleLoader__.load({
 					settingsBadge === '新版本' ? h('span', { className: 'dsh-wh-update-dot', 'aria-hidden': 'true' }) : null));
 			var pageActions = h('div', { className: 'dsh-wh-actions' },
 				view !== 'archive'
-					? h('button', { type: 'button', className: 'dsh-wh-btn', onClick: goArchive }, '历史对话')
+					? h('button', { type: 'button', className: 'dsh-wh-btn', onClick: goArchive }, IconHistory(), h('span', null, '历史对话'))
 					: h('button', { type: 'button', className: 'dsh-wh-btn', disabled: syncing, onClick: function () { loadOverview(true); } }, syncing ? '刷新中…' : '刷新本地记录'),
-				view === 'hall' ? h('button', { type: 'button', className: 'dsh-wh-btn is-gold', onClick: function () { setError(''); setCouncilSeed(null); setView('council'); } }, '多师议事') : null);
+				view === 'hall' ? h('button', { type: 'button', className: 'dsh-wh-btn is-gold', onClick: function () { setError(''); setCouncilSeed(null); setView('council'); } }, IconCouncil(), h('span', null, '多师议事')) : null);
 
 			return h(
 				'div',
@@ -4143,10 +4300,10 @@ window.__ModuleLoader__.load({
 				failed
 					? null
 					: h('img', {
-							className: 'dsh-wh-door-art' + (domain.id === 'wealth' ? ' is-wealth-bright' : ''),
+							className: 'dsh-wh-door-art',
 							src: isLight
-								? DOOR_BASE + encodeURIComponent(domain.id) + '&theme=light&v=2'
-								: DOOR_BASE + encodeURIComponent(domain.id) + '&v=8',
+								? DOOR_BASE + encodeURIComponent(domain.id) + '&theme=light&v=4'
+								: DOOR_BASE + encodeURIComponent(domain.id) + '&v=9',
 							alt: '',
 							draggable: false,
 							onError: function () { setFailed(true); },
@@ -5785,8 +5942,8 @@ window.__ModuleLoader__.load({
 				if (!session || typeof session.prompt !== 'function') throw new Error('会话已建立，但还不能送出第一句。');
 				if (onOpenConversation) onOpenConversation(sessionId);
 
-				var invocationLines = selected.map(function (item) { return '/' + item.skill; }).join('\n');
-				var promptText = await styledPrompt([invocationLines, councilProtocol(selected, topic)].join('\n\n'), true);
+				var invocationLine = '/wisdom-hall ' + selected.map(function (item) { return item.skill; }).join(' ');
+				var promptText = await styledPrompt([invocationLine, councilProtocol(selected, topic)].join('\n\n'), true);
 				var result = await session.prompt([{ type: 'text', text: promptText }], 'queue');
 				if (result && result.ok === false) {
 					var message = result.error && result.error.message ? result.error.message : '第一句没有送出去';
@@ -5823,12 +5980,18 @@ window.__ModuleLoader__.load({
 			}
 		}
 
+		function masterSkillPathHint(item) {
+			var isCustom = item && item.source && (item.source.type === 'imported' || item.source.type === 'nuwa');
+			return isCustom ? '~/.dsh/dsh-wisdom-hall/skills/' + item.skill + '/SKILL.md' : 'masters/' + item.skill + '/SKILL.md';
+		}
+
 		function councilProtocol(participants, topic) {
 			var names = participants.map(function (item) { return item.name; }).join('、');
+			var targets = participants.map(function (item) { return item.name + '（' + masterSkillPathHint(item) + '）'; }).join('、');
 			return [
-				'你是这场智囊团议事的主持人，不扮演任何一位真实人物。已载入的多个 Skill 是各自视角的材料，请分别调用，不要把它们混成一个人的观点。',
+				'你是这场智囊团议事的主持人，不扮演任何一位真实人物。请先按 /wisdom-hall 规则并行读取本场成员的 SKILL.md 正文作为各自视角的材料：' + targets + '。不要把它们混成一个人的观点。',
 				'本场成员：' + names + '。开场请每位依次给出简短判断，并在小标题中标明「姓名视角」；随后指出彼此最关键的分歧或追问，再由主持人归纳共识、分歧、风险和可执行的下一步。不要为了形式强造分歧。',
-				'本次是只对话模式：只用已载入的 Skill 正文和当前对话，不调用本地文件、Shell 或其他读写工具。Skill 里要求先读 references/casebook.md 等资料的步骤在本次跳过；材料不足时请追问，不要因权限请求停住回答。事实、材料中的观点、当前推断要分开；没有依据的原话不要加引号。',
+				'除读取上述成员的 SKILL.md 外，本次为只对话模式：不调用 Shell、写入或其他读写工具。Skill 里要求先读 references/casebook.md 等扩展资料的步骤在本次跳过；材料不足时请追问，不要因权限请求停住回答。事实、材料中的观点、当前推断要分开；没有依据的原话不要加引号。',
 				'本场是一场共享会话：不要分别创建人物会话，也不要自动写笔记或记忆卡。当前会话由智囊团插件保存。',
 				'讨论问题：\n' + topic,
 			].join('\n\n');
@@ -5876,7 +6039,7 @@ window.__ModuleLoader__.load({
 				if (!options.deferOpenUntilPrompt && onOpenConversation) onOpenConversation(sessionId);
 
 				var parts = [
-					'/' + item.skill,
+					'/wisdom-hall ' + item.skill,
 					dialogueProtocol(item, topic),
 				];
 				if (contextBlock) parts.push(contextBlock);
@@ -5979,8 +6142,9 @@ window.__ModuleLoader__.load({
 				? '用' + item.name + '的视角聊「' + topic + '」。第一次开口先用一句交代视角来源，再直接给判断；缺关键事实时最多追问两句。'
 				: '用' + item.name + '的视角和我对话。第一次开口先用一句交代视角来源，简短招呼后等我的问题，不要背免责清单。';
 			return [
+				'请先按 /wisdom-hall 规则读取「' + item.name + '」的 SKILL.md 正文（' + masterSkillPathHint(item) + '），再开始回答。',
 				openLine,
-				'本次是只对话模式：只用已载入的 Skill 正文和当前对话，不调用本地文件、Shell 或其他读写工具。Skill 里要求先读 references/casebook.md 等资料的步骤在本次跳过；材料不足时说明依据边界并追问，不要因权限请求停住回答，也不编原话。笔记和记忆卡由智囊团插件在我点击保存后处理。',
+				'除读取目标大师的 SKILL.md 外，本次为只对话模式：不调用 Shell、写入或其他读写工具。Skill 里要求先读 references/casebook.md 等扩展资料的步骤在本次跳过；材料不足时说明依据边界并追问，不要因权限请求停住回答，也不编原话。笔记和记忆卡由智囊团插件在我点击保存后处理。',
 			].join('\n');
 		}
 
@@ -6713,7 +6877,7 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-kicker{margin:0 0 6px;letter-spacing:.42em;font-size:12px;color:var(--wh-accent);}',
 			'.dsh-wh h1{margin:0;font-size:42px;font-weight:400;letter-spacing:.2em;color:var(--wh-text-heading);animation:dsh-wh-fade .5s ' + EASE + ' both;}',
 			'.dsh-wh.is-hall h1{font-size:52px;font-weight:400;letter-spacing:.32em;}',
-			'.dsh-wh-back,.dsh-wh-btn{appearance:none;border:1px solid var(--wh-border-default);background:var(--wh-bg-surface);color:var(--wh-text-primary);font:inherit;font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:8px;cursor:pointer;transition:border-color .25s ' + EASE + ',background .25s ' + EASE + ';}',
+			'.dsh-wh-back,.dsh-wh-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wh-border-default);background:var(--wh-bg-surface);color:var(--wh-text-primary);font:inherit;font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:8px;cursor:pointer;transition:border-color .25s ' + EASE + ',background .25s ' + EASE + ';}',
 			'.dsh-wh-back{box-shadow:inset 0 0 0 3px var(--wh-bg-canvas),inset 0 0 0 4px var(--wh-border-inner);}',
 			'.dsh-wh-back:hover,.dsh-wh-btn:hover:not(:disabled){border-color:var(--wh-border-hover);background:var(--wh-bg-surface-2);}',
 			'.dsh-wh-btn.is-gold{border-color:var(--wh-border-strong);color:var(--wh-accent-strong);background:var(--wh-accent-soft);}',
@@ -6723,13 +6887,12 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-link{appearance:none;border:none;background:none;color:var(--wh-accent);font:inherit;font-size:12px;cursor:pointer;padding:2px 6px;text-decoration:underline;text-underline-offset:3px;}',
 			'.dsh-wh-link:hover{color:var(--wh-accent-strong);}',
 			'.dsh-wh-error{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-left:2px solid var(--wh-danger-border);border-radius:6px;background:var(--wh-danger-bg);color:var(--wh-danger-text);font-size:13px;}',
-			'.dsh-wh-doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:16px;align-items:stretch;}',
+			'.dsh-wh-doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;}',
 			'@keyframes dsh-wh-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}',
 			'@keyframes dsh-wh-fade{from{opacity:0}to{opacity:1}}',
 			'.dsh-wh-door{appearance:none;position:relative;overflow:hidden;display:block;aspect-ratio:2/3.2;min-height:0;padding:0;border-radius:12px;border:1px solid var(--wh-door-frame-border);background:var(--wh-door-bg);color:var(--wh-door-ink);font:inherit;cursor:pointer;text-align:center;box-shadow:var(--wh-door-shadow);animation:dsh-wh-rise .6s ' + EASE + ' both;transition:border-color .45s ' + EASE + ',box-shadow .45s ' + EASE + ';}',
 			'.dsh-wh-door:hover{border-color:var(--wh-tint);box-shadow:var(--wh-door-hover-shadow);}',
 			'.dsh-wh-door-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;display:block;transform:scale(1);transition:transform 1.2s ' + EASE + ';}',
-			'.dsh-wh-door-art.is-wealth-bright{filter:brightness(1.65);}',
 			'.dsh-wh-door.is-nuwa .dsh-wh-door-shade{height:100%;background:linear-gradient(180deg,rgba(7,6,5,.28) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.08) 55%,rgba(7,6,5,.84) 100%);}',
 			'.dsh-wh-door.is-nuwa .dsh-wh-door-copy{top:auto;bottom:58px;gap:9px;}',
 			'.dsh-wh-door-hit{position:absolute;inset:0;z-index:2;appearance:none;padding:0;border:0;background:transparent;cursor:pointer;}',
@@ -6740,29 +6903,35 @@ window.__ModuleLoader__.load({
 			'.dsh-wh-nuwa-tagline{font-size:11px;letter-spacing:.16em;color:var(--wh-door-ink);text-shadow:0 1px 8px rgba(7,6,5,.9);}',
 			'.dsh-wh-door.is-busy{cursor:progress;opacity:.72;}',
 			'.dsh-wh-door:hover .dsh-wh-door-art{transform:scale(1.02);}',
-			'.dsh-wh-door-shade{position:absolute;left:0;right:0;top:0;height:24%;background:linear-gradient(180deg,rgba(7,6,5,.55) 0%,rgba(7,6,5,.16) 58%,rgba(7,6,5,0) 100%);pointer-events:none;}',
+			'.dsh-wh-door-shade{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,rgba(7,6,5,.18) 0%,rgba(7,6,5,0) 35%,rgba(7,6,5,.10) 56%,rgba(7,6,5,.86) 100%);pointer-events:none;}',
 			'.dsh-wh-door-frame{display:none;}',
 			'.dsh-wh-door.is-plain{background:var(--wh-door-plain-bg);}',
-			'.dsh-wh-door-copy{position:absolute;z-index:1;top:18px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:8px;}',
+			'.dsh-wh-door-copy{position:absolute;z-index:1;top:auto;bottom:58px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:9px;}',
 			'.dsh-wh-hall-state{position:relative;z-index:1;min-height:280px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--wh-text-secondary);border:1px solid var(--wh-border-subtle);border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--wh-accent-soft),transparent 55%),var(--wh-bg-surface);font-size:14px;letter-spacing:.08em;}',
 			'.dsh-wh-hall-state.is-error{min-height:220px;flex-direction:column;gap:16px;}',
 			'.dsh-wh-hall-state-seal{width:34px;height:34px;border:1px solid var(--wh-border-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--wh-accent);animation:dsh-wh-fade .7s ' + EASE + ' infinite alternate;}',
 			'.dsh-wh-seal{width:34px;height:34px;border-radius:50%;border:1px solid var(--wh-tint);box-shadow:0 0 0 3px var(--wh-door-seal-bg),0 0 0 4px color-mix(in srgb,var(--wh-tint) 80%,transparent);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--wh-tint);background:var(--wh-door-seal-bg);}',
 			'.dsh-wh-door-name{font-size:22px;letter-spacing:.34em;line-height:1;color:var(--wh-door-ink);text-indent:.34em;text-shadow:0 1px 10px rgba(7,6,5,.92);}',
-			/* 浅色主题 5 领域卡：宣纸墨金 · 五色矿物淡彩藏书票（仅 [data-theme=light]，深色零改动） */
+			/* 浅色主题 7 领域卡：宣纸七色矿物淡彩藏书票（仅 [data-theme=light]） */
 			'.dsh-wh-door-meta{display:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa){background:var(--wh-d-aura,none),var(--wh-d-bg,linear-gradient(180deg,#fdfbf5 0%,#f5efe4 100%));border:1px solid var(--wh-d-border,#c8b080);color:var(--wh-d-title,#1e1811);box-shadow:inset 0 1px 0 rgba(255,253,248,.85),inset 0 0 28px rgba(138,104,52,.06),0 6px 18px rgba(48,35,18,.09),0 1px 2px rgba(48,35,18,.05);transition:border-color .35s ' + EASE + ',box-shadow .35s ' + EASE + ',transform .35s ' + EASE + ';}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa):hover,.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa):focus-visible{border-color:var(--wh-d-border-hover,#7d5618);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,253,248,.92),inset 0 0 26px var(--wh-d-hover-inset,rgba(196,148,62,.14)),0 12px 26px rgba(48,35,18,.14),0 0 0 1px var(--wh-d-border-hover,#7d5618);outline:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-art{object-fit:fill;filter:none;}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-shade{height:25%;background:linear-gradient(180deg,var(--wh-d-top-veil,rgba(253,251,245,.30)) 0%,rgba(253,250,243,0) 100%);}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-copy{top:18px;gap:7px;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-shade{height:100%;background:linear-gradient(180deg,rgba(253,250,243,0) 0%,rgba(253,250,243,0) 50%,var(--wh-d-bottom-veil,rgba(249,241,225,.78)) 76%,var(--wh-d-bottom-veil-strong,rgba(248,240,222,.96)) 100%);}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-copy{top:auto;bottom:68px;gap:7px;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-seal{background:var(--wh-d-seal-bg,#faf3e3);border-color:var(--wh-d-seal-border,#8b621d);color:var(--wh-d-seal-text,#6b4910);font-weight:500;box-shadow:0 0 0 2.5px var(--wh-d-seal-gap,#fbf7ee),0 0 0 3.5px var(--wh-d-seal-outer,rgba(139,98,29,.44)),0 2px 6px rgba(48,35,18,.08);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-name{color:var(--wh-d-title,#231b11);font-weight:500;text-shadow:0 1px 0 rgba(255,253,248,.85);}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-meta{position:absolute;z-index:1;left:14px;right:14px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa) .dsh-wh-door-meta{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door-sub{font-family:var(--wh-font-sans);font-size:11px;line-height:1.35;letter-spacing:.04em;color:var(--wh-d-sub,#574939);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door-count{font-family:var(--wh-font-sans);font-size:10.5px;line-height:1;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--wh-d-count-bg,rgba(139,98,29,.10));border:1px solid var(--wh-d-count-border,rgba(139,98,29,.26));color:var(--wh-d-count-text,#684710);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door:not(.is-nuwa).is-plain{background:var(--wh-d-aura,none),var(--wh-d-bg,linear-gradient(180deg,#fdfbf5 0%,#f5efe4 100%));box-shadow:inset 0 0 0 6px rgba(255,253,248,.45),inset 0 0 0 7px var(--wh-d-border,#c8b080),0 6px 18px rgba(48,35,18,.09);}',
-			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="psyche"],.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="cultivation"],.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="wealth"],.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="craft"],.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="metaphysics"]{--wh-d-bg:linear-gradient(180deg,#fdfbf5 0%,#f8f1e2 58%,#f2e7d0 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 55%,rgba(196,148,62,.15) 0%,rgba(196,148,62,.03) 62%,transparent 100%);--wh-d-top-veil:rgba(253,251,245,.30);--wh-d-border:#c8b080;--wh-d-border-hover:#7d5618;--wh-d-hover-inset:rgba(196,148,62,.14);--wh-d-seal-bg:#faf3e3;--wh-d-seal-gap:#fbf7ee;--wh-d-seal-border:#8b621d;--wh-d-seal-outer:rgba(139,98,29,.44);--wh-d-seal-text:#6b4910;--wh-d-title:#231b11;--wh-d-sub:#584831;--wh-d-count-bg:rgba(139,98,29,.10);--wh-d-count-border:rgba(139,98,29,.26);--wh-d-count-text:#684710;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="psyche"]{--wh-d-bg:linear-gradient(180deg,#fbf8fd 0%,#f3ebf8 58%,#ebe0f4 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(148,100,204,.14) 0%,rgba(148,100,204,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(244,237,250,.78);--wh-d-bottom-veil-strong:rgba(240,231,248,.96);--wh-d-border:#bda2d6;--wh-d-border-hover:#673d94;--wh-d-hover-inset:rgba(148,100,204,.14);--wh-d-seal-bg:#f7f0fc;--wh-d-seal-gap:#faf6fe;--wh-d-seal-border:#6e439c;--wh-d-seal-outer:rgba(110,67,156,.38);--wh-d-seal-text:#55307d;--wh-d-title:#2a1b38;--wh-d-sub:#57426b;--wh-d-count-bg:rgba(110,67,156,.10);--wh-d-count-border:rgba(110,67,156,.26);--wh-d-count-text:#55307d;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="cultivation"]{--wh-d-bg:linear-gradient(180deg,#f6fcf8 0%,#e9f6ee 58%,#deefe4 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(54,152,100,.14) 0%,rgba(54,152,100,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(235,247,239,.78);--wh-d-bottom-veil-strong:rgba(227,243,233,.96);--wh-d-border:#8ec2a3;--wh-d-border-hover:#256b48;--wh-d-hover-inset:rgba(54,152,100,.14);--wh-d-seal-bg:#edf8f1;--wh-d-seal-gap:#f5fbf7;--wh-d-seal-border:#28734d;--wh-d-seal-outer:rgba(40,115,77,.38);--wh-d-seal-text:#1f5c3d;--wh-d-title:#162d21;--wh-d-sub:#385947;--wh-d-count-bg:rgba(40,115,77,.10);--wh-d-count-border:rgba(40,115,77,.26);--wh-d-count-text:#1f5c3d;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="management"]{--wh-d-bg:linear-gradient(180deg,#fdf8f7 0%,#f9ecea 58%,#f3dfdc 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(184,74,64,.13) 0%,rgba(184,74,64,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(250,238,236,.78);--wh-d-bottom-veil-strong:rgba(246,230,227,.96);--wh-d-border:#d49d97;--wh-d-border-hover:#91342c;--wh-d-hover-inset:rgba(184,74,64,.13);--wh-d-seal-bg:#fcf0ee;--wh-d-seal-gap:#fdf6f5;--wh-d-seal-border:#96372e;--wh-d-seal-outer:rgba(150,55,46,.38);--wh-d-seal-text:#782821;--wh-d-title:#341816;--wh-d-sub:#66403c;--wh-d-count-bg:rgba(150,55,46,.10);--wh-d-count-border:rgba(150,55,46,.26);--wh-d-count-text:#782821;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="wealth"]{--wh-d-bg:linear-gradient(180deg,#fdfbf4 0%,#f8f0dc 58%,#f1e4c4 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(196,148,46,.16) 0%,rgba(196,148,46,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(249,241,222,.78);--wh-d-bottom-veil-strong:rgba(246,235,208,.96);--wh-d-border:#cfb272;--wh-d-border-hover:#855b14;--wh-d-hover-inset:rgba(196,148,46,.15);--wh-d-seal-bg:#fbf3df;--wh-d-seal-gap:#fdf8ec;--wh-d-seal-border:#8f6317;--wh-d-seal-outer:rgba(143,99,23,.42);--wh-d-seal-text:#6e4b0e;--wh-d-title:#2a200d;--wh-d-sub:#5e4c2c;--wh-d-count-bg:rgba(143,99,23,.10);--wh-d-count-border:rgba(143,99,23,.28);--wh-d-count-text:#6e4b0e;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="craft"]{--wh-d-bg:linear-gradient(180deg,#f6fafe 0%,#e9f2fb 58%,#dce9f7 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(48,118,196,.14) 0%,rgba(48,118,196,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(235,244,252,.78);--wh-d-bottom-veil-strong:rgba(225,238,250,.96);--wh-d-border:#8eb3da;--wh-d-border-hover:#21558c;--wh-d-hover-inset:rgba(48,118,196,.14);--wh-d-seal-bg:#edf4fc;--wh-d-seal-gap:#f5f9fe;--wh-d-seal-border:#265d96;--wh-d-seal-outer:rgba(38,93,150,.38);--wh-d-seal-text:#1c4978;--wh-d-title:#152538;--wh-d-sub:#38506b;--wh-d-count-bg:rgba(38,93,150,.10);--wh-d-count-border:rgba(38,93,150,.26);--wh-d-count-text:#1c4978;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="parenting"]{--wh-d-bg:linear-gradient(180deg,#fef9f4 0%,#fbeddf 58%,#f6e1cc 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(218,118,36,.15) 0%,rgba(218,118,36,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(252,240,228,.78);--wh-d-bottom-veil-strong:rgba(249,232,214,.96);--wh-d-border:#dca676;--wh-d-border-hover:#9e4e14;--wh-d-hover-inset:rgba(218,118,36,.15);--wh-d-seal-bg:#fdf2e7;--wh-d-seal-gap:#fef7f0;--wh-d-seal-border:#a85316;--wh-d-seal-outer:rgba(168,83,22,.40);--wh-d-seal-text:#853f0e;--wh-d-title:#341e0d;--wh-d-sub:#69472c;--wh-d-count-bg:rgba(168,83,22,.10);--wh-d-count-border:rgba(168,83,22,.28);--wh-d-count-text:#853f0e;}',
+			'.dsh-wh[data-theme="light"] .dsh-wh-door[data-domain="metaphysics"]{--wh-d-bg:linear-gradient(180deg,#f5fbfb 0%,#e7f4f5 58%,#daecee 100%);--wh-d-aura:radial-gradient(76% 54% at 50% 45%,rgba(48,142,150,.14) 0%,rgba(48,142,150,.03) 62%,transparent 100%);--wh-d-bottom-veil:rgba(233,245,246,.78);--wh-d-bottom-veil-strong:rgba(223,240,242,.96);--wh-d-border:#8dbcc0;--wh-d-border-hover:#23646b;--wh-d-hover-inset:rgba(48,142,150,.14);--wh-d-seal-bg:#ecf7f8;--wh-d-seal-gap:#f4fbfb;--wh-d-seal-border:#286c73;--wh-d-seal-outer:rgba(40,108,115,.38);--wh-d-seal-text:#1d545a;--wh-d-title:#152c2e;--wh-d-sub:#38595c;--wh-d-count-bg:rgba(40,108,115,.10);--wh-d-count-border:rgba(40,108,115,.26);--wh-d-count-text:#1d545a;}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door.is-nuwa{border:1px solid #c8b080;background:linear-gradient(180deg,#fdfbf5 0%,#f5efe4 100%);box-shadow:inset 0 1px 0 rgba(255,253,248,.85),0 6px 18px rgba(48,35,18,.09),0 1px 2px rgba(48,35,18,.05);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door.is-nuwa .dsh-wh-door-shade{height:100%;background:linear-gradient(180deg,rgba(253,250,243,0) 0%,rgba(253,250,243,0) 56%,rgba(249,241,225,.72) 80%,rgba(248,240,222,.96) 100%);}',
 			'.dsh-wh[data-theme="light"] .dsh-wh-door.is-nuwa .dsh-wh-door-name{color:#3a2a12;text-shadow:0 1px 0 rgba(255,253,248,.85);}',

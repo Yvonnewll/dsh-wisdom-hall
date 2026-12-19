@@ -61,6 +61,7 @@ const DOOR_DIR = path.join(ASSET_ROOT, 'doors')
 const DOOR_LIGHT_DIR = path.join(ASSET_ROOT, 'doors-light')
 const FEEDBACK_QR_FILE = path.join(ASSET_ROOT, 'feedback-qr.jpg')
 const SKILLS_DIR = path.join(PLUGIN_ROOT, 'skills')
+const MASTERS_DIR = path.join(SKILLS_DIR, 'wisdom-hall', 'masters')
 const ROSTER_FILE = path.join(PLUGIN_ROOT, 'roster.json')
 const UPDATE_CACHE_TTL_MS = 30 * 60 * 1000
 const PLUGIN_PKG = (() => {
@@ -756,7 +757,7 @@ function localSkillScanRoots(config) {
 		path.join(home, '.codex', 'skills'),
 		path.join(home, '.config', 'opencode', 'skills'),
 		config.customSkillsDir,
-		SKILLS_DIR,
+		MASTERS_DIR,
 	])]
 }
 

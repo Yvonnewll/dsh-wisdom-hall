@@ -25,26 +25,26 @@ function idsOf(result) {
 	return result.cards.map((card) => card.id)
 }
 
-test('矩阵 35 人 No.1–35 连续唯一，且与 roster people ID 一致', () => {
+test('矩阵 42 人 No.1–42 连续唯一，且与 roster people ID 一致', () => {
 	const matrix = kit.MATRIX
-	assert.equal(matrix.length, 35)
+	assert.equal(matrix.length, 42)
 	const orders = matrix.map((row) => row.starterOrder).sort((a, b) => a - b)
-	assert.deepEqual(orders, Array.from({ length: 35 }, (_, i) => i + 1))
+	assert.deepEqual(orders, Array.from({ length: 42 }, (_, i) => i + 1))
 	const matrixIds = new Set(matrix.map((row) => row.id))
-	assert.equal(matrixIds.size, 35)
+	assert.equal(matrixIds.size, 42)
 	const rosterIds = new Set(roster.people.map((person) => person.id))
-	assert.equal(rosterIds.size, 35)
+	assert.equal(rosterIds.size, 42)
 	for (const id of matrixIds) assert.ok(rosterIds.has(id), 'roster missing ' + id)
 	for (const id of rosterIds) assert.ok(matrixIds.has(id), 'matrix missing ' + id)
 })
 
-test('名册五域人数 5/7/7/11/5（排除 helpers 与 nuwa）', () => {
+test('名册七域人数 5/9/8/7/7/1/5（排除 helpers 与 nuwa）', () => {
 	const people = roster.people.filter((person) => person.id !== 'nuwa' && person.helper !== true)
 	const helpers = roster.helpers || []
 	assert.ok(helpers.some((item) => item.id === 'nuwa') || true)
-	const counts = { psyche: 0, cultivation: 0, wealth: 0, craft: 0, metaphysics: 0 }
+	const counts = { psyche: 0, cultivation: 0, management: 0, wealth: 0, craft: 0, parenting: 0, metaphysics: 0 }
 	for (const person of people) counts[person.domain] = (counts[person.domain] || 0) + 1
-	assert.deepEqual(counts, { psyche: 5, cultivation: 7, wealth: 7, craft: 11, metaphysics: 5 })
+	assert.deepEqual(counts, { psyche: 5, cultivation: 9, management: 8, wealth: 7, craft: 7, parenting: 1, metaphysics: 5 })
 })
 
 test('场景1 全空 → munger/covey/frankl，摘要含入门铁三角', () => {
@@ -58,7 +58,7 @@ test('场景2 仅选 Q1 的确定 Top3', () => {
 		decision_work: ['inamori', 'steve-jobs', 'bezos'],
 		career_wealth: ['munger', 'naval', 'steve-jobs'],
 		emotion_relation: ['yalom', 'horney', 'marcus-aurelius'],
-		habit_action: ['covey', 'wang-yangming', 'ali-abdaal'],
+		habit_action: ['covey', 'wang-yangming', 'zeng-guofan'],
 		meaning_perspective: ['frankl', 'laozi', 'zhuangzi'],
 	}
 	for (const [q1, expected] of Object.entries(table)) {

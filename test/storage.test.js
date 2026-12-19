@@ -110,6 +110,37 @@ test('回答风格指令不会混入历史用户问题或归档正文', async ()
 	} finally { await rm(root, { recursive: true, force: true }) }
 })
 
+test('scanDshSessions 同时兼容 /wisdom-hall 路由会话与旧版 /-perspective 会话', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-hub-session-'))
+	try {
+		const munger = { id: 'munger', name: '芒格', skill: 'munger-perspective', domain: 'wealth' }
+		const testLookup = {
+			bySkill: new Map([[munger.skill, munger]]),
+			resolve: ({ skill, id, name }) => (skill === munger.skill || id === munger.id || name === munger.name) ? munger : null,
+		}
+		const writeSession = async (id, text) => {
+			const folder = path.join(root, 'workspace', id)
+			await mkdir(folder, { recursive: true })
+			const events = [
+				{ type: 'session', id, createdAt: 1000 },
+				{ type: 'user/message', seq: 1, data: { source: { kind: 'user' }, content: [{ type: 'text', text }] } },
+				{ type: 'assistant/message', seq: 2, data: { turn: 1, message: { content: [{ type: 'text', text: '反过来想。' }] } } },
+			]
+			await writeFile(path.join(folder, 'session.v4.jsonl.zstd'), zstdCompressSync(Buffer.from(events.map((event) => JSON.stringify(event)).join('\n') + '\n')))
+		}
+		await writeSession('hub-by-skill', '/wisdom-hall munger-perspective\n请先读取并回答')
+		await writeSession('hub-by-name', '/wisdom-hall 芒格 帮我看一下这个决策')
+		await writeSession('legacy-skill', '/munger-perspective\n旧版开场')
+		const sessions = await scanDshSessions(root, testLookup)
+		assert.equal(sessions.length, 3)
+		for (const session of sessions) {
+			assert.equal(session.masterId, 'munger')
+			assert.equal(session.masterName, '芒格')
+			assert.equal(session.messages[0].isOpening, true)
+		}
+	} finally { await rm(root, { recursive: true, force: true }) }
+})
+
 test('默认资料路径按当前账号生成，未确认迁移前保留旧位置', async () => {
 	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-topics-'))
 	try {

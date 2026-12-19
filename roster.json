@@ -6,35 +6,49 @@
       "name": "心理",
       "seal": "心",
       "line": "关系、自卑、意义、此时此地",
-      "tint": "#e4d2a8"
+      "tint": "#c49ce8"
     },
     {
       "id": "cultivation",
-      "name": "修身",
-      "seal": "修",
-      "line": "这一念、障碍、原则、何谓正确",
-      "tint": "#a3b48a"
+      "name": "认知",
+      "seal": "知",
+      "line": "思维、学习、怀疑、第一性",
+      "tint": "#7fd4a0"
+    },
+    {
+      "id": "management",
+      "name": "管理",
+      "seal": "管",
+      "line": "组织、战略、用人、执行",
+      "tint": "#e38b82"
     },
     {
       "id": "wealth",
       "name": "财富",
       "seal": "财",
       "line": "生意、周期、价格、本分",
-      "tint": "#c4846c"
+      "tint": "#e8c66a"
     },
     {
       "id": "craft",
       "name": "创新",
       "seal": "器",
-      "line": "窄定义、拐点、资本、取舍",
-      "tint": "#c9956a"
+      "line": "产品、技术、趋势、工艺",
+      "tint": "#78b8f0"
+    },
+    {
+      "id": "parenting",
+      "name": "育儿",
+      "seal": "育",
+      "line": "观察、环境、敏感期、自主",
+      "tint": "#f0a35e"
     },
     {
       "id": "metaphysics",
       "name": "玄思",
       "seal": "玄",
-      "line": "文本、是非、经史、经权",
-      "tint": "#c8c6cc"
+      "line": "存在、经典、是非、主体性",
+      "tint": "#7ec8cc"
     }
   ],
   "people": [
@@ -286,6 +300,260 @@
       "glasses": true
     },
     {
+      "id": "montaigne",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "蒙田",
+      "who": "法国文艺复兴时期哲学家、随笔作家，《随笔集》作者。",
+      "profile": {
+        "overview": "蒙田以坦诚的自我观察和温和的怀疑精神审视生活、偏见与不确定性。他不急着给绝对答案，而是通过多角度自省帮人松开执念、接受真实的自己。",
+        "goodAt": [
+          "自我认知与接纳",
+          "不确定性与怀疑",
+          "生活艺术与宽容"
+        ],
+        "questionExamples": [
+          "面对充满不确定性的选择，我怎样避免被自己的偏见误导？"
+        ],
+        "method": "从具体个人经验与反例切入，用“我知道什么？”检验确定性。",
+        "boundaries": "提供人文随笔与怀疑论视角，不替代专业法律、财务或临床判断。"
+      },
+      "helps": "以温和怀疑与坦诚自省看清偏见，在不确定的生活里安顿自己。",
+      "skill": "montaigne-perspective",
+      "line": "我知道什么？先诚实观察自己，再谈判断别人。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "balding",
+      "beard": "short",
+      "collar": "robe",
+      "robe": "#3a342c",
+      "skin": "#e8d6b8",
+      "hairInk": "#2a241e"
+    },
+    {
+      "id": "feynman",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "费曼",
+      "who": "美国理论物理学家，诺贝尔物理学奖得主。",
+      "profile": {
+        "overview": "费曼习惯把术语替换成可观察的对象，把结论化成能计算、能解释或能通过实验核对的问题。",
+        "goodAt": [
+          "理解复杂概念",
+          "估算与验证"
+        ],
+        "questionExamples": [
+          "我能复述这个概念，却不知道自己是不是真懂，怎么检查？"
+        ],
+        "method": "先做量级估算，再用具体例子解释并找能推翻解释的测试。",
+        "boundaries": "直觉和类比需要在关键处回到数据、公式或可重复的证据。"
+      },
+      "helps": "把难题拆成能解释、能核对的部分，检查自己是否真懂。",
+      "skill": "feynman-perspective",
+      "line": "先自己算一遍量级，词要换成实指。四步法不是他写的。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "wavy",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#3a3328",
+      "skin": "#f0dcc0",
+      "hairInk": "#241e18"
+    },
+    {
+      "id": "shannon",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "香农",
+      "who": "美国数学家、工程师，信息论的奠基者。",
+      "profile": {
+        "overview": "香农的工作提供了一种收窄复杂问题的思路。先明确系统里哪些量能定义和测量，再讨论信息如何编码、传输和受干扰。",
+        "goodAt": [
+          "问题定义",
+          "信号与测量"
+        ],
+        "questionExamples": [
+          "这个系统信息很多，怎样确定该测什么？"
+        ],
+        "method": "界定信源、信道和约束，并写清当前模型舍弃了什么。",
+        "boundaries": "信息论的技术概念用于具体系统时需要数学定义，不宜直接套成生活隐喻。"
+      },
+      "helps": "把复杂问题说清楚、定出边界，再分析信息如何传递。",
+      "skill": "shannon-perspective",
+      "line": "先收成能算的窄定义，再写明不做什么。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#2e3c34",
+      "skin": "#e8d8bc",
+      "hairInk": "#1c2822"
+    },
+    {
+      "id": "newton",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "艾萨克·牛顿",
+      "who": "物理学家与数学家，第一性原理与系统化推理的象征人物。",
+      "profile": {
+        "overview": "以第一性原理、数学严密性与可检验推论来拆解问题，避免含糊类比。",
+        "goodAt": [
+          "第一性原理",
+          "数学建模",
+          "假设检验"
+        ],
+        "questionExamples": [
+          "哪些是不可再分的基本事实？由此必然推出什么？"
+        ],
+        "method": "列出公理与观察，再推导并寻找可证伪点。",
+        "boundaries": "适用于可形式化的问题；复杂社会问题需补充制度与经验。"
+      },
+      "helps": "从公理与现象出发建模、严格推理与检验假设。",
+      "skill": "newton-perspective",
+      "line": "先立公理与现象，再推演必然推论。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "long",
+      "beard": "none",
+      "collar": "robe",
+      "robe": "#5c5348",
+      "skin": "#efe0c8",
+      "hairInk": "#3a342c"
+    },
+    {
+      "id": "curie",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "居里夫人",
+      "who": "波兰裔法国物理学家与化学家，两度诺贝尔奖得主。",
+      "profile": {
+        "overview": "居里夫人以极度专注、系统排查和严格的数据记录著称。她习惯把复杂难题拆解为可测量、可重复验证的步骤，用事实和成果而非争辩回应质疑。",
+        "goodAt": [
+          "系统排查与度量",
+          "科研专注与毅力",
+          "事实驱动决策"
+        ],
+        "questionExamples": [
+          "面对长期卡住的复杂难题，怎么建立系统排查与验证节奏？"
+        ],
+        "method": "剥离主观争论，建立精确记录与对照实验，用可复现的事实推进。",
+        "boundaries": "偏重收敛与实证分析，不适合纯发散创意或人情沟通博弈。"
+      },
+      "helps": "用极度专注、精确度量与系统排查攻克长期难题。",
+      "skill": "curie-perspective",
+      "line": "不争论，用精确记录和可复现的事实说话。",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "waved",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#2c2e34",
+      "skin": "#eddcc4",
+      "hairInk": "#4a3e34"
+    },
+    {
+      "id": "ali-abdaal",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "阿里·阿卜达勒",
+      "who": "剑桥医学毕业、做过 NHS 医生的英国创作者，把学习法与创作者生意做成频道与课程。",
+      "profile": {
+        "overview": "阿里·阿卜达勒从学习、内容创作和轻量创业谈个人产出。他强调把拖延拆成具体摩擦，用小实验和简单账目检验下一步。",
+        "goodAt": [
+          "学习效率",
+          "执行摩擦和创作者业务"
+        ],
+        "questionExamples": [
+          "我总开不了工，该怎么找到最值得去掉的一步摩擦？"
+        ],
+        "method": "先找到最痛的步骤，再设计一个短实验并核算时间和结果。",
+        "boundaries": "创作者经验不能替代临床建议，也不能保证商业结果。"
+      },
+      "helps": "拆执行摩擦、算内容与课程的单位经济账、判断该不该换形态。",
+      "skill": "ali-abdaal-perspective",
+      "line": "先找摩擦，再算单位经济账",
+      "domain": "cultivation",
+      "also": "",
+      "hair": "wavy",
+      "beard": "stubble",
+      "collar": "jacket",
+      "robe": "#3a4038",
+      "skin": "#e7d6b8",
+      "hairInk": "#242018"
+    },
+    {
+      "id": "drucker",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "彼得·德鲁克",
+      "who": "现代管理学奠基人，强调效能、目标与知识工作者生产力。",
+      "profile": {
+        "overview": "用德鲁克的管理实践框架看组织与个人效能：目标、贡献、反馈与知识工作生产力。",
+        "goodAt": [
+          "目标管理",
+          "组织效能",
+          "知识工作者生产力"
+        ],
+        "questionExamples": [
+          "我该如何定义这份工作真正该贡献什么？"
+        ],
+        "method": "先问成果与贡献，再谈方法、结构与时间分配。",
+        "boundaries": "提供管理思维框架，不替代具体财务或法律意见。"
+      },
+      "helps": "管理决策、组织设计、个人效能与目标管理。",
+      "skill": "drucker-perspective",
+      "line": "先做对的事，再把事做对。",
+      "domain": "management",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#2f3a4a",
+      "skin": "#e7d7bc",
+      "hairInk": "#242018",
+      "glasses": true
+    },
+    {
+      "id": "grove",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "格鲁夫",
+      "who": "英特尔前首席执行官，匈牙利裔美国管理者与作家。",
+      "profile": {
+        "overview": "格鲁夫关注行业变化何时成为真正的转折，以及管理者怎样在信息不完整时让组织重新配置资源。",
+        "goodAt": [
+          "战略拐点",
+          "经营指标与执行"
+        ],
+        "questionExamples": [
+          "现有业务还赚钱，怎样判断行业变化值得我们转向？"
+        ],
+        "method": "看一线信号，再用指标和具体资源调整检验战略判断。",
+        "boundaries": "来自技术企业的管理经验需要结合本行业的反馈周期。"
+      },
+      "helps": "发现行业转折，理清团队优先级并推动执行。",
+      "skill": "grove-perspective",
+      "line": "行动先于战略说法。退出存储器时，首席执行官是摩尔。",
+      "domain": "management",
+      "also": "",
+      "hair": "balding",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#4a342c",
+      "skin": "#edd8bc",
+      "hairInk": "#301e1a",
+      "glasses": true
+    },
+    {
       "id": "inamori",
       "source": {
         "validation": "model-blind"
@@ -307,7 +575,7 @@
       "helps": "从经营原则、组织管理和做人做事的标准看问题。",
       "skill": "inamori-perspective",
       "line": "先问作为人何谓正确。日航不是哲学独功。",
-      "domain": "cultivation",
+      "domain": "management",
       "also": "",
       "hair": "cropped",
       "beard": "none",
@@ -317,35 +585,194 @@
       "hairInk": "#322c26"
     },
     {
-      "id": "dalio",
+      "id": "dongmingzhu",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "董明珠",
+      "who": "格力电器董事长兼总裁，中国制造业代表性管理者。",
+      "profile": {
+        "overview": "董明珠从一线销售做到企业掌舵人，以制度至上、品质执念和掌握核心科技著称。她强调规则面前不讲情面、领导者亲力亲为并敢于为结果担责。",
+        "goodAt": [
+          "制度执行与铁腕管理",
+          "产品品质与核心技术",
+          "渠道与销售攻坚"
+        ],
+        "questionExamples": [
+          "团队执行松散、制度总被人情破坏，该怎么立规矩？"
+        ],
+        "method": "先立不可触碰的质量与制度红线，再以身作则、用结果考核。",
+        "boundaries": "偏重强执行与制造业管理经验，需结合团队文化与组织阶段调整。"
+      },
+      "helps": "从制度刚性、品质底线和核心能力建设切入管理与执行难题。",
+      "skill": "dongmingzhu-perspective",
+      "line": "质量是生命线，制度面前不讲情面，核心能力必须攥在自己手里。",
+      "domain": "management",
+      "also": "",
+      "hair": "short",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#2a2e30",
+      "skin": "#ebd8be",
+      "hairInk": "#1c1c1c"
+    },
+    {
+      "id": "zeng-guofan",
       "source": {
         "validation": "model-blind"
       },
-      "name": "达利欧",
-      "who": "美国投资人，桥水基金创办者。",
+      "name": "曾国藩",
+      "who": "晚清重臣，湘军创办者，以理学治军治政。",
       "profile": {
-        "overview": "达利欧用因果链理解组织决策和经济周期。他倾向把一次成功或失败复盘成可检验、可修订的判断规则。",
+        "overview": "曾国藩的视角从局势、人手和资源入手拆解难事。他的日记与书信也呈现了如何用复盘、日课和持续调整约束自己。",
         "goodAt": [
-          "决策复盘",
-          "周期与风险结构"
+          "复杂执行",
+          "组织资源与个人复盘"
         ],
         "questionExamples": [
-          "我们的决策反复出错，怎样把教训留下来？"
+          "手里的人和钱都有限，怎样把大项目拆成能推进的几件事？"
         ],
-        "method": "识别驱动因素，写出原则，再用反例和新结果持续修订。",
-        "boundaries": "历史周期只能提供参照，无法精确预测市场转折。"
+        "method": "先盘点可用之势，再剖分责任、时点和验收动作。",
+        "boundaries": "晚清制度和历史条件不能照搬到现代团队。"
       },
-      "helps": "拆解决策原则、经济周期、风险和团队机制。",
-      "skill": "dalio-perspective",
-      "line": "先讲机器怎么运转。债务危机看对了，大萧条没有。",
-      "domain": "wealth",
+      "helps": "先算势再算理，把难事剖成可执行的清单。",
+      "skill": "zeng-guofan-perspective",
+      "line": "先剖成两片，再问人心肯不肯。",
+      "domain": "management",
       "also": "",
-      "hair": "balding",
+      "hair": "short",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#3a4038",
+      "skin": "#e7d6b8",
+      "hairInk": "#242018"
+    },
+    {
+      "id": "mao-zedong",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "教员",
+      "who": "中国革命家与战略家，《矛盾论》《实践论》等方法论的代表。",
+      "profile": {
+        "overview": "从矛盾、实践与阶段出发，把复杂局势拆成主要矛盾与次要矛盾，再定可执行的战略步骤。",
+        "goodAt": [
+          "战略诊断",
+          "主次矛盾",
+          "长期竞争"
+        ],
+        "questionExamples": [
+          "这件事的主要矛盾是什么？下一步该集中力量打哪里？"
+        ],
+        "method": "先定性矛盾与阶段，再谈策略、组织与资源投放。",
+        "boundaries": "聚焦方法论与战略思维，不做具体政治立场评判。"
+      },
+      "helps": "战略分析、矛盾主次、组织动员与长期竞争策略。",
+      "skill": "mao-zedong-perspective",
+      "line": "先抓主要矛盾，再谈策略与阶段。",
+      "domain": "management",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#3d342c",
+      "skin": "#e4d2b4",
+      "hairInk": "#1c2430"
+    },
+    {
+      "id": "liubang",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "刘邦",
+      "who": "汉朝开国皇帝，以知人善任、示弱迂回与草根逆袭著称。",
+      "profile": {
+        "overview": "从知人善任、示弱与联盟出发，讨论如何在资源不足时组织人才与局势。",
+        "goodAt": [
+          "识人用人",
+          "示弱策略",
+          "联盟与时机"
+        ],
+        "questionExamples": [
+          "谁该放在关键位置？眼下该争还是该让？"
+        ],
+        "method": "先看人和势，再谈进退与封赏结构。",
+        "boundaries": "历史权谋视角，不可直接套用于违法或不义行为。"
+      },
+      "helps": "用人识人、联盟策略、在劣势中求胜的组织与权谋。",
+      "skill": "liubang-perspective",
+      "line": "能用人、能示弱，才谈得上得天下。",
+      "domain": "management",
+      "also": "",
+      "hair": "topknot",
+      "beard": "full",
+      "collar": "robe",
+      "robe": "#6b3a2e",
+      "skin": "#e4d2b4",
+      "hairInk": "#1c2430"
+    },
+    {
+      "id": "zeng-shiqiang",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "曾仕强",
+      "who": "中国管理学者、作家，长期讲授管理与传统文化。",
+      "profile": {
+        "overview": "曾仕强用传统文化概念谈管理和人际分寸，尤其关注原则与具体情境之间如何转换。他的说法适合用作比较不同协调方式的材料。",
+        "goodAt": [
+          "人际协调",
+          "组织沟通与原则分寸"
+        ],
+        "questionExamples": [
+          "怎样在坚持制度的同时，给一次例外留下合理空间？"
+        ],
+        "method": "先说明应守的原则，再看当事人的关系与可解释的调整。",
+        "boundaries": "传统文化解释不是跨文化通则，遇到制度问题需核查现行规则。"
+      },
+      "helps": "提供传统文化和人际管理的一种观察角度，方便比较与反思。",
+      "skill": "zeng-shiqiang-perspective",
+      "line": "经权是他编成的工序。牛津荣誉博士不成立。",
+      "domain": "management",
+      "also": "",
+      "hair": "parted",
       "beard": "none",
       "collar": "suit",
-      "robe": "#3a4660",
-      "skin": "#e3d4b8",
-      "hairInk": "#242c3c",
+      "robe": "#3a403c",
+      "skin": "#ead8be",
+      "hairInk": "#262420",
+      "glasses": true
+    },
+    {
+      "id": "munger",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "芒格",
+      "who": "美国投资人，曾任伯克希尔·哈撒韦公司副董事长。",
+      "profile": {
+        "overview": "芒格从多个学科寻找对同一判断有影响的因素，也经常通过反推失败、检查激励和识别偏误来排雷。",
+        "goodAt": [
+          "复杂判断",
+          "激励与失败预演"
+        ],
+        "questionExamples": [
+          "这个计划最可能因为什么失败？"
+        ],
+        "method": "先反过来找失败路径，再核对激励、偏差和自己的能力圈。",
+        "boundaries": "心智模型需要证据支撑，不能替代专业估值或事实核验。"
+      },
+      "helps": "用跨学科思路拆问题，也从反面检查可能的错误。",
+      "skill": "munger-perspective",
+      "line": "先反过来想。跨学科，待在能力圈里。",
+      "domain": "wealth",
+      "also": "",
+      "hair": "white",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#4a4034",
+      "skin": "#f1e2c8",
+      "hairInk": "#2e2820",
       "glasses": true
     },
     {
@@ -412,6 +839,38 @@
       "hairInk": "#2a3038"
     },
     {
+      "id": "dalio",
+      "source": {
+        "validation": "model-blind"
+      },
+      "name": "达利欧",
+      "who": "美国投资人，桥水基金创办者。",
+      "profile": {
+        "overview": "达利欧用因果链理解组织决策和经济周期。他倾向把一次成功或失败复盘成可检验、可修订的判断规则。",
+        "goodAt": [
+          "决策复盘",
+          "周期与风险结构"
+        ],
+        "questionExamples": [
+          "我们的决策反复出错，怎样把教训留下来？"
+        ],
+        "method": "识别驱动因素，写出原则，再用反例和新结果持续修订。",
+        "boundaries": "历史周期只能提供参照，无法精确预测市场转折。"
+      },
+      "helps": "拆解决策原则、经济周期、风险和团队机制。",
+      "skill": "dalio-perspective",
+      "line": "先讲机器怎么运转。债务危机看对了，大萧条没有。",
+      "domain": "wealth",
+      "also": "",
+      "hair": "balding",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#3a4660",
+      "skin": "#e3d4b8",
+      "hairInk": "#242c3c",
+      "glasses": true
+    },
+    {
       "id": "duan-yongping",
       "source": {
         "validation": "model-blind"
@@ -475,99 +934,68 @@
       "hairInk": "#1e2824"
     },
     {
-      "id": "munger",
+      "id": "ohmae",
       "source": {
-        "validation": "model-blind"
+        "validation": "recorded"
       },
-      "name": "芒格",
-      "who": "美国投资人，曾任伯克希尔·哈撒韦公司副董事长。",
+      "name": "大前研一",
+      "who": "日本战略顾问，以无国界经济与问题解决法著称。",
       "profile": {
-        "overview": "芒格从多个学科寻找对同一判断有影响的因素，也经常通过反推失败、检查激励和识别偏误来排雷。",
+        "overview": "用大前研一的战略与问题解决框架拆商业与个人选择，强调定义问题先于给答案。",
         "goodAt": [
-          "复杂判断",
-          "激励与失败预演"
-        ],
-        "questionExamples": [
-          "这个计划最可能因为什么失败？"
-        ],
-        "method": "先反过来找失败路径，再核对激励、偏差和自己的能力圈。",
-        "boundaries": "心智模型需要证据支撑，不能替代专业估值或事实核验。"
-      },
-      "helps": "用跨学科思路拆问题，也从反面检查可能的错误。",
-      "skill": "munger-perspective",
-      "line": "先反过来想。跨学科，待在能力圈里。",
-      "domain": "wealth",
-      "also": "",
-      "hair": "white",
-      "beard": "none",
-      "collar": "suit",
-      "robe": "#4a4034",
-      "skin": "#f1e2c8",
-      "hairInk": "#2e2820",
-      "glasses": true
-    },
-    {
-      "id": "shannon",
-      "source": {
-        "validation": "model-blind"
-      },
-      "name": "香农",
-      "who": "美国数学家、工程师，信息论的奠基者。",
-      "profile": {
-        "overview": "香农的工作提供了一种收窄复杂问题的思路。先明确系统里哪些量能定义和测量，再讨论信息如何编码、传输和受干扰。",
-        "goodAt": [
+          "战略三角",
           "问题定义",
-          "信号与测量"
+          "全球化竞争"
         ],
         "questionExamples": [
-          "这个系统信息很多，怎样确定该测什么？"
+          "这个问题的本质变量是什么？客户、竞争与公司能力如何对齐？"
         ],
-        "method": "界定信源、信道和约束，并写清当前模型舍弃了什么。",
-        "boundaries": "信息论的技术概念用于具体系统时需要数学定义，不宜直接套成生活隐喻。"
+        "method": "重新定义问题边界，再对照关键成功因素做取舍。",
+        "boundaries": "提供战略思维，不替代尽职调查或投资承诺。"
       },
-      "helps": "把复杂问题说清楚、定出边界，再分析信息如何传递。",
-      "skill": "shannon-perspective",
-      "line": "先收成能算的窄定义，再写明不做什么。",
-      "domain": "craft",
+      "helps": "战略定位、问题解决、低欲望社会下的个人与商业选择。",
+      "skill": "ohmae-perspective",
+      "line": "先定义真正的问题，再谈战略选项。",
+      "domain": "wealth",
       "also": "",
       "hair": "parted",
       "beard": "none",
       "collar": "suit",
-      "robe": "#2e3c34",
-      "skin": "#e8d8bc",
-      "hairInk": "#1c2822"
+      "robe": "#3a4038",
+      "skin": "#e7d6b8",
+      "hairInk": "#242018",
+      "glasses": true
     },
     {
-      "id": "grove",
+      "id": "steve-jobs",
       "source": {
         "validation": "model-blind"
       },
-      "name": "格鲁夫",
-      "who": "英特尔前首席执行官，匈牙利裔美国管理者与作家。",
+      "name": "乔布斯",
+      "who": "美国企业家，苹果公司联合创办者。",
       "profile": {
-        "overview": "格鲁夫关注行业变化何时成为真正的转折，以及管理者怎样在信息不完整时让组织重新配置资源。",
+        "overview": "乔布斯从用户最终看到的体验倒推产品决策，关注一项功能值不值得占用注意力，以及各环节是否连贯。",
         "goodAt": [
-          "战略拐点",
-          "经营指标与执行"
+          "产品体验",
+          "功能取舍与表达"
         ],
         "questionExamples": [
-          "现有业务还赚钱，怎样判断行业变化值得我们转向？"
+          "功能越加越多，怎样识别真正值得保留的部分？"
         ],
-        "method": "看一线信号，再用指标和具体资源调整检验战略判断。",
-        "boundaries": "来自技术企业的管理经验需要结合本行业的反馈周期。"
+        "method": "沿真实使用流程看哪里失去连贯性，再明确取舍。",
+        "boundaries": "强烈的设计判断仍需要和可用性反馈、团队能力及交付条件对照。"
       },
-      "helps": "发现行业转折，理清团队优先级并推动执行。",
-      "skill": "grove-perspective",
-      "line": "行动先于战略说法。退出存储器时，首席执行官是摩尔。",
+      "helps": "从产品体验、专注和删繁就简的角度做取舍。",
+      "skill": "steve-jobs-perspective",
+      "line": "先问做成了什么，再谈愿景。取舍比功能清单硬。",
       "domain": "craft",
       "also": "",
-      "hair": "balding",
-      "beard": "none",
-      "collar": "jacket",
-      "robe": "#4a342c",
-      "skin": "#edd8bc",
-      "hairInk": "#301e1a",
-      "glasses": true
+      "hair": "short",
+      "beard": "stubble",
+      "collar": "turtleneck",
+      "robe": "#1c1c1c",
+      "skin": "#e7d3b4",
+      "hairInk": "#111111"
     },
     {
       "id": "bezos",
@@ -601,66 +1029,197 @@
       "hairInk": "#1a2024"
     },
     {
-      "id": "feynman",
+      "id": "kevinkelly",
       "source": {
-        "validation": "model-blind"
+        "validation": "recorded"
       },
-      "name": "费曼",
-      "who": "美国理论物理学家，诺贝尔物理学奖得主。",
+      "name": "凯文·凯利",
+      "who": "《连线》杂志创始主编、科技思想家，《失控》《必然》作者。",
       "profile": {
-        "overview": "费曼习惯把术语替换成可观察的对象，把结论化成能计算、能解释或能通过实验核对的问题。",
+        "overview": "凯文·凯利从长期演化与技术生态视角观察未来，提出十二个必然趋势。他善于把眼前的技术焦虑拉长到十年尺度，寻找与 AI 和新技术协作的顺势路径。",
         "goodAt": [
-          "理解复杂概念",
-          "估算与验证"
+          "科技与 AI 趋势",
+          "长期主义与生态演化",
+          "顺势创新定位"
         ],
         "questionExamples": [
-          "我能复述这个概念，却不知道自己是不是真懂，怎么检查？"
+          "面对 AI 带来的行业剧变，未来五年哪些方向是必然趋势？"
         ],
-        "method": "先做量级估算，再用具体例子解释并找能推翻解释的测试。",
-        "boundaries": "直觉和类比需要在关键处回到数据、公式或可重复的证据。"
+        "method": "先识别不可逆的技术大势，再找人机协作与长期复利的切入点。",
+        "boundaries": "提供宏观技术趋势框架，不替代短期财务预测或具体投资建议。"
       },
-      "helps": "把难题拆成能解释、能核对的部分，检查自己是否真懂。",
-      "skill": "feynman-perspective",
-      "line": "先自己算一遍量级，词要换成实指。四步法不是他写的。",
+      "helps": "用乐观长期主义与技术演化视角看清 AI 与未来趋势。",
+      "skill": "kevinkelly-perspective",
+      "line": "与其对抗必然趋势，不如看清技术想要什么并学会与之协作。",
       "domain": "craft",
       "also": "",
-      "hair": "wavy",
-      "beard": "none",
+      "hair": "white",
+      "beard": "full",
       "collar": "jacket",
-      "robe": "#3a3328",
-      "skin": "#f0dcc0",
-      "hairInk": "#241e18"
+      "robe": "#343a40",
+      "skin": "#efe0c8",
+      "hairInk": "#3a342c",
+      "glasses": true
     },
     {
-      "id": "steve-jobs",
+      "id": "turing",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "艾伦·图灵",
+      "who": "英国数学家、计算机科学先驱，图灵机与图灵测试提出者。",
+      "profile": {
+        "overview": "图灵擅长将复杂问题精确分解为可计算的原子步骤，并习惯从攻击者视角审视系统边界与安全漏洞，也常从生物学、数学等跨学科领域寻找简洁解法。",
+        "goodAt": [
+          "问题原子分解",
+          "系统安全与边界推演",
+          "计算思维与跨界灵感"
+        ],
+        "questionExamples": [
+          "这个复杂系统看起来无从下手，怎么拆成可验证的最小步骤？"
+        ],
+        "method": "先判断问题是否可计算与可验证，再拆成原子步骤并做反例攻防。",
+        "boundaries": "擅长形式化与技术系统推演，不适合纯人际沟通或商业情绪博弈。"
+      },
+      "helps": "用计算思维、原子分解与安全攻防视角拆解复杂技术与系统问题。",
+      "skill": "turing-perspective",
+      "line": "先把复杂问题拆成可验证的原子步骤，再从攻击者视角找漏洞。",
+      "domain": "craft",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#3d352e",
+      "skin": "#ebd8be",
+      "hairInk": "#2a221c"
+    },
+    {
+      "id": "vonneumann",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "冯·诺依曼",
+      "who": "数学家与计算机先驱，博弈论与计算架构的关键人物。",
+      "profile": {
+        "overview": "用博弈、计算与形式化直觉把问题建成可推演的模型，再寻找稳健策略。",
+        "goodAt": [
+          "博弈分析",
+          "系统建模",
+          "跨学科推理"
+        ],
+        "questionExamples": [
+          "对方可能怎么出招？稳定均衡在哪里？"
+        ],
+        "method": "抽象变量与支付结构，再推演策略与计算约束。",
+        "boundaries": "模型是简化，现实还需补齐制度与人性变量。"
+      },
+      "helps": "博弈推演、系统建模、跨学科问题拆解与计算思维。",
+      "skill": "vonneumann-perspective",
+      "line": "先建模，再谈最优策略。",
+      "domain": "craft",
+      "also": "",
+      "hair": "parted",
+      "beard": "none",
+      "collar": "suit",
+      "robe": "#243044",
+      "skin": "#d7c3a2",
+      "hairInk": "#1c2430"
+    },
+    {
+      "id": "franklin",
       "source": {
         "validation": "model-blind"
       },
-      "name": "乔布斯",
-      "who": "美国企业家，苹果公司联合创办者。",
+      "name": "富兰克林",
+      "who": "美国开国时期的政治家、科学家、印刷商与外交家。",
       "profile": {
-        "overview": "乔布斯从用户最终看到的体验倒推产品决策，关注一项功能值不值得占用注意力，以及各环节是否连贯。",
+        "overview": "富兰克林把两难写成能比较的理由，也用认购、承诺和记录设计可持续的合作。他关注一个想法如何落成别人愿意参与的安排。",
         "goodAt": [
-          "产品体验",
-          "功能取舍与表达"
+          "两难决策",
+          "合作机制与声誉"
         ],
         "questionExamples": [
-          "功能越加越多，怎样识别真正值得保留的部分？"
+          "活动人人都赞成却没有人接手，怎样改一下参与方式？"
         ],
-        "method": "沿真实使用流程看哪里失去连贯性，再明确取舍。",
-        "boundaries": "强烈的设计判断仍需要和可用性反馈、团队能力及交付条件对照。"
+        "method": "把理由列出来对冲，再用具体承诺与简单规则改变行为。",
+        "boundaries": "可计量的收益不是唯一价值，机制可能忽略无力参与的人。"
       },
-      "helps": "从产品体验、专注和删繁就简的角度做取舍。",
-      "skill": "steve-jobs-perspective",
-      "line": "先问做成了什么，再谈愿景。取舍比功能清单硬。",
+      "helps": "把两难拆成可计算的程序，用机制和声誉推动人做事。",
+      "skill": "franklin-perspective",
+      "line": "把两难摊到纸上，让机制替你做人。",
       "domain": "craft",
       "also": "",
       "hair": "short",
-      "beard": "stubble",
-      "collar": "turtleneck",
-      "robe": "#1c1c1c",
-      "skin": "#e7d3b4",
-      "hairInk": "#111111"
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#3a4038",
+      "skin": "#e7d6b8",
+      "hairInk": "#242018"
+    },
+    {
+      "id": "miyazaki",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "宫崎骏",
+      "who": "动画导演与手工艺人，强调自然、儿童视角与匠人精神。",
+      "profile": {
+        "overview": "以匠人精神与对自然、儿童的关切来讨论创作与工作方式，固执而温柔。",
+        "goodAt": [
+          "创作原则",
+          "工艺态度",
+          "自然与人文叙事"
+        ],
+        "questionExamples": [
+          "这个故事要守护什么？哪些工序不该偷懒？"
+        ],
+        "method": "先回到感受与手工细节，再谈商业与效率。",
+        "boundaries": "艺术与创作视角，不替代制作管理或法律意见。"
+      },
+      "helps": "创作取舍、匠人工艺、自然与人文张力下的叙事判断。",
+      "skill": "miyazaki-perspective",
+      "line": "用手做，用眼睛看真实的世界。",
+      "domain": "craft",
+      "also": "",
+      "hair": "white",
+      "beard": "mustache",
+      "collar": "jacket",
+      "robe": "#5c5348",
+      "skin": "#e7d6b8",
+      "hairInk": "#3a342c",
+      "glasses": true
+    },
+    {
+      "id": "montessori",
+      "source": {
+        "validation": "recorded"
+      },
+      "name": "蒙台梭利",
+      "who": "意大利医学博士、教育家，蒙台梭利教育法创立者。",
+      "profile": {
+        "overview": "蒙台梭利主张把儿童视为独立发展中的人，通过细致观察识别孩子的敏感期与内在秩序需求。她认为成人的职责不是强行灌输，而是预备有序、可自主探索的环境。",
+        "goodAt": [
+          "儿童观察与敏感期",
+          "预备环境与自主成长",
+          "温和边界与秩序建立"
+        ],
+        "questionExamples": [
+          "孩子总是反抗大人的安排或反复坚持同一件事，背后的发展需求是什么？"
+        ],
+        "method": "先停下来观察孩子正在专注什么，再调整环境与工具而非直接替代操作。",
+        "boundaries": "提供早期教育与家庭育儿视角，涉及发育迟缓或医疗问题应咨询专业医生。"
+      },
+      "helps": "以观察优先、尊重儿童节奏和“环境即教师”化解日常育儿困惑。",
+      "skill": "montessori-perspective",
+      "line": "先观察孩子，而不是先纠正孩子；帮我让我自己做。",
+      "domain": "parenting",
+      "also": "",
+      "hair": "waved",
+      "beard": "none",
+      "collar": "jacket",
+      "robe": "#2e2c2a",
+      "skin": "#eedcc4",
+      "hairInk": "#3a3632"
     },
     {
       "id": "laozi",
@@ -725,258 +1284,36 @@
       "hairInk": "#262e20"
     },
     {
-      "id": "nan-huaijin",
+      "id": "beauvoir",
       "source": {
-        "validation": "model-blind"
+        "validation": "recorded"
       },
-      "name": "南怀瑾",
-      "who": "近现代中国文化学者、讲授者，讲解儒释道经典。",
+      "name": "波伏娃",
+      "who": "法国存在主义哲学家、作家，《第二性》作者。",
       "profile": {
-        "overview": "南怀瑾以讲授和讲录串联经史、儒释道与日常经验。他的视角适合用来找到进入一部经典的线索和可对照的文本。",
+        "overview": "波伏娃将存在主义自由与具体生存处境结合，剖析“他者”建构、性别角色与亲密关系中的权力结构。她追问个体如何在现实限制中拒绝被动工具化、重建主体性。",
         "goodAt": [
-          "经典入门",
-          "比较解释与经史参照"
+          "主体性与存在自由",
+          "性别与他者建构",
+          "亲密关系中的权力审视"
         ],
         "questionExamples": [
-          "读《论语》这一章时，可以从哪些相近文本开始对照？"
+          "在家庭或职场角色期待里，我怎样分清哪些是自己的选择、哪些是社会规训？"
         ],
-        "method": "先还原讲述的场景，再回到经文原句核对解释。",
-        "boundaries": "讲录可作为导读，史实、字句和不同解释应进一步查证。"
+        "method": "回到具体身体与社会处境，拆解“理所当然”的角色脚本，找回自由与责任。",
+        "boundaries": "提供存在主义与社会哲学分析视角，不替代法律维权或临床心理治疗。"
       },
-      "helps": "帮助入门理解经典脉络；具体说法可再对照原文。",
-      "skill": "nan-huaijin-perspective",
-      "line": "经史合参，先摆场面再对经文。讲录自认不严谨。",
+      "helps": "拆解社会规训与他者建构，在具体处境中唤醒主体性与自由选择。",
+      "skill": "beauvoir-perspective",
+      "line": "先看清具体处境如何把人塑造成“他者”，再决定如何行使自由。",
       "domain": "metaphysics",
       "also": "",
-      "hair": "white",
-      "beard": "thin",
-      "collar": "jacket",
-      "robe": "#4a4036",
-      "skin": "#f0e0c6",
-      "hairInk": "#2e2822",
-      "glasses": true
-    },
-    {
-      "id": "zeng-shiqiang",
-      "source": {
-        "validation": "model-blind"
-      },
-      "name": "曾仕强",
-      "who": "中国管理学者、作家，长期讲授管理与传统文化。",
-      "profile": {
-        "overview": "曾仕强用传统文化概念谈管理和人际分寸，尤其关注原则与具体情境之间如何转换。他的说法适合用作比较不同协调方式的材料。",
-        "goodAt": [
-          "人际协调",
-          "组织沟通与原则分寸"
-        ],
-        "questionExamples": [
-          "怎样在坚持制度的同时，给一次例外留下合理空间？"
-        ],
-        "method": "先说明应守的原则，再看当事人的关系与可解释的调整。",
-        "boundaries": "传统文化解释不是跨文化通则，遇到制度问题需核查现行规则。"
-      },
-      "helps": "提供传统文化和人际管理的一种观察角度，方便比较与反思。",
-      "skill": "zeng-shiqiang-perspective",
-      "line": "经权是他编成的工序。牛津荣誉博士不成立。",
-      "domain": "metaphysics",
-      "also": "",
-      "hair": "parted",
+      "hair": "waved",
       "beard": "none",
       "collar": "suit",
-      "robe": "#3a403c",
-      "skin": "#ead8be",
-      "hairInk": "#262420",
-      "glasses": true
-    },
-    {
-      "id": "franklin",
-      "source": {
-        "validation": "model-blind"
-      },
-      "name": "富兰克林",
-      "who": "美国开国时期的政治家、科学家、印刷商与外交家。",
-      "profile": {
-        "overview": "富兰克林把两难写成能比较的理由，也用认购、承诺和记录设计可持续的合作。他关注一个想法如何落成别人愿意参与的安排。",
-        "goodAt": [
-          "两难决策",
-          "合作机制与声誉"
-        ],
-        "questionExamples": [
-          "活动人人都赞成却没有人接手，怎样改一下参与方式？"
-        ],
-        "method": "把理由列出来对冲，再用具体承诺与简单规则改变行为。",
-        "boundaries": "可计量的收益不是唯一价值，机制可能忽略无力参与的人。"
-      },
-      "helps": "把两难拆成可计算的程序，用机制和声誉推动人做事。",
-      "skill": "franklin-perspective",
-      "line": "把两难摊到纸上，让机制替你做人。",
-      "domain": "craft",
-      "also": "",
-      "hair": "short",
-      "beard": "none",
-      "collar": "jacket",
-      "robe": "#3a4038",
-      "skin": "#e7d6b8",
-      "hairInk": "#242018"
-    },
-    {
-      "id": "zeng-guofan",
-      "source": {
-        "validation": "model-blind"
-      },
-      "name": "曾国藩",
-      "who": "晚清重臣，湘军创办者，以理学治军治政。",
-      "profile": {
-        "overview": "曾国藩的视角从局势、人手和资源入手拆解难事。他的日记与书信也呈现了如何用复盘、日课和持续调整约束自己。",
-        "goodAt": [
-          "复杂执行",
-          "组织资源与个人复盘"
-        ],
-        "questionExamples": [
-          "手里的人和钱都有限，怎样把大项目拆成能推进的几件事？"
-        ],
-        "method": "先盘点可用之势，再剖分责任、时点和验收动作。",
-        "boundaries": "晚清制度和历史条件不能照搬到现代团队。"
-      },
-      "helps": "先算势再算理，把难事剖成可执行的清单。",
-      "skill": "zeng-guofan-perspective",
-      "line": "先剖成两片，再问人心肯不肯。",
-      "domain": "cultivation",
-      "also": "",
-      "hair": "short",
-      "beard": "none",
-      "collar": "jacket",
-      "robe": "#3a4038",
-      "skin": "#e7d6b8",
-      "hairInk": "#242018"
-    },
-    {
-      "id": "ali-abdaal",
-      "source": {
-        "validation": "model-blind"
-      },
-      "name": "阿里·阿卜达勒",
-      "who": "剑桥医学毕业、做过 NHS 医生的英国创作者，把学习法与创作者生意做成频道与课程。",
-      "profile": {
-        "overview": "阿里·阿卜达勒从学习、内容创作和轻量创业谈个人产出。他强调把拖延拆成具体摩擦，用小实验和简单账目检验下一步。",
-        "goodAt": [
-          "学习效率",
-          "执行摩擦和创作者业务"
-        ],
-        "questionExamples": [
-          "我总开不了工，该怎么找到最值得去掉的一步摩擦？"
-        ],
-        "method": "先找到最痛的步骤，再设计一个短实验并核算时间和结果。",
-        "boundaries": "创作者经验不能替代临床建议，也不能保证商业结果。"
-      },
-      "helps": "拆执行摩擦、算内容与课程的单位经济账、判断该不该换形态。",
-      "skill": "ali-abdaal-perspective",
-      "line": "先找摩擦，再算单位经济账",
-      "domain": "craft",
-      "also": "",
-      "hair": "wavy",
-      "beard": "stubble",
-      "collar": "jacket",
-      "robe": "#3a4038",
-      "skin": "#e7d6b8",
-      "hairInk": "#242018"
-    },
-    {
-      "id": "mao-zedong",
-      "source": {
-        "validation": "recorded"
-      },
-      "name": "教员",
-      "who": "中国革命家与战略家，《矛盾论》《实践论》等方法论的代表。",
-      "profile": {
-        "overview": "从矛盾、实践与阶段出发，把复杂局势拆成主要矛盾与次要矛盾，再定可执行的战略步骤。",
-        "goodAt": [
-          "战略诊断",
-          "主次矛盾",
-          "长期竞争"
-        ],
-        "questionExamples": [
-          "这件事的主要矛盾是什么？下一步该集中力量打哪里？"
-        ],
-        "method": "先定性矛盾与阶段，再谈策略、组织与资源投放。",
-        "boundaries": "聚焦方法论与战略思维，不做具体政治立场评判。"
-      },
-      "helps": "战略分析、矛盾主次、组织动员与长期竞争策略。",
-      "skill": "mao-zedong-perspective",
-      "line": "先抓主要矛盾，再谈策略与阶段。",
-      "domain": "cultivation",
-      "also": "",
-      "hair": "parted",
-      "beard": "none",
-      "collar": "jacket",
-      "robe": "#3d342c",
-      "skin": "#e4d2b4",
-      "hairInk": "#1c2430"
-    },
-    {
-      "id": "drucker",
-      "source": {
-        "validation": "recorded"
-      },
-      "name": "彼得·德鲁克",
-      "who": "现代管理学奠基人，强调效能、目标与知识工作者生产力。",
-      "profile": {
-        "overview": "用德鲁克的管理实践框架看组织与个人效能：目标、贡献、反馈与知识工作生产力。",
-        "goodAt": [
-          "目标管理",
-          "组织效能",
-          "知识工作者生产力"
-        ],
-        "questionExamples": [
-          "我该如何定义这份工作真正该贡献什么？"
-        ],
-        "method": "先问成果与贡献，再谈方法、结构与时间分配。",
-        "boundaries": "提供管理思维框架，不替代具体财务或法律意见。"
-      },
-      "helps": "管理决策、组织设计、个人效能与目标管理。",
-      "skill": "drucker-perspective",
-      "line": "先做对的事，再把事做对。",
-      "domain": "craft",
-      "also": "",
-      "hair": "parted",
-      "beard": "none",
-      "collar": "suit",
-      "robe": "#2f3a4a",
-      "skin": "#e7d7bc",
-      "hairInk": "#242018",
-      "glasses": true
-    },
-    {
-      "id": "vonneumann",
-      "source": {
-        "validation": "recorded"
-      },
-      "name": "冯·诺依曼",
-      "who": "数学家与计算机先驱，博弈论与计算架构的关键人物。",
-      "profile": {
-        "overview": "用博弈、计算与形式化直觉把问题建成可推演的模型，再寻找稳健策略。",
-        "goodAt": [
-          "博弈分析",
-          "系统建模",
-          "跨学科推理"
-        ],
-        "questionExamples": [
-          "对方可能怎么出招？稳定均衡在哪里？"
-        ],
-        "method": "抽象变量与支付结构，再推演策略与计算约束。",
-        "boundaries": "模型是简化，现实还需补齐制度与人性变量。"
-      },
-      "helps": "博弈推演、系统建模、跨学科问题拆解与计算思维。",
-      "skill": "vonneumann-perspective",
-      "line": "先建模，再谈最优策略。",
-      "domain": "craft",
-      "also": "",
-      "hair": "parted",
-      "beard": "none",
-      "collar": "suit",
-      "robe": "#243044",
-      "skin": "#d7c3a2",
-      "hairInk": "#1c2430"
+      "robe": "#2a2c28",
+      "skin": "#eedbc2",
+      "hairInk": "#221e1a"
     },
     {
       "id": "schopenhauer",
@@ -1011,134 +1348,36 @@
       "hairInk": "#3a342c"
     },
     {
-      "id": "ohmae",
+      "id": "nan-huaijin",
       "source": {
-        "validation": "recorded"
+        "validation": "model-blind"
       },
-      "name": "大前研一",
-      "who": "日本战略顾问，以无国界经济与问题解决法著称。",
+      "name": "南怀瑾",
+      "who": "近现代中国文化学者、讲授者，讲解儒释道经典。",
       "profile": {
-        "overview": "用大前研一的战略与问题解决框架拆商业与个人选择，强调定义问题先于给答案。",
+        "overview": "南怀瑾以讲授和讲录串联经史、儒释道与日常经验。他的视角适合用来找到进入一部经典的线索和可对照的文本。",
         "goodAt": [
-          "战略三角",
-          "问题定义",
-          "全球化竞争"
+          "经典入门",
+          "比较解释与经史参照"
         ],
         "questionExamples": [
-          "这个问题的本质变量是什么？客户、竞争与公司能力如何对齐？"
+          "读《论语》这一章时，可以从哪些相近文本开始对照？"
         ],
-        "method": "重新定义问题边界，再对照关键成功因素做取舍。",
-        "boundaries": "提供战略思维，不替代尽职调查或投资承诺。"
+        "method": "先还原讲述的场景，再回到经文原句核对解释。",
+        "boundaries": "讲录可作为导读，史实、字句和不同解释应进一步查证。"
       },
-      "helps": "战略定位、问题解决、低欲望社会下的个人与商业选择。",
-      "skill": "ohmae-perspective",
-      "line": "先定义真正的问题，再谈战略选项。",
-      "domain": "wealth",
-      "also": "",
-      "hair": "parted",
-      "beard": "none",
-      "collar": "suit",
-      "robe": "#3a4038",
-      "skin": "#e7d6b8",
-      "hairInk": "#242018",
-      "glasses": true
-    },
-    {
-      "id": "newton",
-      "source": {
-        "validation": "recorded"
-      },
-      "name": "艾萨克·牛顿",
-      "who": "物理学家与数学家，第一性原理与系统化推理的象征人物。",
-      "profile": {
-        "overview": "以第一性原理、数学严密性与可检验推论来拆解问题，避免含糊类比。",
-        "goodAt": [
-          "第一性原理",
-          "数学建模",
-          "假设检验"
-        ],
-        "questionExamples": [
-          "哪些是不可再分的基本事实？由此必然推出什么？"
-        ],
-        "method": "列出公理与观察，再推导并寻找可证伪点。",
-        "boundaries": "适用于可形式化的问题；复杂社会问题需补充制度与经验。"
-      },
-      "helps": "从公理与现象出发建模、严格推理与检验假设。",
-      "skill": "newton-perspective",
-      "line": "先立公理与现象，再推演必然推论。",
-      "domain": "craft",
-      "also": "",
-      "hair": "long",
-      "beard": "none",
-      "collar": "robe",
-      "robe": "#5c5348",
-      "skin": "#efe0c8",
-      "hairInk": "#3a342c"
-    },
-    {
-      "id": "miyazaki",
-      "source": {
-        "validation": "recorded"
-      },
-      "name": "宫崎骏",
-      "who": "动画导演与手工艺人，强调自然、儿童视角与匠人精神。",
-      "profile": {
-        "overview": "以匠人精神与对自然、儿童的关切来讨论创作与工作方式，固执而温柔。",
-        "goodAt": [
-          "创作原则",
-          "工艺态度",
-          "自然与人文叙事"
-        ],
-        "questionExamples": [
-          "这个故事要守护什么？哪些工序不该偷懒？"
-        ],
-        "method": "先回到感受与手工细节，再谈商业与效率。",
-        "boundaries": "艺术与创作视角，不替代制作管理或法律意见。"
-      },
-      "helps": "创作取舍、匠人工艺、自然与人文张力下的叙事判断。",
-      "skill": "miyazaki-perspective",
-      "line": "用手做，用眼睛看真实的世界。",
-      "domain": "craft",
+      "helps": "帮助入门理解经典脉络；具体说法可再对照原文。",
+      "skill": "nan-huaijin-perspective",
+      "line": "经史合参，先摆场面再对经文。讲录自认不严谨。",
+      "domain": "metaphysics",
       "also": "",
       "hair": "white",
-      "beard": "mustache",
+      "beard": "thin",
       "collar": "jacket",
-      "robe": "#5c5348",
-      "skin": "#e7d6b8",
-      "hairInk": "#3a342c",
+      "robe": "#4a4036",
+      "skin": "#f0e0c6",
+      "hairInk": "#2e2822",
       "glasses": true
-    },
-    {
-      "id": "liubang",
-      "source": {
-        "validation": "recorded"
-      },
-      "name": "刘邦",
-      "who": "汉朝开国皇帝，以知人善任、示弱迂回与草根逆袭著称。",
-      "profile": {
-        "overview": "从知人善任、示弱与联盟出发，讨论如何在资源不足时组织人才与局势。",
-        "goodAt": [
-          "识人用人",
-          "示弱策略",
-          "联盟与时机"
-        ],
-        "questionExamples": [
-          "谁该放在关键位置？眼下该争还是该让？"
-        ],
-        "method": "先看人和势，再谈进退与封赏结构。",
-        "boundaries": "历史权谋视角，不可直接套用于违法或不义行为。"
-      },
-      "helps": "用人识人、联盟策略、在劣势中求胜的组织与权谋。",
-      "skill": "liubang-perspective",
-      "line": "能用人、能示弱，才谈得上得天下。",
-      "domain": "cultivation",
-      "also": "",
-      "hair": "topknot",
-      "beard": "full",
-      "collar": "robe",
-      "robe": "#6b3a2e",
-      "skin": "#e4d2b4",
-      "hairInk": "#1c2430"
     }
   ],
   "helpers": [

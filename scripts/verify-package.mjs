@@ -16,8 +16,10 @@ try {
 		'NOTICE', 'README.md', 'index.js', 'client.js', 'cordis.patch.yml', 'lib/topics-migration.js',
 		'lib/onboarding-matcher.js', 'lib/settings.js',
 		'docs/INSTALL.md', 'docs/CONFIGURATION.md', 'docs/CONTENT-POLICY.md', 'PRIVACY.md', 'SECURITY.md',
+		'skills/wisdom-hall/SKILL.md',
 		'skills/huashu-nuwa/LICENSE', 'skills/huashu-nuwa/SKILL.md', 'skills/huashu-nuwa/references/skill-template.md',
-		...roster.people.flatMap((person) => [`skills/${person.skill}/SKILL.md`, `skills/${person.skill}/FIDELITY.md`, `assets/avatars/${person.id}.jpg`, `assets/avatar-thumbnails/${person.id}.jpg`]),
+		...roster.domains.flatMap((domain) => [`assets/doors/${domain.id}.webp`, `assets/doors-light/${domain.id}.webp`]),
+		...roster.people.flatMap((person) => [`skills/wisdom-hall/masters/${person.skill}/SKILL.md`, `skills/wisdom-hall/masters/${person.skill}/FIDELITY.md`, `assets/avatars/${person.id}.jpg`, `assets/avatar-thumbnails/${person.id}.jpg`]),
 	]
 	const problems = required.filter((name) => !names.has(name)).map((name) => '缺少 ' + name)
 	for (const doc of ['README.md', 'docs/INSTALL.md', 'docs/CONFIGURATION.md', 'docs/CONTENT-POLICY.md', 'PRIVACY.md', 'SECURITY.md']) {
@@ -33,7 +35,7 @@ try {
 			problems.push('不应打包 ' + name)
 		}
 	}
-	if (pkg.size > 16 * 1024 * 1024) problems.push('压缩包超出 16 MiB 预算。')
+	if (pkg.size > 20 * 1024 * 1024) problems.push('压缩包超出 20 MiB 预算。')
 	if (problems.length) throw new Error(problems.join('\n'))
 	console.log(`发布包检查通过：${pkg.entryCount} 个文件，${(pkg.size / (1024 * 1024)).toFixed(2)} MiB。`)
 } finally {

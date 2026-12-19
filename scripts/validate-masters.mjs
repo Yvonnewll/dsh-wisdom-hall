@@ -56,7 +56,7 @@ for (const directory of custom ? [custom, inactiveMastersDir(custom)] : []) {
 	}
 }
 const people = [
-	...bundled.map((person) => ({ person, bundled: true, skill: path.join(root, 'skills', person.skill, 'SKILL.md'), avatar: path.join(root, 'assets', 'avatars', person.id + '.jpg') })),
+	...bundled.map((person) => ({ person, bundled: true, skill: path.join(root, 'skills', 'wisdom-hall', 'masters', person.skill, 'SKILL.md'), avatar: path.join(root, 'assets', 'avatars', person.id + '.jpg') })),
 	...customEntries,
 ]
 const targets = people.filter(({ person }) => !selected || person.id === selected)

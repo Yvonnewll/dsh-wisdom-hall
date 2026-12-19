@@ -360,7 +360,9 @@ test('新建单人和多师会话均带入系统回复风格，保留 Skill 调�
 	await client.invoke('startCouncilSession', [first, second], {}, { topic: '共享议题' }, () => {}, (error) => { if (error) errors.push(error) })
 	assert.deepEqual(errors, [])
 	assert.equal(prompts.length, 2)
-	for (const prompt of prompts) { assert.match(prompt, /^\/jung-perspective/); assert.match(prompt, /详细讲解-深入分析/) }
+	assert.match(prompts[0], /^\/wisdom-hall jung-perspective\b/)
+	assert.match(prompts[1], /^\/wisdom-hall jung-perspective adler-perspective\b/)
+	for (const prompt of prompts) { assert.match(prompt, /详细讲解-深入分析/) }
 	const restored = client.invoke('conversationMessages', { messages: [{ role: 'user', isOpening: true, text: prompts[1] }] }, { sessionId: 'new-session' })
 	assert.equal(restored[0].text, '共享议题')
 })
@@ -498,7 +500,7 @@ test('离开插件再打开恢复所在页，模块重载后仍恢复原会话',
 	const options = { effects: true, sessionStorage, fetch: async () => ({ ok: true, json: async () => ({ ok: true, domains: [{ id: 'thinking', name: '思考' }], people: [] }) }) }
 	const client = loadClient(options)
 	let tree = client.render('App')
-	matches(tree, (n) => n.type === 'button' && n.children[0] === '历史对话')[0].props.onClick()
+	matches(tree, (n) => n.type === 'button' && JSON.stringify(n.children).includes('历史对话'))[0].props.onClick()
 	tree = client.render('App')
 	await client.flushEffects()
 	client.unmount()
@@ -774,19 +776,26 @@ test('首页历史对话按钮只显示名称，顶栏外露系统设置与新�
 	const client = loadClient()
 	const render = () => client.render('App')
 	const find = (check) => matches(render(), check)[0]
+	const buttonText = (node) => {
+		if (!node) return ''
+		if (typeof node === 'string') return node
+		return (node.children || []).map(buttonText).join('')
+	}
 	const actions = find((node) => node.props?.className === 'dsh-wh-actions')
-	assert.deepEqual(actions.children.filter(Boolean).map((node) => node.children[0]), ['历史对话', '多师议事'])
+	assert.deepEqual(actions.children.filter(Boolean).map(buttonText), ['历史对话', '多师议事'])
+	assert.ok(actions.children.filter(Boolean).every((node) => matches(node, (n) => n.type === 'svg').length === 1))
 	const chrome = find((node) => node.props?.className === 'dsh-wh-chrome')
 	assert.ok(chrome)
 	assert.ok(matches(chrome, (node) => node.props?.className?.includes('dsh-wh-guide-btn')).length === 1)
 	const settingsBtn = matches(chrome, (node) => node.props?.className?.includes('dsh-wh-settings-btn'))[0]
 	assert.ok(settingsBtn)
+	assert.ok(!settingsBtn.props.className.includes('is-accent-outline'))
 	settingsBtn.props.onClick()
 	const modal = find((node) => node.props?.title === '系统设置' && node.props.onClose)
 	assert.ok(modal)
 	modal.props.onClose()
 	assert.equal(find((node) => node.props?.title === '系统设置' && node.props.onClose), undefined)
-	find((node) => node.type === 'button' && node.children[0] === '历史对话').props.onClick()
+	find((node) => node.type === 'button' && buttonText(node) === '历史对话').props.onClick()
 	assert.ok(find((node) => node.props?.['aria-label'] === '返回上一页'))
 	find((node) => node.props?.className === 'dsh-wh-nav-home').props.onClick()
 	assert.equal(find((node) => node.props?.['aria-label'] === '全局导航'), undefined)

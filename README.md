@@ -2,7 +2,7 @@
 
 智囊团是 DeepSeek Harness 的人物视角插件。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
 
-当前版本：`0.2.0`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+当前版本：`0.4.0`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
 
 ## 快速开始
 
@@ -29,7 +29,7 @@
 
 运行 `npm run build:release`，先自动执行 `npm run verify`，再在 `dist/v<版本号>/` 生成安装包 `.tgz`、精简源码 ZIP、文件清单和 SHA-256 校验文件。GitHub 直接安装使用已完成的 JavaScript 和资源，不需要安装时执行构建脚本。安装包适合放在 GitHub Releases 供同事安装；源码 ZIP 可解压后作为 GitHub 仓库内容维护。
 
-两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 35 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。正式版本通过 GitHub Actions 推送 `v*` 标签自动校验、发布至 npm（`dsh-wisdom-hall`）并生成 GitHub Release。核心代码与原创内容的许可全文见 [LICENSE](LICENSE)，第三方来源与例外见 [NOTICE](NOTICE)。
+两种包都排除个人历史对话、笔记、记忆卡、本地设置、领域调整、用户导入的私人 Skill、开发截图和研究底稿。包中包含 42 位内置大师和女娲；你在本机新导入的大师不会自动分发。安装包需要 Harness，不是独立桌面应用。正式版本通过 GitHub Actions 推送 `v*` 标签自动校验、发布至 npm（`dsh-wisdom-hall`）并生成 GitHub Release。核心代码与原创内容的许可全文见 [LICENSE](LICENSE)，第三方来源与例外见 [NOTICE](NOTICE)。
 
 ## 许可证
 

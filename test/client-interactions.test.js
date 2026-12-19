@@ -415,16 +415,34 @@ test('新建单人和多师会话均带入系统回复风格，保留 Skill 调�
 	client.invoke('setHost', { sessions: { create: async () => 'new-session', binding: () => ({ session: { prompt: async (content) => { prompts.push(content[0].text); return { ok: true } } } }) } })
 	const first = { id: 'jung', name: '荣格', skill: 'jung-perspective' }
 	const second = { id: 'adler', name: '阿德勒', skill: 'adler-perspective' }
+	const overview = {
+		skillsDir: '/Users/demo/.dsh/profiles/desktop/node_modules/dsh-wisdom-hall/skills',
+		customSkillsDir: '/Users/demo/.dsh/dsh-wisdom-hall/skills',
+	}
 	const errors = []
-	await client.invoke('startMasterSession', first, {}, { topic: '我的议题' }, () => {}, (error) => { if (error) errors.push(error) })
-	await client.invoke('startCouncilSession', [first, second], {}, { topic: '共享议题' }, () => {}, (error) => { if (error) errors.push(error) })
+	await client.invoke('startMasterSession', first, overview, { topic: '我的议题' }, () => {}, (error) => { if (error) errors.push(error) })
+	await client.invoke('startCouncilSession', [first, second], overview, { topic: '共享议题' }, () => {}, (error) => { if (error) errors.push(error) })
 	assert.deepEqual(errors, [])
 	assert.equal(prompts.length, 2)
 	assert.match(prompts[0], /^\/wisdom-hall jung-perspective\b/)
 	assert.match(prompts[1], /^\/wisdom-hall jung-perspective adler-perspective\b/)
+	assert.match(prompts[0], /\/Users\/demo\/\.dsh\/profiles\/desktop\/node_modules\/dsh-wisdom-hall\/skills\/wisdom-hall\/masters\/jung-perspective\/SKILL\.md/)
+	assert.match(prompts[1], /\/Users\/demo\/\.dsh\/profiles\/desktop\/node_modules\/dsh-wisdom-hall\/skills\/wisdom-hall\/masters\/adler-perspective\/SKILL\.md/)
+	for (const prompt of prompts) assert.match(prompt, /不要调用 plugin_manager/)
 	for (const prompt of prompts) { assert.match(prompt, /深入分析/) }
 	const restored = client.invoke('conversationMessages', { messages: [{ role: 'user', isOpening: true, text: prompts[1] }] }, { sessionId: 'new-session' })
 	assert.equal(restored[0].text, '共享议题')
+})
+
+test('自定义大师开场提示提供本机自定义 Skill 绝对路径', async () => {
+	const prompts = []
+	const client = loadClient({ fetch: async (route) => ({ ok: true, json: async () => route.endsWith('/settings') ? { replyStyle: 'balanced' } : { ok: true } }) })
+	client.invoke('setHost', { sessions: { create: async () => 'custom-session', binding: () => ({ session: { prompt: async (content) => { prompts.push(content[0].text); return { ok: true } } } }) } })
+	const custom = { id: 'custom-1', name: '自定义大师', skill: 'custom-master-perspective', source: { type: 'imported' } }
+	await client.invoke('startMasterSession', custom, { skillsDir: '/opt/plugin/skills', customSkillsDir: '/Users/demo/.dsh/dsh-wisdom-hall/skills' }, { topic: '' }, () => {}, () => {})
+	assert.equal(prompts.length, 1)
+	assert.match(prompts[0], /\/Users\/demo\/\.dsh\/dsh-wisdom-hall\/skills\/custom-master-perspective\/SKILL\.md/)
+	assert.match(prompts[0], /不要调用 plugin_manager/)
 })
 
 test('本机选择遇到旧服务未知接口时打开文件选择回退，并明确区分两种导入方法', async () => {

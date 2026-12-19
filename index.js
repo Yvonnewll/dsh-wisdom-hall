@@ -257,6 +257,7 @@ async function handleRequest(request, response, env, fence) {
 			sendJson(response, 200, {
 				ok: true,
 				skillsDir: SKILLS_DIR,
+				customSkillsDir: env.config.customSkillsDir,
 				rosterFile: ROSTER_FILE,
 				topicsRoot: env.config.topicsRoot,
 				hallDir: env.config.hallDir,
@@ -864,6 +865,7 @@ async function buildOverview(config, options = {}) {
 		ok: true,
 		version: PLUGIN_VERSION,
 		skillsDir: SKILLS_DIR,
+		customSkillsDir: config.customSkillsDir,
 		replyStyle: config.replyStyle,
 		themeMode: config.themeMode,
 		onboarding,

@@ -13,9 +13,11 @@ description: 智囊团大师视角路由器：按需加载 42 位内置大师与
    - 只要确定了目标大师，**必须先使用读文件工具读取该大师的完整 `SKILL.md` 正文**，再开始第一轮回答。
    - 禁止仅凭下方路由索引或通用记忆直接扮演大师。
 2. **文件定位规则**：
-   - **内置大师**：读取本 Skill 目录下的 `masters/<skill>/SKILL.md`（例如 `masters/munger-perspective/SKILL.md`）。
-   - **用户自定义 / 女娲炼制大师**：读取 `~/.dsh/dsh-wisdom-hall/skills/<skill>/SKILL.md`。
-   - 若用户传入了中文名、简写或 ID（如 `/wisdom-hall 芒格` 或 `/wisdom-hall munger`），先按下方索引映射到对应的 `<skill>` 再读取；若不在内置索引中，检查 `~/.dsh/dsh-wisdom-hall/skills/` 下对应的 `<skill>/SKILL.md`。
+   - 优先直接使用对话消息中给出的 `SKILL.md` **完整路径**读取；智囊团插件通常已在开场消息中提供完整路径。
+   - **内置大师**：位于插件安装目录的 `skills/wisdom-hall/masters/<skill>/SKILL.md`。
+   - **用户自定义 / 女娲炼制大师**：位于 `~/.dsh/dsh-wisdom-hall/skills/<skill>/SKILL.md`。
+   - 若用户传入了中文名、简写或 ID（如 `/wisdom-hall 芒格` 或 `/wisdom-hall munger`），先按下方索引映射到对应的 `<skill>` 再读取。
+   - **禁止用 `plugin_manager`、Shell 或遍历目录寻找 `SKILL.md`**；如果对话未提供完整路径且无法确定文件位置，请直接说明无法读取，并请用户确认插件安装或路径，不要自行搜索插件列表。
 3. **单师对话规则**：
    - 读取目标大师的 `SKILL.md` 后，严格遵循其中的思维操作系统、推理步骤、语气和边界约束。
    - 第一次开口先用一句交代视角来源，再直接给出判断或简短招呼；缺关键事实时最多追问两句。

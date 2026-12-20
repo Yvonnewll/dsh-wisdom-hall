@@ -5,7 +5,7 @@ description: 智囊团大师视角路由器：按需加载 42 位内置大师与
 
 # 智囊团 · 大师视角路由（Wisdom Hall）
 
-本 Skill 是智囊团所有大师视角的统一入口。42 位内置大师与用户通过女娲炼制或本地导入的自定义大师均**按需加载**，平时不占用全局上下文。
+本 Skill 是智囊团所有大师视角的统一入口；在 Harness 以及本机其它 Agent 中，人物视角统一通过 `/wisdom-hall` 唤起，不再单独暴露 `*-perspective` 独立 Skill。42 位内置大师与用户通过女娲炼制或本地导入的自定义大师均**按需加载**，平时不占用全局上下文。
 
 ## 强制执行协议（必读，不可跳过）
 
@@ -14,9 +14,9 @@ description: 智囊团大师视角路由器：按需加载 42 位内置大师与
    - 禁止仅凭下方路由索引或通用记忆直接扮演大师。
 2. **文件定位规则**：
    - 优先直接使用对话消息中给出的 `SKILL.md` **完整路径**读取；智囊团插件通常已在开场消息中提供完整路径。
-   - **内置大师**：位于插件安装目录的 `skills/wisdom-hall/masters/<skill>/SKILL.md`。
+   - **内置大师**：位于与本 `SKILL.md` 同目录的 `masters/<skill>/SKILL.md`（即 `<本 SKILL.md 所在目录>/masters/<skill>/SKILL.md`）。如果本 Skill 通过软链接被 Agent 加载，按读取到的 `SKILL.md` 的真实所在目录解析即可。
    - **用户自定义 / 女娲炼制大师**：位于 `~/.dsh/dsh-wisdom-hall/skills/<skill>/SKILL.md`。
-   - 若用户传入了中文名、简写或 ID（如 `/wisdom-hall 芒格` 或 `/wisdom-hall munger`），先按下方索引映射到对应的 `<skill>` 再读取。
+   - 若用户传入了中文名、简写或 ID（如 `/wisdom-hall 芒格` 或 `/wisdom-hall munger`），先按下方索引映射到对应的 `<skill>` 再读取；若不在内置索引中，在 `~/.dsh/dsh-wisdom-hall/skills/` 下按目录名、`SKILL.md` 的 `name`/`description` 或 `manifest.json` 匹配用户提到的名称。
    - **禁止用 `plugin_manager`、Shell 或遍历目录寻找 `SKILL.md`**；如果对话未提供完整路径且无法确定文件位置，请直接说明无法读取，并请用户确认插件安装或路径，不要自行搜索插件列表。
 3. **单师对话规则**：
    - 读取目标大师的 `SKILL.md` 后，严格遵循其中的思维操作系统、推理步骤、语气和边界约束。

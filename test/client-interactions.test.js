@@ -41,7 +41,7 @@ function loadClient({ pick, fetch, effects = false, sessionStorage, localStorage
 		__DSH_DIRECTORY_PICKER__: pick && { pick },
 		__ModuleLoader__: { load: ({ factory }) => { client = factory(() => react) } },
 	}
-	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, FeedbackPanel, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, HallIcon, ThemeToggle, AppearancePicker, OnboardingWizard, shouldAutoOpen, readThemeMode, resolveTheme, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
+	runInNewContext(source.replace("return { name: 'dsh-wisdom-hall'", "return { AddMaster, App, Doors, FeedbackPanel, CouncilHall, MasterDesk, MasterProfile, TranscriptViewer, DeleteConversationButton, NuwaDoor, Roster, StorageSettings, SystemSettings, EmbeddedChat, HallIcon, ThemeToggle, AppearancePicker, OnboardingWizard, shouldAutoOpen, readThemeMode, resolveTheme, nuwaRule, styledPrompt, startMasterSession, startCouncilSession, generationSnapshot, conversationMessages, conversationDraft, rememberPage, sendConversationMessage, setHost: function(ctx) { hostCtx = ctx; }, name: 'dsh-wisdom-hall'"), {
 		window, fetch, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 2, clearInterval() {},
 	})
 	return {
@@ -964,6 +964,24 @@ test('HallIcon 去除硬编码浅金色，激活态使用语义变量并兼容�
 	assert.doesNotMatch(JSON.stringify(activeSvg), /#e4d2a8/i)
 	assert.match(JSON.stringify(activeSvg), /var\(--dsh-accent, currentColor\)/)
 	assert.match(JSON.stringify(idleSvg), /currentColor/)
+})
+
+test('领域门牌按卡片数量自适应排布，不再固定四列', () => {
+	const client = loadClient()
+	const domains = ['psyche', 'cultivation', 'management', 'wealth', 'craft', 'parenting', 'metaphysics']
+		.map((id) => ({ id, name: id, seal: '心', line: '说明', tint: '#b096c8' }))
+	const tree = client.render('Doors', { domains, people: [], resolvedTheme: 'dark' })
+	const strip = matches(tree, (node) => node.props?.className === 'dsh-wh-doors')[0]
+	assert.equal(strip.props.style['--wh-door-cols'], 5)
+	const doors = strip.children.flat(2).filter(Boolean)
+	assert.equal(doors.length, 8)
+	for (const door of doors) assert.equal(door.props.width, 'calc((100% - 56px) / 5)')
+	const small = loadClient().render('Doors', { domains: domains.slice(0, 2), people: [], resolvedTheme: 'dark' })
+	const smallStrip = matches(small, (node) => node.props?.className === 'dsh-wh-doors')[0]
+	assert.equal(smallStrip.props.style['--wh-door-cols'], 3)
+	const smallDoors = smallStrip.children.flat(2).filter(Boolean)
+	assert.equal(smallDoors.length, 3)
+	for (const door of smallDoors) assert.equal(door.props.width, 'calc((100% - 28px) / 3)')
 })
 
 test('两档主题默认深色；旧 system / 非法 localStorage 静默归一为 dark 并持久化', async () => {

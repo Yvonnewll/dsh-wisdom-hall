@@ -1,6 +1,6 @@
 # 安装、升级和卸载
 
-安装形态是 Harness profile 加载的本地 DSH bundle。CLI 命令已按本机 DSH `0.2.2-rc.1` 的帮助核对。需要支持 Web 面板和会话服务的 Harness profile，桌面版通常用 `desktop`。源码的构建与验证需要 Node.js 22.15 或以上。女娲提炼时使用的 Python 或 Bash 脚本取决于所选调研步骤，导入现成 Skill 无需这些工具。
+安装形态是 Harness profile 加载的本地 DSH bundle。智囊团 0.5.0 要求 DSH ≥ 0.2.2-rc.1。需要支持 Web 面板和会话服务的 Harness profile，桌面版通常用 `desktop`。插件声明 Node.js ≥ 22.15.0。使用 CLI 还需满足宿主自身的 Node.js 要求，例如 DSH 0.3.0-rc.4 要求 `^24.22.3 || >=26.13.1`。女娲提炼时使用的 Python 或 Bash 脚本取决于所选调研步骤，导入现成 Skill 无需这些工具。
 
 ## 安装
 
@@ -10,12 +10,12 @@
 dsh-wisdom-hall
 ```
 
-通过 npm 包名安装后，Harness 官方「插件管理」会自动检测后续新版本并提供**一键更新**（含失败自动回滚与国内镜像源回退），无需再删除重装。智囊团首页与「系统设置」也会在有新版本时给出轻量提醒。
+安装后请核对面板显示的版本。2026-12-20 在两个独立的 DSH 0.3.0-rc.4 Web profile 中，直接输入包名解析到 0.3.0，指定 `@0.5.0` 则成功安装并打开 0.5.0 面板。解析结果会随安装源和宿主策略变化。
 
 安装后确认插件已启用，然后重新加载 Harness。桌面版请使用应用内「插件管理」安装，并在安装后重新加载应用；不要直接编辑 `desktop` profile。终端管理非桌面 profile 的同事也可以执行：
 
 ```sh
-dsh plugin --profile web add dsh-wisdom-hall
+dsh plugin --profile web add dsh-wisdom-hall@0.5.0
 ```
 
 ### 备用：从 GitHub 仓库直接安装
@@ -36,7 +36,7 @@ https://github.com/design-10/dsh-wisdom-hall#main
 2. 将包加入目标 profile。以下用终端的 `web` profile 举例，替换实际文件路径；桌面版可在插件管理中选择本地安装包。
 
    ```sh
-   dsh plugin --profile web add "/absolute/path/dsh-wisdom-hall-0.2.0-rc.9.tgz"
+   dsh plugin --profile web add "/absolute/path/dsh-wisdom-hall-0.5.0.tgz"
    ```
 
 3. 检查所用 profile 的 `package.json` 中 `dsh.profile.bundles` 包含一条 `"dsh-wisdom-hall"`，其余 bundle 保持原顺序。profile 的 bundle 清单决定它是否加载。
@@ -46,7 +46,7 @@ https://github.com/design-10/dsh-wisdom-hall#main
 
 ## 桌面版从旧版升级
 
-桌面版从 GitHub 安装时，需要 `0.2.0-rc.4` 或更高版本。低于此版本会在启用时提示 `Cannot find module 'dsh-wisdom-hall/package.json'`，原因是桌面热加载环境无法从 profile 根目录解析 bundle。升级到 rc.4 后重新加载即可。
+历史版本的桌面端从 GitHub 安装时，低于 `0.2.0-rc.4` 可能提示 `Cannot find module 'dsh-wisdom-hall/package.json'`，原因是桌面热加载环境无法从 profile 根目录解析 bundle。安装智囊团 0.5.0 请先将宿主升级到至少 0.2.2-rc.1，再重新加载。
 
 ## 升级与一键更新
 

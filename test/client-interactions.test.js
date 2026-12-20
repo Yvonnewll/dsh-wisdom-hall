@@ -966,22 +966,22 @@ test('HallIcon 去除硬编码浅金色，激活态使用语义变量并兼容�
 	assert.match(JSON.stringify(idleSvg), /currentColor/)
 })
 
-test('领域门牌按卡片数量自适应排布，不再固定四列', () => {
+test('领域门牌按卡片数量与屏幕宽度自适应排布，放大后保持左对齐', () => {
 	const client = loadClient()
 	const domains = ['psyche', 'cultivation', 'management', 'wealth', 'craft', 'parenting', 'metaphysics']
 		.map((id) => ({ id, name: id, seal: '心', line: '说明', tint: '#b096c8' }))
 	const tree = client.render('Doors', { domains, people: [], resolvedTheme: 'dark' })
 	const strip = matches(tree, (node) => node.props?.className === 'dsh-wh-doors')[0]
-	assert.equal(strip.props.style['--wh-door-cols'], 5)
+	assert.equal(strip.props.style['--wh-door-cols'], 4)
 	const doors = strip.children.flat(2).filter(Boolean)
 	assert.equal(doors.length, 8)
-	for (const door of doors) assert.equal(door.props.width, 'calc((100% - 56px) / 5)')
+	for (const door of doors) assert.equal(door.props.width, 'calc((100% - 48px) / 4)')
 	const small = loadClient().render('Doors', { domains: domains.slice(0, 2), people: [], resolvedTheme: 'dark' })
 	const smallStrip = matches(small, (node) => node.props?.className === 'dsh-wh-doors')[0]
 	assert.equal(smallStrip.props.style['--wh-door-cols'], 3)
 	const smallDoors = smallStrip.children.flat(2).filter(Boolean)
 	assert.equal(smallDoors.length, 3)
-	for (const door of smallDoors) assert.equal(door.props.width, 'calc((100% - 28px) / 3)')
+	for (const door of smallDoors) assert.equal(door.props.width, 'calc((100% - 32px) / 3)')
 })
 
 test('两档主题默认深色；旧 system / 非法 localStorage 静默归一为 dark 并持久化', async () => {

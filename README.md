@@ -1,16 +1,28 @@
 # 智囊团
 
-智囊团是 DeepSeek Harness 的人物视角插件。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
+智囊团是 DeepSeek Harness 的人物视角插件。[内置名册](roster.json)有 42 位人物，分属心理、认知、管理、财富、创新、育儿、玄思 7 个领域。另有女娲，可导入或提炼新的 Skill。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
 
-当前版本：`0.5.0`。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+[正式版 v0.5.0](https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.5.0) 需要 DSH ≥ 0.2.2-rc.1。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+
+## 界面预览
+
+以下截图展示在 DSH Web 中运行的智囊团 `main` 分支。首页放大门牌、靠左排列的调整尚未包含在 npm 0.5.0 中。
+
+![七个领域与女娲炼师入口](https://raw.githubusercontent.com/design-10/dsh-wisdom-hall/main/docs/screenshots/hall.png)
+
+| 多师议事 · 选择牛顿和费曼 | 女娲炼师 · 导入已有 Skill |
+| --- | --- |
+| ![选择议事成员](https://raw.githubusercontent.com/design-10/dsh-wisdom-hall/main/docs/screenshots/council.png) | ![导入本地 Skill](https://raw.githubusercontent.com/design-10/dsh-wisdom-hall/main/docs/screenshots/nuwa.png) |
 
 ## 快速开始
 
-1. 打开 Harness 的「插件管理 → 添加插件」，直接输入 npm 包名安装（**推荐，支持后续在插件管理中一键更新**，且自动回退国内镜像），然后重新加载 Harness：
+1. 打开 Harness 的「插件管理 → 添加插件」，输入 npm 包名，启用并重新加载 Harness。请核对实际安装版本。
 
    ```text
    dsh-wisdom-hall
    ```
+
+   包名可能解析到旧版。要安装 0.5.0，Web 用户可运行 `dsh plugin --profile web add dsh-wisdom-hall@0.5.0`。
 
    如需直接从 GitHub 仓库安装（备用方式，不支持原生一键更新），也可粘贴 `https://github.com/design-10/dsh-wisdom-hall#main`。详细步骤、老用户从 GitHub 切换到 npm 以及本地安装包方式见 [安装指南](docs/INSTALL.md)。
 
@@ -55,4 +67,6 @@
 - [人物来源、验证和下架](docs/CONTENT-POLICY.md)
 - [变更记录](CHANGELOG.md) · [内容来源说明](NOTICE)
 
-当前是用于本地安装验证的发布候选。对外分发时请保留 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+打开面板时会自动检查版本，可访问 npm、npmmirror 和 GitHub。安装更新需要主动操作。对话由 Harness 发往所选模型或代理，女娲经确认可联网调研。详见[联网说明](PRIVACY.md#联网与更新)。
+
+分发时请保留 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和各 Skill 的许可文件。[头像来源记录](docs/AVATAR-SOURCES.md)尚未逐项核实参照图的授权范围。

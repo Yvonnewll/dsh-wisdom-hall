@@ -4,13 +4,13 @@ import { checkForUpdate, compareSemver, isPlaceholderVersion } from '../lib/upda
 
 const NPM_URL = 'https://registry.npmjs.org/dsh-wisdom-hall/latest'
 const MIRROR_URL = 'https://registry.npmmirror.com/dsh-wisdom-hall/latest'
-const GITHUB_URL = 'https://github.com/design-10/dsh-wisdom-hall/releases/latest'
+const GITHUB_URL = 'https://github.com/Yvonnewll/dsh-wisdom-hall/releases/latest'
 
 const npmJson = (version) => ({ ok: true, json: async () => ({ version }) })
 const githubRedirect = (tag) => ({
 	ok: false,
 	status: 302,
-	headers: { get: (name) => (name.toLowerCase() === 'location' ? `https://github.com/design-10/dsh-wisdom-hall/releases/tag/${tag}` : null) },
+	headers: { get: (name) => (name.toLowerCase() === 'location' ? `https://github.com/Yvonnewll/dsh-wisdom-hall/releases/tag/${tag}` : null) },
 })
 
 test('compareSemver 正确比较正式版与预发布版本号', () => {
@@ -46,7 +46,7 @@ test('checkForUpdate 不被 npmmirror 的 0.0.0-stage 占位版本误导，采�
 	assert.equal(result.latestVersion, '0.4.0')
 	assert.equal(result.source, 'npm')
 	assert.equal(result.offline, false)
-	assert.equal(result.releaseUrl, 'https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.4.0')
+	assert.equal(result.releaseUrl, 'https://github.com/Yvonnewll/dsh-wisdom-hall/releases/tag/v0.4.0')
 })
 
 test('checkForUpdate 汇总所有源并取最高版本', async () => {

@@ -23,7 +23,7 @@ dsh plugin --profile web add dsh-wisdom-hall@0.5.0
 如果希望直接追踪仓库源码分支（不提供 Harness 原生一键更新），可在插件管理中粘贴：
 
 ```text
-https://github.com/design-10/dsh-wisdom-hall#main
+https://github.com/Yvonnewll/dsh-wisdom-hall#main
 ```
 
 保留完整地址。`main` 是更新分支；插件就位于仓库根目录，因此不要追加 `path:` 参数。仓库是公开仓库，不需要登录 GitHub 或配置 Git 凭据。不要把访问令牌写进安装地址或分享给同事。

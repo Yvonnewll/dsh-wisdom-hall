@@ -183,7 +183,7 @@ test('系统设置支持手动检查更新并展示新版本升级指引，首�
 	const client = loadClient({ effects: true, fetch: async (route) => {
 		routes.push(route)
 		if (route.includes('/update-check')) {
-			return { ok: true, json: async () => ({ ok: true, currentVersion: '0.2.0', latestVersion: '0.2.1', hasUpdate: true, releaseUrl: 'https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.2.1', offline: false, canAutoUpdate: true, manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }] }) }
+			return { ok: true, json: async () => ({ ok: true, currentVersion: '0.2.0', latestVersion: '0.2.1', hasUpdate: true, releaseUrl: 'https://github.com/Yvonnewll/dsh-wisdom-hall/releases/tag/v0.2.1', offline: false, canAutoUpdate: true, manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }] }) }
 		}
 		if (route.includes('/overview')) {
 			return { ok: true, json: async () => ({ ok: true, domains: [{ id: 'psyche', name: '心智' }], people: [] }) }
@@ -202,7 +202,7 @@ test('系统设置支持手动检查更新并展示新版本升级指引，首�
 	const settingsClient = loadClient({ effects: true, fetch: async (route) => {
 		routes.push(route)
 		if (route.includes('/update-check?force=1')) {
-			return { ok: true, json: async () => ({ ok: true, currentVersion: '0.2.0', latestVersion: '0.2.1', hasUpdate: true, releaseUrl: 'https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.2.1', offline: false, canAutoUpdate: true, manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }] }) }
+			return { ok: true, json: async () => ({ ok: true, currentVersion: '0.2.0', latestVersion: '0.2.1', hasUpdate: true, releaseUrl: 'https://github.com/Yvonnewll/dsh-wisdom-hall/releases/tag/v0.2.1', offline: false, canAutoUpdate: true, manualCommands: [{ label: '手动', command: 'dsh plugin --profile web update dsh-wisdom-hall@0.2.1' }] }) }
 		}
 		return { ok: true, json: async () => ({ ok: true, replyStyle: 'balanced', version: '0.2.0' }) }
 	} })
@@ -381,13 +381,13 @@ test('一键更新：宿主不允许时展示插件管理更新与重装引导',
 	assert.match(text, /卸载/)
 	assert.match(text, /添加插件/)
 	assert.match(text, /无需命令行/)
-	assert.match(text, /github\.com\/design-10\/dsh-wisdom-hall#main/)
+	assert.match(text, /github\.com\/Yvonnewll\/dsh-wisdom-hall#main/)
 	assert.match(text, /\.dsh\/dsh-wisdom-hall/)
 	assert.doesNotMatch(text, /可在此一键更新/)
 	const copies = matches(tree, (n) => n.type === 'button' && n.children?.[0] === '一键复制')
 	const commands = copies.map((n) => n.props['data-command'])
 	assert.ok(commands.includes('dsh-wisdom-hall'))
-	assert.ok(commands.includes('https://github.com/design-10/dsh-wisdom-hall#main'))
+	assert.ok(commands.includes('https://github.com/Yvonnewll/dsh-wisdom-hall#main'))
 	assert.doesNotMatch(text, /dsh plugin --profile/)
 	client.unmount()
 })

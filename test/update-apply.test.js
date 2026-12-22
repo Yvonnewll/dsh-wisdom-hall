@@ -30,8 +30,8 @@ test('assertSafeUpdateRequest 只接受固定包名与合法 semver', () => {
 test('classifyInstallKind 区分 npm / git / local', () => {
 	assert.equal(classifyInstallKind('^0.2.0'), 'npm')
 	assert.equal(classifyInstallKind('0.2.1'), 'npm')
-	assert.equal(classifyInstallKind('github:design-10/dsh-wisdom-hall'), 'git')
-	assert.equal(classifyInstallKind('https://github.com/design-10/dsh-wisdom-hall#main'), 'git')
+	assert.equal(classifyInstallKind('github:Yvonnewll/dsh-wisdom-hall'), 'git')
+	assert.equal(classifyInstallKind('https://github.com/Yvonnewll/dsh-wisdom-hall#main'), 'git')
 	assert.equal(classifyInstallKind('link:../dsh-wisdom-hall'), 'local')
 	assert.equal(classifyInstallKind('file:/tmp/pkg.tgz'), 'local')
 })
@@ -179,7 +179,7 @@ test('readInstallContext 读取隔离 profile，不触碰真实安装', async ()
 	const pluginRoot = path.join(profileDir, 'node_modules', FIXED_PACKAGE_NAME)
 	await mkdir(pluginRoot, { recursive: true })
 	await writeFile(path.join(profileDir, 'package.json'), JSON.stringify({
-		dependencies: { [FIXED_PACKAGE_NAME]: 'github:design-10/dsh-wisdom-hall' },
+		dependencies: { [FIXED_PACKAGE_NAME]: 'github:Yvonnewll/dsh-wisdom-hall' },
 	}), 'utf8')
 	const ctx = await readInstallContext({ pluginRoot, homeDir: home })
 	assert.equal(ctx.profile, profile)

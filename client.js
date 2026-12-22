@@ -2376,7 +2376,7 @@ window.__ModuleLoader__.load({
 		var MARKET_UPDATES = '/dsh-market/api/v1/updates';
 		var MARKET_OPERATIONS = '/dsh-market/api/v1/operations';
 		var UPDATE_PACKAGE = 'dsh-wisdom-hall';
-		var GITHUB_INSTALL_URL = 'https://github.com/design-10/dsh-wisdom-hall#main';
+		var GITHUB_INSTALL_URL = 'https://github.com/Yvonnewll/dsh-wisdom-hall#main';
 
 		function copyText(value) {
 			var text = String(value || '');
@@ -2921,7 +2921,7 @@ window.__ModuleLoader__.load({
 					h('img', { src: FEEDBACK_QR_SRC, alt: '智囊团使用反馈微信群二维码', width: 248, height: 248 })),
 				h('p', { className: 'dsh-wh-feedback-note' }, '遇到问题、想要的新人物或新功能，都可以直接在群里说。'),
 				h('p', { className: 'dsh-wh-feedback-note is-muted' }, '微信群二维码 7 天内有效；失效时可在 ',
-					h('a', { className: 'dsh-wh-link', href: 'https://github.com/design-10/dsh-wisdom-hall/issues', target: '_blank', rel: 'noreferrer' }, 'GitHub Issues'),
+					h('a', { className: 'dsh-wh-link', href: 'https://github.com/Yvonnewll/dsh-wisdom-hall/issues', target: '_blank', rel: 'noreferrer' }, 'GitHub Issues'),
 					' 留言。'));
 		}
 

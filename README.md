@@ -2,17 +2,17 @@
 
 智囊团是 DeepSeek Harness 的人物视角插件。[内置名册](roster.json)有 42 位人物，分属心理、认知、管理、财富、创新、育儿、玄思 7 个领域。另有女娲，可导入或提炼新的 Skill。选择一位大师对话，或邀请 2–4 位大师讨论同一个问题。回复由模型模拟人物视角。
 
-[正式版 v0.5.0](https://github.com/design-10/dsh-wisdom-hall/releases/tag/v0.5.0) 需要 DSH ≥ 0.2.2-rc.1。新用户可以先看 [一页式介绍](https://design-10.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
+[正式版 v0.5.0](https://github.com/Yvonnewll/dsh-wisdom-hall/releases/tag/v0.5.0) 需要 DSH ≥ 0.2.2-rc.1。新用户可以先看 [一页式介绍](https://yvonnewll.github.io/dsh-wisdom-hall/DSH-WisdomHall.html)（在线版；源码在 [docs/DSH-WisdomHall.html](docs/DSH-WisdomHall.html)，也可离线打开）。
 
 ## 界面预览
 
 以下截图展示在 DSH Web 中运行的智囊团 `main` 分支。首页放大门牌、靠左排列的调整尚未包含在 npm 0.5.0 中。
 
-![七个领域与女娲炼师入口](https://raw.githubusercontent.com/design-10/dsh-wisdom-hall/main/docs/screenshots/hall.png)
+![七个领域与女娲炼师入口](https://raw.githubusercontent.com/Yvonnewll/dsh-wisdom-hall/main/docs/screenshots/hall.png)
 
 | 多师议事 · 选择牛顿和费曼 | 女娲炼师 · 导入已有 Skill |
 | --- | --- |
-| ![选择议事成员](https://raw.githubusercontent.com/design-10/dsh-wisdom-hall/main/docs/screenshots/council.png) | ![导入本地 Skill](https://raw.githubusercontent.com/design-10/dsh-wisdom-hall/main/docs/screenshots/nuwa.png) |
+| ![选择议事成员](https://raw.githubusercontent.com/Yvonnewll/dsh-wisdom-hall/main/docs/screenshots/council.png) | ![导入本地 Skill](https://raw.githubusercontent.com/Yvonnewll/dsh-wisdom-hall/main/docs/screenshots/nuwa.png) |
 
 ## 快速开始
 
@@ -24,7 +24,7 @@
 
    包名可能解析到旧版。要安装 0.5.0，Web 用户可运行 `dsh plugin --profile web add dsh-wisdom-hall@0.5.0`。
 
-   如需直接从 GitHub 仓库安装（备用方式，不支持原生一键更新），也可粘贴 `https://github.com/design-10/dsh-wisdom-hall#main`。详细步骤、老用户从 GitHub 切换到 npm 以及本地安装包方式见 [安装指南](docs/INSTALL.md)。
+   如需直接从 GitHub 仓库安装（备用方式，不支持原生一键更新），也可粘贴 `https://github.com/Yvonnewll/dsh-wisdom-hall#main`。详细步骤、老用户从 GitHub 切换到 npm 以及本地安装包方式见 [安装指南](docs/INSTALL.md)。
 
 2. 打开侧栏「智囊团」，选择领域和大师，在介绍下方填写议题，点击「开启新对话」。
 3. 多人讨论可点「多师议事」，按姓名和领域选择成员。
@@ -45,7 +45,7 @@
 
 ## 许可证
 
-除文件或目录中另有说明外，本仓库的核心代码、文档、名册与原创素材采用 MIT 许可证，版权人为 Yvonne（design-10），全文见 [LICENSE](LICENSE)。内置女娲继续适用其原始 MIT 许可证；第三方引用、商标与人物形象权利说明见 [NOTICE](NOTICE)。
+除文件或目录中另有说明外，本仓库的核心代码、文档、名册与原创素材采用 MIT 许可证，作者与版权署名为 CyberLL，全文见 [LICENSE](LICENSE)。内置女娲继续适用其原始 MIT 许可证；第三方引用、商标与人物形象权利说明见 [NOTICE](NOTICE)。
 
 ## 导入已有 Skill
 
@@ -66,6 +66,7 @@
 - [第三方 Skill 与问题反馈](SECURITY.md)
 - [人物来源、验证和下架](docs/CONTENT-POLICY.md)
 - [变更记录](CHANGELOG.md) · [内容来源说明](NOTICE)
+- 作者与维护者：CyberLL
 
 打开面板时会自动检查版本，可访问 npm、npmmirror 和 GitHub。安装更新需要主动操作。对话由 Harness 发往所选模型或代理，女娲经确认可联网调研。详见[联网说明](PRIVACY.md#联网与更新)。
 

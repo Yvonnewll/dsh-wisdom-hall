@@ -14,9 +14,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/design-10/dsh-wisdom-hall.git"
+    "url": "git+https://github.com/Yvonnewll/dsh-wisdom-hall.git"
   },
-  "homepage": "https://github.com/design-10/dsh-wisdom-hall",
+  "homepage": "https://github.com/Yvonnewll/dsh-wisdom-hall",
   "engines": {
     "node": ">=22.15.0",
     "dsh": ">=0.2.2-rc.1"
@@ -90,5 +90,5 @@
     },
     "manifestVersion": 1
   },
-  "author": "Yvonne (design-10)"
+  "author": "CyberLL"
 }

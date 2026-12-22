@@ -16,7 +16,7 @@
 ## 联网与更新
 
 - 打开智囊团面板时，客户端向本机 Harness 请求版本信息。服务端在内存中缓存非离线结果 30 分钟。「系统设置 → 检查更新」会跳过缓存，离线结果不写入缓存。
-- 需要查询时，服务端并行向 `registry.npmjs.org` 和 `registry.npmmirror.com` 发送 HTTPS GET 请求，路径为 `/dsh-wisdom-hall/latest`，并向 `github.com/design-10/dsh-wisdom-hall/releases/latest` 发送 HTTPS HEAD 请求读取跳转目标。请求标识为 `dsh-wisdom-hall-update-check`。服务方可见来源 IP 及请求头。当前版本在本机比较，查询不附带对话、画像、文件路径或模型密钥。
+- 需要查询时，服务端并行向 `registry.npmjs.org` 和 `registry.npmmirror.com` 发送 HTTPS GET 请求，路径为 `/dsh-wisdom-hall/latest`，并向 `github.com/Yvonnewll/dsh-wisdom-hall/releases/latest` 发送 HTTPS HEAD 请求读取跳转目标。请求标识为 `dsh-wisdom-hall-update-check`。服务方可见来源 IP 及请求头。当前版本在本机比较，查询不附带对话、画像、文件路径或模型密钥。
 - 面板没有关闭自动检查的开关。可在网络策略中限制上述域名，这也可能影响其他插件或安装更新。查版本不会安装软件。主动在设置中点击「立即更新」后，插件优先调用市场更新接口，必要时由宿主调用 DSH CLI 下载并安装，实际下载源取决于宿主配置。
 - 反馈二维码随插件提供，显示图片无需访问微信。扫码或打开 GitHub Issues 后，由相应应用连接第三方服务。
 

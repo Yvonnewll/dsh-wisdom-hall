@@ -17,7 +17,9 @@ import { createOnboardingKit } from './lib/onboarding-matcher.js'
 import {
 	applySettingsPatch,
 	defaultOnboarding,
+	normalizeAgentPreset,
 	normalizeOnboarding,
+	normalizeWebSearch,
 	publicSettings,
 	resolveStoredThemeMode,
 	validateSettingsPatch,
@@ -80,6 +82,8 @@ export function apply(ctx, rawConfig) {
 	const settingsReady = loadMetaStore(config.metaStorePath).then(async (meta) => {
 		if (REPLY_STYLES.includes(meta.settings?.replyStyle)) config.replyStyle = meta.settings.replyStyle
 		config.themeMode = resolveStoredThemeMode(meta.settings)
+		config.agentPreset = normalizeAgentPreset(meta.settings?.agentPreset)
+		config.webSearchEnabled = normalizeWebSearch(meta.settings?.webSearchEnabled)
 		config.onboarding = normalizeOnboarding(meta.settings?.onboarding)
 		const saved = validStoredDirectory(meta.settings?.transcriptsDir)
 		if (saved) {
@@ -204,6 +208,8 @@ async function handleRequest(request, response, env, fence) {
 				replyStyle: env.config.replyStyle,
 				transcriptsDir: env.config.transcriptsDir,
 				themeMode: env.config.themeMode,
+				agentPreset: env.config.agentPreset,
+				webSearchEnabled: env.config.webSearchEnabled,
 				onboarding: env.config.onboarding,
 			}))
 			return
@@ -431,6 +437,8 @@ async function handleRequest(request, response, env, fence) {
 					await saveMetaStore(env.config.metaStorePath, meta)
 					if (Object.hasOwn(validated.patch, 'replyStyle')) env.config.replyStyle = validated.patch.replyStyle
 					if (Object.hasOwn(validated.patch, 'themeMode')) env.config.themeMode = validated.patch.themeMode
+					if (Object.hasOwn(validated.patch, 'agentPreset')) env.config.agentPreset = validated.patch.agentPreset
+					if (Object.hasOwn(validated.patch, 'webSearchEnabled')) env.config.webSearchEnabled = validated.patch.webSearchEnabled
 					env.config.onboarding = normalizeOnboarding(meta.settings?.onboarding, {
 						availablePeople: people,
 						matchMasters: createOnboardingKit().matchMasters,
@@ -440,6 +448,8 @@ async function handleRequest(request, response, env, fence) {
 						replyStyle: env.config.replyStyle,
 						transcriptsDir: env.config.transcriptsDir,
 						themeMode: env.config.themeMode,
+						agentPreset: env.config.agentPreset,
+						webSearchEnabled: env.config.webSearchEnabled,
 						onboarding: env.config.onboarding,
 					})
 				})
@@ -679,6 +689,7 @@ async function handleRequest(request, response, env, fence) {
 					participantIds: isCouncil ? (body.isCouncil === true ? participantIds : prev.participantIds || []) : [],
 					participantNames: isCouncil ? (body.isCouncil === true ? participantIds.map((id) => byId.get(id).name) : prev.participantNames || []) : [],
 					agentPreset: ['standard', 'aio-codex', 'aio-cursor', 'aio-claude-code'].includes(body.agentPreset) ? body.agentPreset : prev.agentPreset || 'standard',
+					webSearchEnabled: typeof body.webSearchEnabled === 'boolean' ? body.webSearchEnabled : Boolean(prev.webSearchEnabled),
 						updatedAt: new Date().toISOString(),
 					}
 					await saveMetaStore(env.config.metaStorePath, meta)
@@ -877,6 +888,8 @@ async function buildOverview(config, options = {}) {
 		customSkillsDir: config.customSkillsDir,
 		replyStyle: config.replyStyle,
 		themeMode: config.themeMode,
+		agentPreset: config.agentPreset,
+		webSearchEnabled: config.webSearchEnabled,
 		onboarding,
 		rosterFile: ROSTER_FILE,
 		topicsRoot: config.topicsRoot,
@@ -963,6 +976,7 @@ async function getLiveTranscript(config, sessionId) {
 		participantIds: isCouncil && Array.isArray(saved.participantIds) ? saved.participantIds : [],
 		participantNames: isCouncil && Array.isArray(saved.participantNames) ? saved.participantNames : [],
 		agentPreset: saved.agentPreset || found.agentPreset || 'standard',
+		webSearchEnabled: typeof saved.webSearchEnabled === 'boolean' ? saved.webSearchEnabled : false,
 		title: typeof saved.title === 'string' && saved.title.trim() ? saved.title.trim() : found.title,
 		rawTitle: found.rawTitle || '',
 		dshExists: true,
@@ -982,6 +996,7 @@ function summarizeSession(s) {
 		participantIds: s.participantIds || [],
 		participantNames: s.participantNames || [],
 		agentPreset: s.agentPreset || 'standard',
+		webSearchEnabled: Boolean(s.webSearchEnabled),
 		title: s.title,
 		preview: s.preview || '',
 		dshExists: Boolean(s.dshExists),

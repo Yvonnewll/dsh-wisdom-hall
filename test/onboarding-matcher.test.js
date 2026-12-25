@@ -25,26 +25,26 @@ function idsOf(result) {
 	return result.cards.map((card) => card.id)
 }
 
-test('矩阵 42 人 No.1–42 连续唯一，且与 roster people ID 一致', () => {
+test('矩阵 52 人 No.1–52 连续唯一，且与 roster people ID 一致', () => {
 	const matrix = kit.MATRIX
-	assert.equal(matrix.length, 42)
+	assert.equal(matrix.length, 52)
 	const orders = matrix.map((row) => row.starterOrder).sort((a, b) => a - b)
-	assert.deepEqual(orders, Array.from({ length: 42 }, (_, i) => i + 1))
+	assert.deepEqual(orders, Array.from({ length: 52 }, (_, i) => i + 1))
 	const matrixIds = new Set(matrix.map((row) => row.id))
-	assert.equal(matrixIds.size, 42)
+	assert.equal(matrixIds.size, 52)
 	const rosterIds = new Set(roster.people.map((person) => person.id))
-	assert.equal(rosterIds.size, 42)
+	assert.equal(rosterIds.size, 52)
 	for (const id of matrixIds) assert.ok(rosterIds.has(id), 'roster missing ' + id)
 	for (const id of rosterIds) assert.ok(matrixIds.has(id), 'matrix missing ' + id)
 })
 
-test('名册七域人数 5/10/8/7/7/1/4（排除 helpers 与 nuwa）', () => {
+test('名册七域人数 8/12/9/7/7/3/6（排除 helpers 与 nuwa）', () => {
 	const people = roster.people.filter((person) => person.id !== 'nuwa' && person.helper !== true)
 	const helpers = roster.helpers || []
 	assert.ok(helpers.some((item) => item.id === 'nuwa') || true)
 	const counts = { psyche: 0, cultivation: 0, management: 0, wealth: 0, craft: 0, parenting: 0, metaphysics: 0 }
 	for (const person of people) counts[person.domain] = (counts[person.domain] || 0) + 1
-	assert.deepEqual(counts, { psyche: 5, cultivation: 10, management: 8, wealth: 7, craft: 7, parenting: 1, metaphysics: 4 })
+	assert.deepEqual(counts, { psyche: 8, cultivation: 12, management: 9, wealth: 7, craft: 7, parenting: 3, metaphysics: 6 })
 })
 
 test('场景1 全空 → munger/covey/frankl，摘要含入门铁三角', () => {
@@ -221,4 +221,59 @@ test('摘要/标签/开场白/理由在各类偏好下绝不产出字面量 unde
 			}
 		}
 	}
+})
+
+test('recommendForQuestion 按问题返回 1–4 位最契合大师，支持点名、领域、多维议题与自定义大师', () => {
+	const fullRoster = roster.people.map((person) => ({ ...person }))
+
+	// 点名推荐：直接提及芒格
+	const direct = kit.recommendForQuestion('我想请芒格帮我看看这个决定有没有盲区', fullRoster)
+	assert.ok(direct.cards.length >= 1 && direct.cards.length <= 4)
+	assert.equal(direct.cards[0].id, 'munger')
+	assert.ok(direct.cards[0].matchedTags.includes('点名推荐'))
+	assert.equal(direct.fallback, false)
+
+	// 垂直育儿问题：蒙特梭利排第一，且仍给出多位互补大师便于多选
+	const parenting = kit.recommendForQuestion('两岁半的宝宝最近总爱哭闹，怎么在家里建立秩序感和专注力？', fullRoster)
+	assert.ok(parenting.cards.length >= 2 && parenting.cards.length <= 4)
+	assert.equal(parenting.cards[0].id, 'montessori')
+
+	// 单一情绪提问也给出多位相关大师，不再只推荐一位
+	const anxiety = kit.recommendForQuestion('我最近很焦虑内耗，怎么办？', fullRoster)
+	assert.ok(anxiety.cards.length >= 2 && anxiety.cards.length <= 4)
+
+	// 多维复合问题：返回多位（最多 4 位）且不出现 undefined
+	const multi = kit.recommendForQuestion('手里项目太多不知道先砍哪个功能，团队执行松散，优先级也排不过来', fullRoster)
+	assert.ok(multi.cards.length >= 2 && multi.cards.length <= 4)
+	assert.doesNotMatch(JSON.stringify(multi), /undefined/)
+
+	// 泛泛提问未命中具体关键词：回退推荐 3 位通用视角大师
+	const generic = kit.recommendForQuestion('今天随便聊聊', fullRoster)
+	assert.equal(generic.fallback, true)
+	assert.equal(generic.cards.length, 3)
+
+	// 自定义大师通过简介与擅长字段命中
+	const withCustom = fullRoster.concat([{
+		id: 'custom-ecom',
+		name: '跨境投放顾问',
+		domain: 'wealth',
+		who: '深耕跨境电商独立站与广告投放增长的实战顾问',
+		helps: '拆解跨境电商投流 ROI 与独立站转化漏斗',
+		profile: { goodAt: ['独立站增长', '广告投放'], questionExamples: ['独立站转化率低怎么排查？'] },
+	}])
+	const customRes = kit.recommendForQuestion('独立站跨境电商广告投放转化率太低怎么排查？', withCustom)
+	assert.ok(customRes.cards.some((card) => card.id === 'custom-ecom'))
+
+	// 嵌入版 client.js 的 recommendForQuestion 与 Node 版本一致
+	const client = readFileSync(path.join(root, 'client.js'), 'utf8')
+	const start = client.indexOf('/* onboarding:start */')
+	const end = client.indexOf('/* onboarding:end */')
+	const block = client.slice(start + '/* onboarding:start */'.length, end).trim()
+	const sandbox = { module: { exports: {} }, exports: {} }
+	vm.runInNewContext(block + '\nmodule.exports = createOnboardingKit;', sandbox)
+	const embeddedKit = sandbox.module.exports()
+	assert.deepEqual(
+		[...embeddedKit.recommendForQuestion('手里项目太多不知道先砍哪个功能，团队执行松散', fullRoster).cards.map((c) => c.id)],
+		[...kit.recommendForQuestion('手里项目太多不知道先砍哪个功能，团队执行松散', fullRoster).cards.map((c) => c.id)],
+	)
 })

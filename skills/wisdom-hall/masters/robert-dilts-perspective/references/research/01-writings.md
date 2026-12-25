@@ -1,0 +1,25 @@
+# 路径1：核心著作书目与框架核实（Robert B. Dilts）
+
+> 调研日期：2026-12-24｜来源限定：NLPU 官网、Dilts Strategy Group (DSG) 官网、IAGC、Meta Publications / Crown House Publishing、Google Books、Internet Archive、ResearchGate。已严格排除知乎、微信公众号、百度百科等非权威来源。
+
+## 一、核心著作出版年表与核实信息
+
+| 书名 | 首版年份 / 出版社 / ISBN | 合著者 | 核心理论与方法框架 | 一手/权威来源 |
+| :--- | :--- | :--- | :--- | :--- |
+| *Neuro-Linguistic Programming: The Study of the Structure of Subjective Experience, Volume I* | 1980, Meta Publications (Capitola/Cupertino, CA); ISBN `9780916990077` | Robert Dilts, John Grinder, Richard Bandler, Judith DeLozier | 第一代 NLP 奠基书：主观经验结构、表象系统（VAK）、次感元（Submodalities）、策略建模（T.O.T.E.）基础。 | https://www.nlpu.com/NLPU_RBDPubs.html |
+| *Roots of Neuro-Linguistic Programming* & *Applications of Neuro-Linguistic Programming* | 1983, Meta Publications | 单著（Robert B. Dilts） | 收录 1977 年 Langley Porter 眼动与 EEG 脑电波研究报告及早期 NLP 应用案例。 | https://www.nlpu.com/NLPU_RBDPubs.html |
+| *Changing Belief Systems with NLP* | 1990, Meta Publications（2018 DSG 再版）; ISBN `9780916990244` | 单著（Robert B. Dilts） | 系统提出 **神经逻辑层次（Neuro-Logical Levels / Dilts Pyramid）** 六层结构：环境、行为、能力、信念与价值观、身份、灵性/愿景；含再印刻（Reimprinting）与信念改变周期。 | https://www.nlpu.com/Articles/LevelsSummary.htm |
+| *Beliefs: Pathways to Health & Well-Being* | 1990, Metamorphous Press (Portland, OR); ISBN `9781555520298`（2012 Crown House 第二版） | Robert Dilts, Tim Hallbom, Suzi Smith | 将信念改变周期与逻辑层次应用于身心健康，收录迪尔茨协助母亲 Patricia Dilts 应对转移性乳腺癌的个案叙事与过敏技术（亦为医疗伦理争议核心）。 | https://www.nlpu.com/NLPU_RBDPubs.html |
+| *Strategies of Genius* Vols. I–III（及 Vol. IV, 2026） | 1994–1995, Meta Publications（2017 DSG 再版）；Vol. IV (2026, DSG, ISBN `9781947629523`) | Vols. I–III 单著；Vol. IV 与 Antonio Mesa 合著 | **迪士尼策略（Disney Strategy）**：将创造力拆分为梦想家（Dreamer）、实干家（Realist）、批评家（Critic/Spoiler）三个独立空间。<br>• Vol. I (1994)：Aristotle, Sherlock Holmes (Arthur Conan Doyle), Walt Disney, Wolfgang Amadeus Mozart<br>• Vol. II (1994)：Albert Einstein<br>• Vol. III (1995)：Sigmund Freud, Leonardo da Vinci, Nikola Tesla | https://www.nlpu.com/NLPU_RBDBio.html ; https://www.strandbooks.com/strategies-of-genius-volume-iv-9781947629523.html |
+| *Visionary Leadership Skills* / *Modeling With NLP* | 1996 / 1998, Meta Publications | 单著（Robert B. Dilts） | 将 NLP 建模与逻辑层次推广至组织领导力与企业咨询领域。 | https://www.nlpu.com/NLPU_RBDPubs.html |
+| *Sleight of Mouth: The Magic of Conversational Belief Change*（续作 *Sleight of Mouth II*, 2023） | 1999, Meta Publications; ISBN `9780916990435`（2023 DSG 续作） | 单著（Robert B. Dilts） | **14 种对话式信念重构模式**：Intent, Redefine, Consequence, Chunk Down, Chunk Up, Analogy/Metaphor, Change Frame Size, Another Outcome, Model of the World, Reality Strategy, Counter Example, Hierarchy of Criteria, Apply to Self, Meta Frame。 | https://www.nlpu.com/Articles/artic12.htm ; https://www.wikidoc.org/index.php/Sleight_of_mouth |
+| *Encyclopedia of Systemic Neuro-Linguistic Programming and NLP New Coding* | 2000, NLP University Press (1,625 pp.); ISBN `9780970154002` | Robert B. Dilts, Judith A. DeLozier | 系统性 NLP 与新编码百科全书，汇总核心术语、方法与理论渊源。 | https://openlibrary.org/books/OL8560625M/Encyclopedia_of_Systemic_Neuro-Linguistic_Programming_and_NLP_New_Coding |
+| *From Coach to Awakener* | 2003, Meta Publications; ISBN `9780916990459` | 单著（Robert B. Dilts） | 将逻辑层次映射至 7 种助人角色（Caretaker, Guide, Coach, Teacher, Mentor, Sponsor, Awakener），区分 **little c coaching**（行为/绩效辅导）与 **Big C / capital-C Coaching**（跨全层次支持）。 | https://diltsstrategygroup.com/DSG/Books.html ; https://www.nlpu.com/FoundationSample/NLPU100Doc/NLPU%20100%20Levels%20of%20Learning-s.pdf |
+| *The Hero's Journey: A Voyage of Self-Discovery* | 2009, Crown House Publishing; ISBN `9781845902865` | Stephen Gilligan, Robert Dilts | 融合艾瑞克森催眠取向与系统性 NLP，提出召唤、障碍转化与自我整合的英雄之旅模型。 | https://www.crownhousepublishing.com/the-hero-s-journey |
+| *NLP II: The Next Generation* | 2010, Meta Publications（2018 DSG 再版） | Robert Dilts, Judith DeLozier, Deborah Bacon Dilts | 系统界定第一代（个体认知/治疗）、第二代（系统/关系/逻辑层次）、第三代（生发式/躯体+认知+场域）NLP 演进。 | https://neurosemantics.com/articles/what-is-the-third-generation-nlp |
+| *Success Factor Modeling™* (SFM) Vols. I–III | 2015–2017, Dilts Strategy Group (Scotts Valley, CA) | 单著（与已故兄长 John Dilts 共创体系） | Vol. I *Next Generation Entrepreneurs* (2015)、Vol. II *Generative Collaboration* (2016)、Vol. III *Conscious Leadership and Resilience* (2017)。 | https://diltsstrategygroup.com/DSG/Books.html |
+| *Generative Coaching* Vols. 1–3 | 2021–2023, IAGC (Santa Cruz, CA) | Robert B. Dilts, Stephen Gilligan | Vol. 1 *The Journey of Creative and Sustainable Change* (2021)、Vol. 2 *Enriching the Steps...* (2022)、Vol. 3 *Multiple Levels of Creating Success* (2023)；系统阐述 **COACH vs. CRASH** 状态切换与六步生发式教练流程。 | https://www.nlpu.com/NLPU_RBDPubs.html ; https://www.nlpu.com/FoundationSample/NLPU100Doc/NLPU%20100%20Inner%20Game-s.pdf |
+
+## 二、未核实与存疑项说明
+- *Sleight of Mouth* (1999) 的 14 种模式完整一手清单在 `nlpu.com` 免费文章中仅显式列举 3 种（*Changing Frame Size*, *Consequence*, *Hierarchy of Criteria*），完整 14 项经 `wikidoc.org` 与书评交叉核对，待纸质原书复核。
+- *From Coach to Awakener* (2003) 中关于 "little c coaching" 的原书逐字定义位于受版权保护预览片段，故以 DSG 官方书介对 "capital-C Coach / large C Coaching" 的逐字引文为权威依据。

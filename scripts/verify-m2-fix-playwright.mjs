@@ -11,15 +11,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const roster = JSON.parse(readFileSync(path.join(root, 'roster.json'), 'utf8'))
-const outDir = path.join(
-	os.homedir(),
-	"Documents/00 Yvonne'home/topics/智囊团/outputs/m2-preview",
-)
+const outDir = process.env.WISDOM_PREVIEW_DIR || path.join(os.tmpdir(), 'dsh-wisdom-hall-m2-preview')
 mkdirSync(outDir, { recursive: true })
 
 let clientSource = readFileSync(path.join(root, 'client.js'), 'utf8')
 clientSource = clientSource.replace(
-	"return { name: 'dsh-wisdom-hall', CSS, AddMaster, NuwaDoor, Roster, inject: ['slots', 'sessions'], apply: apply };",
+	/return \{ name: 'dsh-wisdom-hall',[^}]*apply: apply \};/,
 	"return { name: 'dsh-wisdom-hall', CSS, App, ThemeToggle, AppearancePicker, SystemSettings, OnboardingWizard, readThemeMode, resolveTheme, inject: ['slots', 'sessions'], apply: apply };",
 )
 

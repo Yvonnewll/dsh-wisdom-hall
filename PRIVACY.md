@@ -6,7 +6,7 @@
 | Markdown 对话归档 | `~/.dsh/dsh-wisdom-hall/transcripts/` |
 | 笔记、记忆卡 | `~/.dsh/dsh-wisdom-hall/topics/智囊团/` |
 | 启用与停用的用户 Skill | `~/.dsh/dsh-wisdom-hall/skills/` 与 `skills-inactive/` |
-| 插件设置（含外观主题、回复风格、新手引导状态、三题选项、可选原话与推荐结果）、会话标题和删除标记 | `~/.dsh/dsh-wisdom-hall/meta.json` |
+| 插件设置（含外观主题、默认回答模型、默认联网搜索开关、回复风格、新手引导状态、三题选项、可选原话与推荐结果）、会话标题和删除标记 | `~/.dsh/dsh-wisdom-hall/meta.json` |
 | 大师领域偏好 | `~/.dsh/dsh-wisdom-hall/skills-domains.json` |
 | 最近页面与会话定位（含本场开场议题） | 当前客户端的会话存储（sessionStorage），用于离开插件后恢复页面 |
 | 外观主题首屏缓存（仅模式名称，不含画像或原话） | 当前客户端的本地存储（localStorage 键 `dsh-wisdom-hall:theme:v1`），用于首帧防闪烁 |

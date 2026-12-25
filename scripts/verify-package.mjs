@@ -31,7 +31,7 @@ try {
 		}
 	}
 	for (const name of names) {
-		if (/\/references\/(?:research|sources)\/|\/(?:SKILL|FIDELITY)-v\d+\.md$|(^|\/)\.github\/|^skills\/huashu-nuwa\/(?:README|CONTRIBUTING|COMMUNITY|cordis\.patch)|^docs\/public-release-review/.test(name)) {
+		if (/\/references\/(?:research|sources)\/|\/references\/holdout\.md$|\/(?:SKILL|FIDELITY)-v\d+\.md$|(^|\/)\.github\/|^skills\/huashu-nuwa\/(?:README|CONTRIBUTING|COMMUNITY|cordis\.patch)|^docs\/public-release-review/.test(name)) {
 			problems.push('不应打包 ' + name)
 		}
 	}

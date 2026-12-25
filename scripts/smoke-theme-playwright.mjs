@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 let clientSource = readFileSync(path.join(root, 'client.js'), 'utf8')
 clientSource = clientSource.replace(
-	"return { name: 'dsh-wisdom-hall', CSS, AddMaster, NuwaDoor, Roster, inject: ['slots', 'sessions'], apply: apply };",
+	/return \{ name: 'dsh-wisdom-hall',[^}]*apply: apply \};/,
 	"return { name: 'dsh-wisdom-hall', CSS, App, ThemeToggle, AppearancePicker, SystemSettings, OnboardingWizard, readThemeMode, resolveTheme, inject: ['slots', 'sessions'], apply: apply };",
 )
 

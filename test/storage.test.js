@@ -575,3 +575,39 @@ test('更高 schemaVersion 的 onboarding 保留原文、禁止覆盖，同时�
 		await rm(root, { recursive: true, force: true })
 	}
 })
+
+test('默认回答模型与联网搜索开关可持久化保存并拒绝非法值，重启后保留', async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), 'wisdom-model-search-'))
+	try {
+		const metaPath = path.join(root, 'meta.json')
+		const first = await createApiHarness(root, { metaStorePath: metaPath })
+		const initial = await first.call('/settings')
+		assert.equal(initial.status, 200)
+		assert.equal(initial.body.agentPreset, 'standard')
+		assert.equal(initial.body.webSearchEnabled, false)
+
+		const updated = await first.call('/settings', { agentPreset: 'aio-codex', webSearchEnabled: true })
+		assert.equal(updated.status, 200)
+		assert.equal(updated.body.agentPreset, 'aio-codex')
+		assert.equal(updated.body.webSearchEnabled, true)
+
+		const badModel = await first.call('/settings', { agentPreset: 'unknown-model' })
+		assert.equal(badModel.status, 400)
+		assert.equal(badModel.body.error.code, 'bad-agent-preset')
+
+		const badSearch = await first.call('/settings', { webSearchEnabled: 'yes' })
+		assert.equal(badSearch.status, 400)
+		assert.equal(badSearch.body.error.code, 'bad-web-search')
+
+		// 重启插件后重新读取，确认已持久化到 meta.json 且 /overview 一致返回
+		const restarted = await createApiHarness(root, { metaStorePath: metaPath })
+		const afterRestart = await restarted.call('/settings')
+		assert.equal(afterRestart.body.agentPreset, 'aio-codex')
+		assert.equal(afterRestart.body.webSearchEnabled, true)
+		const overview = await restarted.call('/overview')
+		assert.equal(overview.body.agentPreset, 'aio-codex')
+		assert.equal(overview.body.webSearchEnabled, true)
+	} finally {
+		await rm(root, { recursive: true, force: true })
+	}
+})

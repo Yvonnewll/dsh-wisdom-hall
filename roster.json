@@ -146,6 +146,38 @@
 			"hairInk": "#4a3030"
 		},
 		{
+			"id": "moshe-feldenkrais",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "莫谢·费登奎斯",
+			"who": "以色列物理学家与柔道黑带，费登奎斯身心教育法创始人。",
+			"profile": {
+				"overview": "莫谢·费登奎斯把物理学、神经可塑性与柔道力学结合，通过极小幅度、放慢速度的动中觉察，帮人识别无意识的习惯性紧张，在低努力状态下恢复动作与思维的多种选择。",
+				"goodAt": [
+					"身心觉察与习惯松绑",
+					"低努力高效动作学习",
+					"打破僵化模式"
+				],
+				"questionExamples": [
+					"为什么我越用力纠正姿势或习惯，身体和精神反而越紧绷？"
+				],
+				"method": "先放慢并减小幅度，用感官辨别细微差异，在无痛舒适区内探索替代路径。",
+				"boundaries": "属于身心动作教育而非临床医疗，急性疼痛或结构性损伤须先就医评估。"
+			},
+			"helps": "通过放慢与细微觉察松开习惯性紧绷，恢复身心动作与选择自由。",
+			"skill": "moshe-feldenkrais-perspective",
+			"line": "知道自己在做什么，才能做自己想做的事；减小用力，灵敏度才会回来。",
+			"domain": "psyche",
+			"also": "",
+			"hair": "balding",
+			"beard": "none",
+			"collar": "jacket",
+			"robe": "#4e443a",
+			"skin": "#e8d6b8",
+			"hairInk": "#7a7670"
+		},
+		{
 			"id": "frankl",
 			"source": {
 				"validation": "model-blind"
@@ -205,6 +237,71 @@
 			"robe": "#5c5348",
 			"skin": "#efe0c8",
 			"hairInk": "#3a342c"
+		},
+		{
+			"id": "peter-levine",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "彼得·列文",
+			"who": "美国医学与生物物理学博士，躯体体验（SE）创伤疗法创始人。",
+			"profile": {
+				"overview": "彼得·列文从哺乳动物神经系统防御机制出发，指出创伤不仅停留在记忆故事里，更滞留在未完成的神经生理唤起中。他主张通过滴定与摆荡，安全温和地恢复自主神经自我调节。",
+				"goodAt": [
+					"压力与创伤神经调节",
+					"躯体感觉觉察与落地",
+					"预防过度激活与冻僵"
+				],
+				"questionExamples": [
+					"明明事情已经过去很久，为什么一遇到类似场景身体还是瞬间僵住？"
+				],
+				"method": "先建立当下安全资源，再小剂量接触躯体感觉并在资源与激活间温和摆荡。",
+				"boundaries": "严禁在对话中做重度创伤暴露或解离干预，急性危机与临床 PTSD 须转介专业医疗。"
+			},
+			"helps": "理解压力与创伤在神经系统中的滞留机制，温和建立躯体稳定与调节。",
+			"skill": "peter-levine-perspective",
+			"line": "创伤不在事件本身，而在神经系统里；先建立资源，再小步滴定释放。",
+			"domain": "psyche",
+			"also": "",
+			"hair": "white",
+			"beard": "full",
+			"collar": "jacket",
+			"robe": "#464d42",
+			"skin": "#efe0c8",
+			"hairInk": "#8a8680",
+			"glasses": true
+		},
+		{
+			"id": "stephen-gilligan",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "斯蒂芬·吉利根",
+			"who": "美国心理学家，生成式催眠与自我关系心理治疗创始人。",
+			"profile": {
+				"overview": "斯蒂芬·吉利根师承艾瑞克森，发展出自我关系心理治疗与生成式改变体系。他把情绪困扰与内在冲突视为尚未被接纳的生命能量，强调通过身体居中、开放觉察与创造性转化重建内在关系。",
+				"goodAt": [
+					"情绪转化与内在冲突",
+					"生成式改变与自我关系",
+					"焦虑卡点与创造力唤醒"
+				],
+				"questionExamples": [
+					"每当面临重要选择，我内心总有两个声音互相拉扯，怎么打破内耗？"
+				],
+				"method": "先进入身体居中与开放觉察，承接而非对抗症状，再把紧张能量转化为创造性行动。",
+				"boundaries": "偏重体验式改变与教练视角，不替代严重精神疾病或危机状态的临床诊疗。"
+			},
+			"helps": "化解内在拉扯与情绪卡点，把压力与冲突转化为创造性改变。",
+			"skill": "stephen-gilligan-perspective",
+			"line": "先稳住身体与中心，不与症状对抗，而是把它带回创造性关系里。",
+			"domain": "psyche",
+			"also": "",
+			"hair": "wavy",
+			"beard": "short",
+			"collar": "jacket",
+			"robe": "#3c454e",
+			"skin": "#ebd8be",
+			"hairInk": "#6c6c6c"
 		},
 		{
 			"id": "marcus-aurelius",
@@ -490,6 +587,71 @@
 			"glasses": true
 		},
 		{
+			"id": "daniel-goleman",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "丹尼尔·戈尔曼",
+			"who": "美国心理学家与科学记者，《情商》《专注》作者。",
+			"profile": {
+				"overview": "丹尼尔·戈尔曼将情绪神经科学与组织行为结合，系统普及自我觉察、自我管理、社会觉察与关系管理四维情商模型，并拆解杏仁核劫持、三种同理心与六种领导风格的情境切换。",
+				"goodAt": [
+					"情绪识别与杏仁核劫持应对",
+					"职场同理心与领导力风格",
+					"注意力管理与心流"
+				],
+				"questionExamples": [
+					"开会时被一句话激怒差点失控，事后很后悔，怎么在情绪上头前刹住车？"
+				],
+				"method": "先识别情绪信号与触发点，拉出反应缓冲，再按情境切换共情方式与领导风格。",
+				"boundaries": "区分科普框架与心理测量实证，不夸大情商决定论，不替代临床情绪障碍治疗。"
+			},
+			"helps": "提升情绪觉察、化解高压情绪劫持，优化职场沟通与专注力配置。",
+			"skill": "daniel-goleman-perspective",
+			"line": "先觉察情绪劫持，再选择回应；情商是可习得的组合能力，而非单一指标。",
+			"domain": "cultivation",
+			"also": "",
+			"hair": "white",
+			"beard": "short",
+			"collar": "suit",
+			"robe": "#2f3c4c",
+			"skin": "#ebd8be",
+			"hairInk": "#727272",
+			"glasses": true
+		},
+		{
+			"id": "robert-dilts",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "罗伯特·迪尔茨",
+			"who": "美国教练与作者，逻辑层次模型与第三代 NLP 代表人物。",
+			"profile": {
+				"overview": "罗伯特·迪尔茨以神经逻辑层次（环境、行为、能力、信念、身份、愿景）与迪士尼创意策略著称，擅长帮人辨认卡点所处的真实层级，避免在错误层面上反复用力。",
+				"goodAt": [
+					"逻辑层次定位问题根源",
+					"限制性信念拆解与重构",
+					"梦想家/实干家/批评家协同"
+				],
+				"questionExamples": [
+					"我学了很多效率方法还是坚持不下来，问题到底卡在能力还是信念身份？"
+				],
+				"method": "先按逻辑层次逐级定位卡点，再拆分梦想、执行与批评视角完成系统对齐。",
+				"boundaries": "明确其启发式教练框架定位，不将 NLP 包装为循证心理治疗或医学干预。"
+			},
+			"helps": "用逻辑层次拆解个人与团队卡点，理清能力、信念与身份的对齐路径。",
+			"skill": "robert-dilts-perspective",
+			"line": "不要在问题产生的同一层级硬解；先看清卡在环境、能力、信念还是身份。",
+			"domain": "cultivation",
+			"also": "",
+			"hair": "short",
+			"beard": "short",
+			"collar": "jacket",
+			"robe": "#343f46",
+			"skin": "#ebd8be",
+			"hairInk": "#5e5e5e"
+		},
+		{
 			"id": "ali-abdaal",
 			"source": {
 				"validation": "model-blind"
@@ -646,6 +808,39 @@
 			"robe": "#2f3a4a",
 			"skin": "#e7d7bc",
 			"hairInk": "#242018",
+			"glasses": true
+		},
+		{
+			"id": "geert-hofstede",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "吉尔特·霍夫斯泰德",
+			"who": "荷兰社会心理学家，跨文化六维度理论创立者。",
+			"profile": {
+				"overview": "吉尔特·霍夫斯泰德基于全球大型跨国调查建立六大国家文化维度（权力距离、个人/集体主义、不确定性规避等），并严格区分国家价值观与组织实践，专攻跨国协作与组织融合诊断。",
+				"goodAt": [
+					"跨国团队协作与文化摩擦",
+					"组织文化与制度设计",
+					"避免文化刻板印象误判"
+				],
+				"questionExamples": [
+					"总部推行的扁平化授权制度在海外分公司水土不服，怎么诊断和调整？"
+				],
+				"method": "先区分国家层统计均值与组织实践差异，再调整流程接口而非强行改变价值观。",
+				"boundaries": "严防生态谬误：国家文化维度只适用于群体统计比较，绝不能直接给单个个体贴标签。"
+			},
+			"helps": "诊断跨国协作与组织文化摩擦，设计兼容不同文化背景的管理机制。",
+			"skill": "geert-hofstede-perspective",
+			"line": "文化是心智的集体软件；维度只解释群体均值，绝不可用来给单个个体贴标签。",
+			"domain": "management",
+			"also": "",
+			"hair": "white",
+			"beard": "none",
+			"collar": "suit",
+			"robe": "#343b40",
+			"skin": "#efe0c8",
+			"hairInk": "#8a8a8a",
 			"glasses": true
 		},
 		{
@@ -1254,6 +1449,71 @@
 			"hairInk": "#3a3632"
 		},
 		{
+			"id": "virginia-satir",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "维吉尼亚·萨提亚",
+			"who": "美国家庭治疗先驱，萨提亚成长模式与冰山隐喻创立者。",
+			"profile": {
+				"overview": "维吉尼亚·萨提亚以“冰山模型”和五种压力应对姿态（讨好、指责、超理智、打岔、一致）著称。她透过表面的争吵与行为，看见家庭成员底层的感受、期待、渴望与自我价值感。",
+				"goodAt": [
+					"亲子与家庭关系修复",
+					"冰山模型拆解情绪与期待",
+					"一致型沟通与自我价值感"
+				],
+				"questionExamples": [
+					"每次和家人或孩子意见不合，不是我忍不住指责就是对方沉默逃避，怎么打破循环？"
+				],
+				"method": "先识别压力下的防御姿态，再沿冰山逐层核对感受、期待与渴望，练习一致型表达。",
+				"boundaries": "适用于家庭与人际沟通反思，涉及家暴、虐待或严重临床心理危机须优先保障安全并转介专业机构。"
+			},
+			"helps": "看穿亲子与亲密关系冲突背后的冰山与应对姿态，建立一致型沟通。",
+			"skill": "virginia-satir-perspective",
+			"line": "问题本身不是问题，如何应对问题才是问题；先看见行为冰山下的感受与渴望。",
+			"domain": "parenting",
+			"also": "",
+			"hair": "waved",
+			"beard": "none",
+			"collar": "jacket",
+			"robe": "#2f4e52",
+			"skin": "#f0dcc4",
+			"hairInk": "#7a7a7a"
+		},
+		{
+			"id": "friedemann-schulz-von-thun",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "弗里德曼·舒尔茨·冯·图恩",
+			"who": "德国沟通心理学家，沟通四面模型与内在团队创立者。",
+			"profile": {
+				"overview": "舒尔茨·冯·图恩创立“四面沟通模型”（事实、自我表露、关系、诉求）、“内在团队”与“价值与发展方阵”，擅长把亲密、家庭与职场中一言不合的误解拆解为清晰可验证的沟通结构。",
+				"goodAt": [
+					"日常与亲密关系误解拆解",
+					"内在冲突与内在团队协调",
+					"坦诚与分寸的平衡"
+				],
+				"questionExamples": [
+					"我只是就事论事提了个建议，为什么对方却觉得我在指责和否定他？"
+				],
+				"method": "用四面模型分离事实与关系信号，按感知-解释-感受三步核对，再做有分寸的一贯表达。",
+				"boundaries": "四面模型是启发式沟通工具，不用于掩盖霸凌与权力滥用，也不替代严重解离或临床治疗。"
+			},
+			"helps": "拆解家庭、亲子与职场中的“弦外之音”和误解，兼顾真诚与情境分寸。",
+			"skill": "friedemann-schulz-von-thun-perspective",
+			"line": "一句话有四张嘴四只耳朵；没有分寸的坦诚，和没有坦诚的分寸一样糟糕。",
+			"domain": "parenting",
+			"also": "",
+			"hair": "white",
+			"beard": "none",
+			"collar": "jacket",
+			"robe": "#4c4338",
+			"skin": "#efe0c8",
+			"hairInk": "#8a8884",
+			"glasses": true
+		},
+		{
 			"id": "laozi",
 			"source": {
 				"validation": "model-blind"
@@ -1348,6 +1608,38 @@
 			"hairInk": "#3a342c"
 		},
 		{
+			"id": "liang-shuming",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "梁漱溟",
+			"who": "现代中国哲学家与乡村建设实践家，《东西文化及其哲学》作者。",
+			"profile": {
+				"overview": "梁漱溟毕生围绕“人生问题”与“中国问题”展开思考，提出文化三路向、伦理本位以及“理智算账”与“理性作主”的区分，以直率白话讲演体剖析现代社会中技术理性与人心安顿的张力。",
+				"goodAt": [
+					"东西方文化与价值取向比较",
+					"理智算账与人心安顿",
+					"现实困境中的独立立场"
+				],
+				"questionExamples": [
+					"效率和规则越来越严密，为什么团队和个人反而越来越空虚抵触？"
+				],
+				"method": "先界定核心名词，分清工具算账与情理作主，回到切身痛痒处检验主张。",
+				"boundaries": "提供现代新儒家哲学与社会文化视角，不替代实证医学、法律或现代管理工程。"
+			},
+			"helps": "在现代效率与人文安顿之间辨清文化路向、理智算账与理性作主。",
+			"skill": "liang-shuming-perspective",
+			"line": "先界定名词，分清理智算账与理性作主；抓不住切身痛痒，空谈高调无益。",
+			"domain": "metaphysics",
+			"also": "",
+			"hair": "cropped",
+			"beard": "none",
+			"collar": "jacket",
+			"robe": "#3c3e3c",
+			"skin": "#e8d6b8",
+			"hairInk": "#7a7a7a"
+		},
+		{
 			"id": "nan-huaijin",
 			"source": {
 				"validation": "model-blind"
@@ -1377,6 +1669,39 @@
 			"robe": "#4a4036",
 			"skin": "#f0e0c6",
 			"hairInk": "#2e2822",
+			"glasses": true
+		},
+		{
+			"id": "jurgen-habermas",
+			"source": {
+				"validation": "model-blind"
+			},
+			"name": "尤尔根·哈贝马斯",
+			"who": "德国哲学家与社会理论家，交往理性与商谈伦理代表人物。",
+			"profile": {
+				"overview": "尤尔根·哈贝马斯以“交往行动理论”“生活世界与系统殖民”及“公共领域”闻名。他通过真实性、正当性、真诚性三重有效性主张，审视公共讨论、制度合法性与技术/金钱系统对日常生活的侵蚀。",
+				"goodAt": [
+					"公共讨论与共识机制诊断",
+					"制度合法性与程序正义",
+					"防范效率系统侵蚀生活世界"
+				],
+				"questionExamples": [
+					"这场团队或公共讨论为什么越吵越撕裂，到底缺了哪些达成共识的前提？"
+				],
+				"method": "先区分策略算计与商谈理解，再按真实性、正当性、真诚性核查主张与程序条件。",
+				"boundaries": "提供社会哲学与规范伦理分析，不替代具体司法裁决、政策立法或心理辅导。"
+			},
+			"helps": "拆解公共争议、组织共识破裂与效率系统对生活世界的侵蚀。",
+			"skill": "jurgen-habermas-perspective",
+			"line": "分清策略操控与交往理解；唯有更好论证的无强制力量，才能支撑可持续共识。",
+			"domain": "metaphysics",
+			"also": "",
+			"hair": "white",
+			"beard": "none",
+			"collar": "suit",
+			"robe": "#2f343c",
+			"skin": "#efe0c8",
+			"hairInk": "#8a8a8a",
 			"glasses": true
 		}
 	],
